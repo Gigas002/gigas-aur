@@ -1,0 +1,43 @@
+name: Version update
+description: A package is out of date and the update needs manual work
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain version bumps don't need an issue: run the **Bump package** workflow,
+        or wait for the daily **Check for updates** run. Use this for updates that
+        need PKGBUILD changes (new deps, changed build system, renamed assets...).
+  - type: dropdown
+    id: folder
+    attributes:
+      label: Folder
+      options: [aur, private, legacy]
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current version
+    validations:
+      required: true
+  - type: input
+    id: new
+    attributes:
+      label: New version
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Release / changelog link
+  - type: textarea
+    id: changes
+    attributes:
+      label: What needs to change

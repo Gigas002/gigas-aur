@@ -1,0 +1,51 @@
+name: Build or runtime failure
+description: A package fails to build, install or run
+labels: [bug]
+body:
+  - type: dropdown
+    id: folder
+    attributes:
+      label: Folder
+      options: [aur, private, legacy]
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: samrewritten
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version (pkgver-pkgrel)
+      placeholder: 1.6.6-1
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - Source download / checksum
+        - prepare() / build()
+        - check()
+        - package()
+        - Install (pacman conflicts, missing deps)
+        - At runtime
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The relevant makepkg / paru output or runtime error.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What you already tried, whether upstream changed something, clean-chroot result, etc.

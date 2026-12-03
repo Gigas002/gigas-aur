@@ -1,0 +1,46 @@
+name: Add, move or drop a package
+description: Import a package (e.g. from the AUR), move it between folders, or remove it
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options:
+        - Add (import from the AUR)
+        - Add (write a new PKGBUILD)
+        - Move to another folder
+        - Move to legacy/
+        - Remove
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package
+    validations:
+      required: true
+  - type: dropdown
+    id: folder
+    attributes:
+      label: Target folder
+      options: [aur, private, legacy, n/a]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Upstream / AUR link
+      placeholder: https://aur.archlinux.org/packages/...
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it's needed for; for an import, anything in the AUR PKGBUILD that needs changing.
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Review (for imports)
+      options:
+        - label: Read the PKGBUILD and every file it ships or downloads
+        - label: Checked for an official-repo alternative
