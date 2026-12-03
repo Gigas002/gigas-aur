@@ -1,6 +1,6 @@
 pkgbase = gaki-git
 	pkgdesc = Headless Steam launcher and library manager: CLI and TUI
-	pkgver = r524.gc4907a2
+	pkgver = r553.49fd710
 	pkgrel = 1
 	url = https://github.com/Gigas002/gaki
 	arch = x86_64

@@ -1,6 +1,6 @@
 pkgbase = pavuc-git
 	pkgdesc = A pavucontrol analogue TUI built with ratatui
-	pkgver = r7.g0000000
+	pkgver = r60.def2f63
 	pkgrel = 1
 	url = https://github.com/Gigas002/pavuc
 	arch = x86_64

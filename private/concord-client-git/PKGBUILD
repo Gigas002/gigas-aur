@@ -2,7 +2,7 @@
 
 _pkgname="concord"
 pkgname="${_pkgname}-client-git"
-pkgver=r996.gffa2edcc
+pkgver=r1027.f41a58a
 pkgrel=1
 pkgdesc="A feature-rich TUI client for Discord"
 arch=('x86_64')
@@ -19,7 +19,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

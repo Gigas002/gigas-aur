@@ -2,7 +2,7 @@
 
 _pkgname="abar"
 pkgname="${_pkgname}-git"
-pkgver=r95.g80ac871
+pkgver=r203.22768c4
 pkgrel=1
 pkgdesc="Minimalistic Wayland-native bar with pango and cairo"
 arch=("x86_64")
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

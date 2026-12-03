@@ -1,6 +1,6 @@
 pkgbase = calendar-tui-git
 	pkgdesc = Interactive terminal calendar built with ratatui
-	pkgver = r13.0000000
+	pkgver = r79.cd4db21
 	pkgrel = 1
 	url = https://github.com/Gigas002/calendar-tui
 	arch = x86_64

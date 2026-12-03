@@ -1,6 +1,6 @@
 pkgbase = abar-git
 	pkgdesc = Minimalistic Wayland-native bar with pango and cairo
-	pkgver = r82.g64946cd
+	pkgver = r203.22768c4
 	pkgrel = 1
 	url = https://github.com/Gigas002/abar
 	arch = x86_64

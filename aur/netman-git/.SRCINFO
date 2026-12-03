@@ -1,6 +1,6 @@
 pkgbase = netman-git
 	pkgdesc = TUI applet analogue of network-manager-applet
-	pkgver = r19.g0000000
+	pkgver = r108.bf45dc3
 	pkgrel = 1
 	url = https://github.com/Gigas002/netman
 	arch = x86_64

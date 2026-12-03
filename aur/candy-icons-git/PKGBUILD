@@ -2,7 +2,7 @@
 
 _pkgname=candy-icons
 pkgname=candy-icons-git
-pkgver=r595.7a29005
+pkgver=r1387.750fe2c
 pkgrel=1
 pkgdesc="Sweet gradient icons"
 arch=('any')
@@ -17,7 +17,7 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "${_pkgname}"
-    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 package() {

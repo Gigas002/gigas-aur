@@ -1,6 +1,6 @@
 pkgbase = waysip-git
 	pkgdesc = A wayland-native, blazing-fast area selection tool
-	pkgver = r338.3c23179
+	pkgver = r321.cebca5c
 	pkgrel = 1
 	url = https://github.com/waycrate/waysip
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = waysip-git
 	depends = pango
 	depends = cairo
 	depends = glib2
-	provides = waysip=r338.3c23179
+	provides = waysip=r321.cebca5c
 	conflicts = waysip
 	source = waysip::git+https://github.com/waycrate/waysip.git
 	sha256sums = SKIP

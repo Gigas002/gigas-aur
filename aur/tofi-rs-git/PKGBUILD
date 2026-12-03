@@ -2,7 +2,7 @@
 
 pkgname=tofi-rs-git
 _pkgname=tofi-rs
-pkgver=r390.8b4c283
+pkgver=r500.a188083
 pkgrel=1
 pkgdesc="A Wayland application launcher — Rust port of tofi"
 arch=('x86_64' 'aarch64')

@@ -2,7 +2,7 @@
 
 _pkgname="netman"
 pkgname="${_pkgname}-git"
-pkgver=r19.gdbb64ca
+pkgver=r108.bf45dc3
 pkgrel=1
 pkgdesc="TUI applet analogue of network-manager-applet"
 arch=("x86_64")
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

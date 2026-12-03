@@ -2,7 +2,7 @@
 
 _pkgname=lootrs
 pkgname=lootrs-git
-pkgver=r44.g818f11a
+pkgver=r49.a3f15b3
 pkgrel=1
 pkgdesc='Minimal TUI and CLI for running Windows games through wine, Proton (umu) or natively'
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

@@ -2,7 +2,7 @@
 
 _pkgname="trayd"
 pkgname="${_pkgname}-git"
-pkgver=r44.g40f79ae
+pkgver=r194.c11c101
 pkgrel=1
 pkgdesc="Minimalistic Wayland system tray daemon with IPC socket"
 arch=("x86_64")
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

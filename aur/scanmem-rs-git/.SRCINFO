@@ -1,6 +1,6 @@
 pkgbase = scanmem-rs-git
 	pkgdesc = Rust rewrite of scanmem/GameConqueror: process memory scanner and editor
-	pkgver = r49.ge3a3e39
+	pkgver = r95.445827a
 	pkgrel = 1
 	url = https://github.com/Gigas002/scanmem-rs
 	arch = x86_64

@@ -2,7 +2,7 @@
 
 _pkgname="wau"
 pkgname="${_pkgname}-git"
-pkgver=r86.gbdcb338
+pkgver=r140.a7d5de5
 pkgrel=1
 pkgdesc="World of Warcraft Addon Updater"
 arch=("x86_64")
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

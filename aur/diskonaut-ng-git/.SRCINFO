@@ -1,6 +1,6 @@
 pkgbase = diskonaut-ng-git
 	pkgdesc = Diskonaut fork
-	pkgver = v0.12.2.r0.g01aa4d7
+	pkgver = r292.b978e9c
 	pkgrel = 1
 	url = https://github.com/Gigas002/diskonaut-ng
 	arch = x86_64

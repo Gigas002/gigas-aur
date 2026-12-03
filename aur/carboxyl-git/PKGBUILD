@@ -2,7 +2,7 @@
 
 _pkgname="carboxyl"
 pkgname="${_pkgname}-git"
-pkgver=r298.ga9f5aee
+pkgver=r298.a9f5aee
 pkgrel=1
 pkgdesc="Terminal browser built on Servo — community fork of Carbonyl"
 arch=('x86_64')
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

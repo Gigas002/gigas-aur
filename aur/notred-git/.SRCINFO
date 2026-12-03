@@ -1,6 +1,6 @@
 pkgbase = notred-git
 	pkgdesc = Freedesktop notification daemon platform (session D-Bus + IPC)
-	pkgver = r45.g27869d5
+	pkgver = r80.90c235e
 	pkgrel = 1
 	url = https://github.com/Gigas002/notred
 	arch = x86_64

@@ -2,7 +2,7 @@
 
 _pkgname=alacritty
 pkgname=alacritty-kitty-git
-pkgver=0.18.0.dev.r2503.g7c1686de
+pkgver=r2503.7c1686d
 pkgrel=1
 pkgdesc='A cross-platform, GPU-accelerated terminal emulator (with kitty graphics protocol support)'
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
-  local _ver
-  _ver=$(sed -n 's/^version = "\(.*\)"/\1/p' alacritty/Cargo.toml | head -1 | tr - .)
-  printf "%s.r%s.g%s" "$_ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

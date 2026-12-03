@@ -1,6 +1,6 @@
 pkgbase = wau-git
 	pkgdesc = World of Warcraft Addon Updater
-	pkgver = r86.gbdcb338
+	pkgver = r140.a7d5de5
 	pkgrel = 1
 	url = https://github.com/Gigas002/wau
 	arch = x86_64

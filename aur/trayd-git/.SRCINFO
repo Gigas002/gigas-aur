@@ -1,6 +1,6 @@
 pkgbase = trayd-git
 	pkgdesc = Minimalistic Wayland system tray daemon with IPC socket
-	pkgver = r44.g40f79ae
+	pkgver = r194.c11c101
 	pkgrel = 1
 	url = https://github.com/Gigas002/trayd
 	arch = x86_64

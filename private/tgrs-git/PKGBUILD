@@ -2,7 +2,7 @@
 
 _pkgname=tgrs
 pkgname=tgrs-git
-pkgver=r1027.gdd8214a
+pkgver=r1027.dd8214a
 pkgrel=1
 pkgdesc='A simple TUI for Telegram'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

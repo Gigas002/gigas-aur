@@ -2,7 +2,7 @@
 
 _pkgname=sruman
 pkgname=sruman-git
-pkgver=r69.gd256199
+pkgver=r79.4ee16e9
 pkgrel=1
 pkgdesc='Steam Linux Runtime manager and launcher for native games, without Steam'
 arch=('x86_64')
@@ -18,7 +18,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

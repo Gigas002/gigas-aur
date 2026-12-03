@@ -2,7 +2,7 @@
 
 _pkgname=gaki
 pkgname=gaki-git
-pkgver=r534.g9712da6
+pkgver=r553.49fd710
 pkgrel=1
 pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ _features=()
 
 pkgver() {
   cd "$_pkgname"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {

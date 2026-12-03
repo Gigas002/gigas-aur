@@ -2,7 +2,7 @@
 
 _pkgname="pavuc"
 pkgname="${_pkgname}-git"
-pkgver=r7.geeb882d
+pkgver=r60.def2f63
 pkgrel=1
 pkgdesc="A pavucontrol analogue TUI built with ratatui"
 arch=("x86_64")
@@ -18,7 +18,7 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

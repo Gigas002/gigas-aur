@@ -1,6 +1,6 @@
 pkgbase = poshanka-git
 	pkgdesc = Wayland-native popup renderer that subscribes to notred (or similar FDN daemon)
-	pkgver = r63.gfdd75f5
+	pkgver = r135.e3023d5
 	pkgrel = 1
 	url = https://github.com/Gigas002/poshanka
 	arch = x86_64
