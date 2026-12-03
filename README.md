@@ -7,7 +7,7 @@ package I use is built from a PKGBUILD in this repo that I've read and approved.
 
 | Folder     | What's in it |
 |------------|--------------|
-| `aur/`     | Packages I also publish on the AUR (mostly my own projects and the Sweet themes). |
+| `aur/`     | Packages from the AUR: the ones I publish there (my own projects, Sweet themes) and third-party ones I build from here instead. |
 | `private/` | Packages for my own use only: patched or trimmed forks of upstream/AUR packages, custom kernels, etc. Not published anywhere else. |
 | `legacy/`  | Packages I no longer use or maintain. Kept for reference, not built. |
 | `examples/`| Config examples, e.g. [`paru.conf`](examples/paru.conf) for using this repo instead of the AUR. |
@@ -40,9 +40,9 @@ paru can use this repo as a PKGBUILD repository in place of the AUR. See
 two PKGBUILD repos and sets `Mode = rp` so the AUR itself is never queried.
 
 ```sh
-paru -Sya          # refresh PKGBUILD repos
-paru -S <pkgname>  # install from them
-paru              # full upgrade: official repos + PKGBUILD repos
+paru -Sy --pkgbuilds  # refresh PKGBUILD repos
+paru -S <pkgname>      # install from them
+paru                  # full upgrade: official repos + PKGBUILD repos
 ```
 
 ## Git hygiene
