@@ -1,0 +1,57 @@
+# Layout: <category>/<package>/<files>
+# Only plain files directly inside a package dir are tracked.
+# Anything makepkg creates or downloads is ignored.
+
+# --- makepkg work dirs and VCS clones (any subdirectory of a package) ---
+/*/*/*/
+# ...except checked-in PGP keys
+!/*/*/keys/
+
+# --- built packages ---
+*.pkg.tar
+*.pkg.tar.*
+*.src.tar
+*.src.tar.*
+
+# --- downloaded sources ---
+*.tar
+*.tar.*
+*.tgz
+*.tbz2
+*.txz
+*.zip
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+*.zst
+*.lz
+*.lz4
+*.deb
+*.rpm
+*.AppImage
+*.exe
+*.msi
+*.jar
+*.whl
+*.crate
+*.sig
+*.sign
+
+# --- makepkg logs and misc ---
+*.log
+*.part
+*.orig
+*.rej
+*~
+*.swp
+.*.swp
+
+# --- editors / OS ---
+.idea/
+.vscode/
+.DS_Store
+
+# --- local notes ---
+/AUR-PACKAGES.md
