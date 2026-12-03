@@ -1,0 +1,7 @@
+# Upstream version (e.g. 11.0-17): bump.sh writes it to _srcver.
+[dwproton-slim-bin]
+source = "gitea"
+host = "dawn.wine"
+gitea = "dawn-winery/dwproton"
+use_max_tag = true
+prefix = "dwproton-"

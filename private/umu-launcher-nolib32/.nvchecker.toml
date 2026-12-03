@@ -1,0 +1,4 @@
+[umu-launcher-nolib32]
+source = "github"
+github = "Open-Wine-Components/umu-launcher"
+use_latest_release = true

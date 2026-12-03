@@ -1,0 +1,5 @@
+[waysip]
+source = "github"
+github = "waycrate/waysip"
+use_max_tag = true
+prefix = "v"

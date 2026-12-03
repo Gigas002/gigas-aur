@@ -1,0 +1,5 @@
+[wayshot]
+source = "github"
+github = "waycrate/wayshot"
+use_max_tag = true
+prefix = "v"

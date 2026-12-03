@@ -1,0 +1,4 @@
+[steam-nolib32]
+source = "regex"
+url = "https://repo.steampowered.com/steam/archive/beta/"
+regex = 'steam_([\d.]+)\.tar\.gz'

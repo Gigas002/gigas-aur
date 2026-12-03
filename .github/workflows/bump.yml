@@ -1,0 +1,66 @@
+name: Bump package
+
+# Manually bump one package to a given version: sets the version, resets
+# pkgrel, updates checksums and .SRCINFO, and opens (or updates) a PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Folder
+        type: choice
+        options: [aur, private, legacy]
+        default: aur
+      package:
+        description: Package (directory name, e.g. samrewritten)
+        type: string
+        required: true
+      version:
+        description: New upstream version (e.g. 1.6.6; for dwproton the upstream form, 11.0-18)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bump-${{ inputs.package }}
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install tools
+        run: |
+          pacman -Syu --noconfirm --needed git github-cli pacman-contrib
+          useradd -m builder
+
+      - uses: actions/checkout@v5
+
+      - name: Prepare workspace
+        run: chown -R builder:builder "$GITHUB_WORKSPACE"
+
+      - name: Bump and open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.ref_name }}
+          FOLDER: ${{ inputs.folder }}
+          PACKAGE: ${{ inputs.package }}
+          VERSION: ${{ inputs.version }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          sudo -H -u builder \
+            --preserve-env=GH_TOKEN,BASE_BRANCH,FOLDER,PACKAGE,VERSION,ACTOR,GITHUB_SERVER_URL,GITHUB_REPOSITORY,GITHUB_RUN_ID \
+            bash -euo pipefail -c '
+              source .github/scripts/lib.sh
+              [[ $PACKAGE =~ ^[a-z0-9@._+-]+$ ]] || { echo "::error::invalid package name: $PACKAGE"; exit 1; }
+              dir="$FOLDER/$PACKAGE"
+              [[ -f $dir/PKGBUILD ]] || { echo "::error::no such package: $dir"; exit 1; }
+              old=$(current_version "$dir")
+              [[ $VERSION != "$old" ]] || { echo "::error::$dir is already at $VERSION"; exit 1; }
+              .github/scripts/bump.sh "$dir" "$VERSION"
+              open_pr "$PACKAGE" "$dir" "$old" "$VERSION" "manual run by \`$ACTOR\`"
+            '

@@ -1,0 +1,5 @@
+[xdg-desktop-portal-termfilechooser]
+source = "github"
+github = "hunkyburrito/xdg-desktop-portal-termfilechooser"
+use_latest_release = true
+prefix = "v"

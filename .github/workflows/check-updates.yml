@@ -1,0 +1,47 @@
+name: Check for updates
+
+# Daily check of every non -git package in aur/ and private/; opens one PR per
+# package that has a new upstream version. See .github/scripts/check-updates.sh.
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: check-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install tools
+        run: |
+          pacman -Syu --noconfirm --needed git github-cli pacman-contrib nvchecker python-jq jq
+          useradd -m builder
+
+      - uses: actions/checkout@v5
+
+      - name: Prepare workspace
+        run: chown -R builder:builder "$GITHUB_WORKSPACE"
+
+      - name: Check packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NVCHECKER_GITHUB_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.ref_name }}
+          SUMMARY_FILE: /tmp/summary.md
+        run: |
+          sudo -H -u builder \
+            --preserve-env=GH_TOKEN,NVCHECKER_GITHUB_TOKEN,BASE_BRANCH,SUMMARY_FILE,GITHUB_SERVER_URL,GITHUB_REPOSITORY,GITHUB_RUN_ID \
+            .github/scripts/check-updates.sh
+
+      - name: Summary
+        if: always()
+        run: cat /tmp/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

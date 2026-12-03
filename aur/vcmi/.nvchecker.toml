@@ -1,0 +1,4 @@
+[vcmi]
+source = "github"
+github = "vcmi/vcmi"
+use_latest_release = true

@@ -1,0 +1,5 @@
+[carapace-bin]
+source = "github"
+github = "carapace-sh/carapace-bin"
+use_latest_release = true
+prefix = "v"

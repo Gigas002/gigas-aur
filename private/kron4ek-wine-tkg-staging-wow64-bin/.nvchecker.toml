@@ -1,0 +1,4 @@
+[kron4ek-wine-tkg-staging-wow64-bin]
+source = "github"
+github = "Kron4ek/Wine-Builds"
+use_latest_release = true
