@@ -1,0 +1,6 @@
+# Stable releases only: nightlies are published as prereleases.
+[mitos]
+source = "github"
+github = "mitos-editor/mitos"
+use_latest_release = true
+prefix = "v"
