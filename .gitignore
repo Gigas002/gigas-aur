@@ -38,6 +38,9 @@
 *.crate
 *.sig
 *.sign
+# hash-suffixed downloads (e.g. Valve CDN: foo.zip.<sha1>) and Debian source descriptors
+*.zip.*
+*.dsc
 
 # --- makepkg logs and misc ---
 *.log

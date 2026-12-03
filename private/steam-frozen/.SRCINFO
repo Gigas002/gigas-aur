@@ -139,8 +139,3 @@ pkgname = steam-frozen
 	provides = steam
 	conflicts = steam
 	conflicts = steam-nolib32
-
-pkgname = steam-devices
-	pkgdesc = List of devices Steam and SteamVR will want read/write permissions on
-	license = MIT
-	depends = udev
