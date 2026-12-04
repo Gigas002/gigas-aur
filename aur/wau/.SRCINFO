@@ -1,0 +1,14 @@
+pkgbase = wau
+	pkgdesc = World of Warcraft Addon Updater
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/wau
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = git
+	optdepends = github-cli: route GitHub API requests through authenticated CLI instead of client-side API keys
+	source = wau-0.1.0.tar.gz::https://github.com/Gigas002/wau/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 8428f330814978d895d86b44f384bd717e78038db0755f864115979a940628d2dc59a7b4819cf141df1f12caebb2242f8e07df41d5523fe419e7f6c7791c1138
+
+pkgname = wau

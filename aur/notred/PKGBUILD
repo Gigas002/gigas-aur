@@ -1,0 +1,32 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="notred"
+pkgname=notred
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Freedesktop notification daemon platform (session D-Bus + IPC)"
+arch=("x86_64")
+url="https://github.com/Gigas002/notred"
+license=('GPL-3.0-only')
+depends=(dbus)
+makedepends=(cargo)
+optdepends=()
+provides=(notredctl notred-tui)
+options=('!strip' '!lto')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('a775f2caab1501c1eb957efcd53a27fbc7757117e95e7bd6c0f1fd47ac567d9b9a08959bd25f346c8e980e30d472061a85d9cf8efc0cdd6b27ef854848084fca')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" \
+    "target/release/notred" \
+    "target/release/notredctl" \
+    "target/release/notred-tui"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

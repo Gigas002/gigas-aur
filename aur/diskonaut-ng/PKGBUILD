@@ -1,0 +1,29 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="diskonaut-ng"
+pkgname=diskonaut-ng
+pkgver=0.13.0
+pkgrel=1
+pkgdesc="Diskonaut fork"
+arch=("x86_64")
+url="https://github.com/Gigas002/diskonaut-ng"
+license=('MIT')
+depends=()
+makedepends=(cargo scdoc)
+optdepends=()
+provides=(diskonaut)
+conflicts=(diskonaut)
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('d7aea6d6062e8afbe8b57ac1c0e0561c4c55b94e2874ae3fefd82152097a51d7ee90753897baf20c30d24145fdf29692f77a532f5c809e45d07d239e140573b5')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/diskonaut"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,5 @@
+[netman]
+source = "github"
+github = "Gigas002/netman"
+use_latest_release = true
+prefix = "v"

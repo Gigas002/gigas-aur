@@ -1,0 +1,5 @@
+[wau]
+source = "github"
+github = "Gigas002/wau"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,17 @@
+pkgbase = notred
+	pkgdesc = Freedesktop notification daemon platform (session D-Bus + IPC)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/notred
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = dbus
+	provides = notredctl
+	provides = notred-tui
+	options = !strip
+	options = !lto
+	source = notred-0.1.0.tar.gz::https://github.com/Gigas002/notred/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = a775f2caab1501c1eb957efcd53a27fbc7757117e95e7bd6c0f1fd47ac567d9b9a08959bd25f346c8e980e30d472061a85d9cf8efc0cdd6b27ef854848084fca
+
+pkgname = notred

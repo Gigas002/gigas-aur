@@ -1,0 +1,14 @@
+pkgbase = netman
+	pkgdesc = TUI applet analogue of network-manager-applet
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/netman
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = networkmanager
+	depends = dbus
+	source = netman-0.1.0.tar.gz::https://github.com/Gigas002/netman/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 9874d2df6183dfcb19c2dc40754b37d179004f31e272b6cd0da3edd9175848a8b8d16f96b4b276860d102a4a07bc93b6ce93bb25551fe93717b7b9cfb2bd3d01
+
+pkgname = netman

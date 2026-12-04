@@ -1,0 +1,5 @@
+[pavuc]
+source = "github"
+github = "Gigas002/pavuc"
+use_latest_release = true
+prefix = "v"

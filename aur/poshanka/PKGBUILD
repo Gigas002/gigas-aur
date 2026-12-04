@@ -1,0 +1,28 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="poshanka"
+pkgname=poshanka
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Wayland-native popup renderer that subscribes to notred (or similar FDN daemon)"
+arch=("x86_64")
+url="https://github.com/Gigas002/poshanka"
+license=('GPL-3.0-only')
+depends=(wayland cairo pango)
+makedepends=(cargo)
+optdepends=('notred: default notification provider (notredctl CLI) that poshanka subscribes to')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('7868e7dfedd708fb2f3ec6dbdb5caee4b9f10a0d4799f56eee922accdf04637bcea86d6d50228bacfb687efd575d9ad268b1093f379148ec83efc9f2d38973d6')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --all-features --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" \
+    "target/release/poshanka"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

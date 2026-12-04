@@ -1,0 +1,5 @@
+[scanmem-rs]
+source = "github"
+github = "Gigas002/scanmem-rs"
+use_latest_release = true
+prefix = "v"

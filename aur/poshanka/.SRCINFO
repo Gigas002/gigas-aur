@@ -1,0 +1,16 @@
+pkgbase = poshanka
+	pkgdesc = Wayland-native popup renderer that subscribes to notred (or similar FDN daemon)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/poshanka
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = wayland
+	depends = cairo
+	depends = pango
+	optdepends = notred: default notification provider (notredctl CLI) that poshanka subscribes to
+	source = poshanka-0.1.0.tar.gz::https://github.com/Gigas002/poshanka/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 7868e7dfedd708fb2f3ec6dbdb5caee4b9f10a0d4799f56eee922accdf04637bcea86d6d50228bacfb687efd575d9ad268b1093f379148ec83efc9f2d38973d6
+
+pkgname = poshanka

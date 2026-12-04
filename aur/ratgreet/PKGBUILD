@@ -1,0 +1,33 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+_pkgname=ratgreet
+pkgname=ratgreet
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Terminal login greeter for greetd, built with Rust and ratatui'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Gigas002/ratgreet'
+license=('GPL-3.0-or-later')
+depends=('greetd' 'gcc-libs')
+makedepends=('cargo')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('88cc3e3e70d788ef056cee538c43526243cba7103782b7438f5f172b7da7662a9fe3c8098d5fe168b305ec21feb289aba18d7a9fb34323829940e90dc1229dc0')
+
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --release --frozen -p "$_pkgname"
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

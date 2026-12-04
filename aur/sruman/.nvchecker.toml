@@ -1,0 +1,5 @@
+[sruman]
+source = "github"
+github = "Gigas002/sruman"
+use_latest_release = true
+prefix = "v"

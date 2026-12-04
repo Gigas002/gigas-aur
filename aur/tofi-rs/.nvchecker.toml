@@ -1,0 +1,5 @@
+[tofi-rs]
+source = "github"
+github = "Gigas002/tofi-rs"
+use_latest_release = true
+prefix = "v"

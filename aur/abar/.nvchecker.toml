@@ -1,0 +1,5 @@
+[abar]
+source = "github"
+github = "Gigas002/abar"
+use_latest_release = true
+prefix = "v"

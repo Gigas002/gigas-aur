@@ -1,0 +1,36 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+_pkgname=sruman
+pkgname=sruman
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Steam Linux Runtime manager and launcher for native games, without Steam'
+arch=('x86_64')
+url='https://github.com/Gigas002/sruman'
+license=('GPL-3.0-or-later')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+options=('!lto')  # ring's C code built with -flto can't be linked by rustc's lld
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('ca15cf681d6564838d1c762ae3c5e599d811b4a08f78a65bad048e741d83faa6e4e93665b66686c2ffc4c9f40f178570995295d6c508b1a27eb22ae1c850e317')
+
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --release --frozen -p "$_pkgname"
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+}

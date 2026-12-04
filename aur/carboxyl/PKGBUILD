@@ -1,0 +1,28 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+_pkgname="carboxyl"
+pkgname=carboxyl
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Terminal browser built on Servo — community fork of Carbonyl"
+arch=('x86_64')
+url="https://github.com/carboxyl-rs/$_pkgname"
+license=('BSD-3-Clause')
+makedepends=(cargo pkg-config cmake clang)
+depends=(gcc-libs fontconfig)
+options=('!strip' '!lto')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('47a9d53f39cf3ff058f1b97bdce6da1a252cf7012b00bc9190448af2667f5f9d8ce8bf45a5f73af5931ffa5ecc35abca432e54834c4f9b8c816e0c5513b7ddd3')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${srcdir}=/build"
+  cargo build --all-features --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/carboxyl"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

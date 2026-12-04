@@ -1,0 +1,5 @@
+[imgvwr]
+source = "github"
+github = "Gigas002/imgvwr"
+use_latest_release = true
+prefix = "v"

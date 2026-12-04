@@ -1,0 +1,27 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="netman"
+pkgname=netman
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="TUI applet analogue of network-manager-applet"
+arch=("x86_64")
+url="https://github.com/Gigas002/netman"
+license=('GPL-3.0-only')
+depends=(networkmanager dbus)
+makedepends=(cargo)
+optdepends=()
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('9874d2df6183dfcb19c2dc40754b37d179004f31e272b6cd0da3edd9175848a8b8d16f96b4b276860d102a4a07bc93b6ce93bb25551fe93717b7b9cfb2bd3d01')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/netman"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

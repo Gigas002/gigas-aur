@@ -1,0 +1,22 @@
+pkgbase = tofi-rs
+	pkgdesc = A Wayland application launcher — Rust port of tofi
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/tofi-rs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = wayland
+	depends = cairo
+	depends = pango
+	depends = harfbuzz
+	depends = libxkbcommon
+	provides = tofi=1.1.0
+	conflicts = tofi
+	conflicts = tofi-git
+	options = !strip
+	source = tofi-rs-1.1.0.tar.gz::https://github.com/Gigas002/tofi-rs/archive/refs/tags/v1.1.0.tar.gz
+	b2sums = adb1ec589aeb7fe046432c6048e3a8b6266a9de42e88d36b06f149a4f88011673bb8fea7a899773bcc017f718f1735227a98a6285b779a19ed249e7c4b08e1d2
+
+pkgname = tofi-rs

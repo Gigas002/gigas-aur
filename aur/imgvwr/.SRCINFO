@@ -1,0 +1,19 @@
+pkgbase = imgvwr
+	pkgdesc = Minimal Wayland image viewer
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/imgvwr
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	makedepends = cargo
+	makedepends = pkg-config
+	depends = wayland
+	depends = libxkbcommon
+	depends = dav1d
+	optdepends = vulkan-icd-loader: GPU-accelerated rendering via Vulkan
+	options = !strip
+	source = imgvwr-1.1.0.tar.gz::https://github.com/Gigas002/imgvwr/archive/refs/tags/v1.1.0.tar.gz
+	b2sums = d790ae0cb471d93529459ae8636d8431041ef2b24dbc0dc592d9b535603e0584d92aff14d4cbb28d313e90c59ff5347478ace29b5e4c0a051a0f8b1d2924f04e
+
+pkgname = imgvwr

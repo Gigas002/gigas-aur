@@ -1,0 +1,5 @@
+[calendar-tui]
+source = "github"
+github = "Gigas002/calendar-tui"
+use_latest_release = true
+prefix = "v"

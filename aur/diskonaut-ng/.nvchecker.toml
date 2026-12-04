@@ -1,0 +1,5 @@
+[diskonaut-ng]
+source = "github"
+github = "Gigas002/diskonaut-ng"
+use_latest_release = true
+prefix = "v"

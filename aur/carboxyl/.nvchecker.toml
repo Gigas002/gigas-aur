@@ -1,0 +1,5 @@
+[carboxyl]
+source = "github"
+github = "carboxyl-rs/carboxyl"
+use_latest_release = true
+prefix = "v"

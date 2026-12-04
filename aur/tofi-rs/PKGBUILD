@@ -1,0 +1,29 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+pkgname=tofi-rs
+_pkgname=tofi-rs
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="A Wayland application launcher — Rust port of tofi"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Gigas002/$_pkgname"
+license=('MIT')
+makedepends=('cargo')
+depends=('wayland' 'cairo' 'pango' 'harfbuzz' 'libxkbcommon')
+provides=("tofi=${pkgver}")
+conflicts=('tofi' 'tofi-git')
+options=('!strip')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('adb1ec589aeb7fe046432c6048e3a8b6266a9de42e88d36b06f149a4f88011673bb8fea7a899773bcc017f718f1735227a98a6285b779a19ed249e7c4b08e1d2')
+
+
+build() {
+    cd "$_pkgname-$pkgver"
+    cargo build --release
+}
+
+package() {
+    cd "$_pkgname-$pkgver"
+    install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/tofi"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

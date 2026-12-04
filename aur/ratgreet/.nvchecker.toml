@@ -1,0 +1,5 @@
+[ratgreet]
+source = "github"
+github = "Gigas002/ratgreet"
+use_latest_release = true
+prefix = "v"

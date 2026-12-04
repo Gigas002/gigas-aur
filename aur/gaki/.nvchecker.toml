@@ -1,0 +1,5 @@
+[gaki]
+source = "github"
+github = "Gigas002/gaki"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,30 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="trayd"
+pkgname=trayd
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Minimalistic Wayland system tray daemon with IPC socket"
+arch=("x86_64")
+url="https://github.com/Gigas002/trayd"
+license=('GPL-3.0-only')
+depends=(dbus)
+makedepends=(cargo)
+optdepends=()
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('b54cb8213edbc69c90f20679272821a393ce3c8176cd152be5e66e7c612c67dcae0b32ff9deca680cecd3a6298030e67dd0638949a105301c96e9787f559fae6')
+
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --all-features --release
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 -t "$pkgdir/usr/bin/" \
+    "target/release/trayd" \
+    "target/release/trayctl" \
+    "target/release/tray-tui"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

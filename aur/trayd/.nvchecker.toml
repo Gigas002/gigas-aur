@@ -1,0 +1,5 @@
+[trayd]
+source = "github"
+github = "Gigas002/trayd"
+use_latest_release = true
+prefix = "v"

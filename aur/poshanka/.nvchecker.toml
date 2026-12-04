@@ -1,0 +1,5 @@
+[poshanka]
+source = "github"
+github = "Gigas002/poshanka"
+use_latest_release = true
+prefix = "v"

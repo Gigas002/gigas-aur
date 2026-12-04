@@ -1,0 +1,22 @@
+pkgbase = gaki
+	pkgdesc = Headless Steam launcher and library manager: CLI and TUI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/gaki
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = dbus
+	optdepends = steam: the Steam client gaki works alongside
+	optdepends = gnome-keyring: Secret Service provider for the session tokens
+	optdepends = keepassxc: alternative Secret Service provider
+	optdepends = xdg-utils: open store and community links
+	options = !lto
+	source = gaki-0.1.0.tar.gz::https://github.com/Gigas002/gaki/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = c317e1a58502138aedfe006a2299c6861bab28bea96372211722742849e2d1aac5afd2e4478f5fb88eaca97d46acf22b1d49d9d0ef8493df601484f53dc87e87
+
+pkgname = gaki

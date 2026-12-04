@@ -1,0 +1,14 @@
+pkgbase = calendar-tui
+	pkgdesc = Interactive terminal calendar built with ratatui
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/calendar-tui
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	options = !strip
+	source = calendar-tui-0.1.0.tar.gz::https://github.com/Gigas002/calendar-tui/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 0514900f72fe59cd59a885d6b41a4125f508ed66e11e75036832402ae7efe3df7caa24d4507f19fdf1f92383e124b91ee3fefb0b626785ec08eebd4bacb98d1a
+
+pkgname = calendar-tui

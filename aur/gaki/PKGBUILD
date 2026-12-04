@@ -1,0 +1,45 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+_pkgname=gaki
+pkgname=gaki
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Gigas002/gaki'
+license=('GPL-3.0-only')
+depends=('gcc-libs' 'glibc' 'dbus')
+makedepends=('cargo' 'pkgconf')
+optdepends=('steam: the Steam client gaki works alongside'
+            'gnome-keyring: Secret Service provider for the session tokens'
+            'keepassxc: alternative Secret Service provider'
+            'xdg-utils: open store and community links')
+# makepkg's LTO puts GCC bytecode in ring's C objects, which rust-lld can't link
+options=('!lto')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('c317e1a58502138aedfe006a2299c6861bab28bea96372211722742849e2d1aac5afd2e4478f5fb88eaca97d46acf22b1d49d9d0ef8493df601484f53dc87e87')
+
+# Extra cargo features for both binaries, e.g. ('--features' 'store,social')
+# or ('--all-features'); empty builds the upstream defaults.
+_features=()
+
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --release --frozen -p gaki-cli -p gaki-tui "${_features[@]}"
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 target/release/gaki-cli target/release/gaki-tui -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+}
