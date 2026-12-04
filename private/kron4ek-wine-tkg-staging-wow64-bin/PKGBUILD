@@ -1,6 +1,6 @@
 # Maintainer: gigas002 <gigas002@pm.me>
 pkgname="kron4ek-wine-tkg-staging-wow64-bin"
-pkgver=11.22
+pkgver=11.23
 pkgrel=1
 pkgdesc="A compatibility layer for running Windows programs (WOW64 with TkG-Staging patches)"
 url="https://github.com/Kron4ek/Wine-Builds"
@@ -39,7 +39,7 @@ conflicts=(
   "wine-wow64"
 )
 source=("https://github.com/Kron4ek/Wine-Builds/releases/download/${pkgver}/wine-${pkgver}-staging-tkg-amd64-wow64.tar.xz")
-sha256sums=('1849bca8ae3220413b6b08623bedb053a3921719ffc10c2de16ec216012122fa')
+sha256sums=('ff46fd9db0feeeadef682062eabfece270e3ef5da910a7092725a18505c07ab8')
 
 package() {
 
