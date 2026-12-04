@@ -13,6 +13,7 @@ pkgbase = mitos
 	optdepends = xsel: X11 clipboard support
 	noextract = mitos-0.2.1.tar.xz
 	options = !lto
+	options = !debug
 	source = mitos-0.2.1.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v0.2.1/mitos-v0.2.1-source.tar.xz
 	sha256sums = c8723ee283415ed6de8d6daf8cc0086a5d15582b1b16b9499e8c63e653988bc8
 
