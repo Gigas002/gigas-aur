@@ -2,7 +2,7 @@
 
 _pkgname="concord"
 pkgname="${_pkgname}-client"
-pkgver=2.7.3
+pkgver=2.7.4
 pkgrel=1
 pkgdesc="A feature-rich TUI client for Discord"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=(concord)
 conflicts=(concord)
 options=('!strip' '!lto')
 source=("${_pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('e0845530ab9a6224f2646d299fe507135e759c556729fcf77078388219bc7aaadae39e90e6488bcb3d4756739525249ec6ff39eb30a19f066267600650c40bfa')
+b2sums=('f37540fa0c343524a73efbdc0f8ec6d2983a7b0913180a155693fd3baae77f252303207ded652bdd595dfe9501a3d3feffd5ce825d8868f907ab8ea7cff6793a')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
