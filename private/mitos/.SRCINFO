@@ -1,6 +1,6 @@
 pkgbase = mitos
 	pkgdesc = Fast and minimal modal text editor
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://mitos.computer
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = mitos
 	optdepends = wl-clipboard: Wayland clipboard support
 	optdepends = xclip: X11 clipboard support
 	optdepends = xsel: X11 clipboard support
-	noextract = mitos-0.2.1.tar.xz
+	noextract = mitos-0.3.0.tar.xz
 	options = !lto
 	options = !debug
-	source = mitos-0.2.1.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v0.2.1/mitos-v0.2.1-source.tar.xz
-	sha256sums = c8723ee283415ed6de8d6daf8cc0086a5d15582b1b16b9499e8c63e653988bc8
+	source = mitos-0.3.0.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz
+	sha256sums = 7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be
 
 pkgname = mitos

@@ -1,7 +1,7 @@
 # Maintainer: gigas002
 
 pkgname=mitos
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Fast and minimal modal text editor'
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=(
 # grammars build offline. The tarball has no top-level directory.
 source=("$pkgname-$pkgver.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v$pkgver/mitos-v$pkgver-source.tar.xz")
 noextract=("$pkgname-$pkgver.tar.xz")
-sha256sums=('c8723ee283415ed6de8d6daf8cc0086a5d15582b1b16b9499e8c63e653988bc8')
+sha256sums=('7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be')
 
 prepare() {
   rm -rf "$pkgname-$pkgver"
