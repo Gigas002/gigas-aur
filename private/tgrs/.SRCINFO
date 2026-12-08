@@ -16,6 +16,7 @@ pkgbase = tgrs
 	optdepends = gnome-keyring: Secret Service provider for the encrypted TDLib database
 	optdepends = keepassxc: alternative Secret Service provider
 	optdepends = notification-daemon: desktop notifications (or any other notification server)
+	conflicts = tgrs-git
 	source = tgrs-0.2.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = b329a1066f5467f73cdb32d40ac0b05d57940018039edf76b18a79e1d95db13aa935d63f35b97a513c4ef0b606fd56caa4adebc1b9f939e6db9044c55eaa28c1
 

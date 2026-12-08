@@ -13,6 +13,6 @@ pkgbase = sruman-git
 	conflicts = sruman
 	options = !lto
 	source = sruman::git+https://github.com/Gigas002/sruman.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = sruman-git

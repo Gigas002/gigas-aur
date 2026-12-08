@@ -7,6 +7,7 @@ pkgbase = trayd
 	license = GPL-3.0-only
 	makedepends = cargo
 	depends = dbus
+	conflicts = trayd-git
 	source = trayd-0.3.0.tar.gz::https://github.com/Gigas002/trayd/archive/refs/tags/v0.3.0.tar.gz
 	b2sums = 266524d3479a50a47aa9d225b1cb7c06a5339d143683046b63af5056ff5c523672c6bf082bfc9bb7195e390a8fabd46707df6a5f9e860fa97feef12f271fc65f
 

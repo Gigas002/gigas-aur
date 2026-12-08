@@ -18,6 +18,6 @@ pkgbase = wayshot-experimental-git
 	conflicts = wayshot
 	conflicts = wayshot-git
 	source = wayshot::git+https://github.com/Gigas002/wayshot.git#branch=experimental/audit
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = wayshot-experimental-git

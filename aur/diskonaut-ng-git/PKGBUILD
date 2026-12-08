@@ -9,21 +9,26 @@ arch=("x86_64")
 url="https://github.com/Gigas002/diskonaut-ng"
 license=('MIT')
 depends=()
-makedepends=(git cargo scdoc)
+makedepends=(git cargo)
 optdepends=()
-provides=(diskonaut)
-conflicts=(diskonaut)
+provides=(diskonaut diskonaut-ng)
+conflicts=(diskonaut diskonaut-ng)
 source=("${_pkgname}::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+  cd "${_pkgname}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${_pkgname}"
-  cargo build --release
+  cargo build --frozen --release
 }
 
 package() {

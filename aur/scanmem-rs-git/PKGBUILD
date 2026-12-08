@@ -13,7 +13,7 @@ makedepends=('cargo' 'git')
 provides=('scanmem' 'gameconqueror' 'libscanmem')
 conflicts=('scanmem' 'gameconqueror' 'libscanmem')
 source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"

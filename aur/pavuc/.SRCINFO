@@ -8,6 +8,7 @@ pkgbase = pavuc
 	makedepends = cargo
 	depends = libpulse
 	optdepends = pipewire-pulse: PipeWire PulseAudio compatibility layer
+	conflicts = pavuc-git
 	source = pavuc-0.2.0.tar.gz::https://github.com/Gigas002/pavuc/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = 9506bd30c769f74f5d5d7038b7cd60fe42e1d7f30e37235e2be36e1d76ba8bfe5781c208bf191a9df54582ec079eeb4af826146ee919666851f88b5907d3b810
 

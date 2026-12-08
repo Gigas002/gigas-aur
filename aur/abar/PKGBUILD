@@ -11,13 +11,19 @@ license=('GPL-3.0-only')
 depends=(wayland fontconfig)
 makedepends=(cargo)
 optdepends=(socat)
+conflicts=('abar-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('19f7a5671c4bab13605e8a761ebbd4b0270f3bee8244686672f8c7a1abce9e2a6e498d8b18ad3f3b4accd5b48aeba4066994132fcbe36af8dc042bacfb9346d3')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --all-features --release
+  cargo build --frozen --all-features --release
 }
 
 package() {

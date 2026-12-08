@@ -16,6 +16,6 @@ pkgbase = lootrs-git
 	provides = lootrs
 	conflicts = lootrs
 	source = lootrs::git+https://github.com/Gigas002/lootrs.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = lootrs-git

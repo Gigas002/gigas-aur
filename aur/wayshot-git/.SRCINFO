@@ -17,6 +17,6 @@ pkgbase = wayshot-git
 	provides = wayshot
 	conflicts = wayshot
 	source = wayshot::git+https://github.com/waycrate/wayshot.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = wayshot-git

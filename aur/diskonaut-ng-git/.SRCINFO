@@ -7,10 +7,11 @@ pkgbase = diskonaut-ng-git
 	license = MIT
 	makedepends = git
 	makedepends = cargo
-	makedepends = scdoc
 	provides = diskonaut
+	provides = diskonaut-ng
 	conflicts = diskonaut
+	conflicts = diskonaut-ng
 	source = diskonaut-ng::git+https://github.com/Gigas002/diskonaut-ng.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = diskonaut-ng-git

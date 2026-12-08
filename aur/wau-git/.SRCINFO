@@ -11,6 +11,7 @@ pkgbase = wau-git
 	optdepends = github-cli: route GitHub API requests through authenticated CLI instead of client-side API keys
 	provides = wau
 	conflicts = wau
+	options = !lto
 	source = wau::git+https://github.com/Gigas002/wau.git
 	b2sums = SKIP
 

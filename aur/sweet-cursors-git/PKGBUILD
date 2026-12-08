@@ -9,11 +9,11 @@ arch=('any')
 url="https://github.com/Gigas002/$_pkgname"
 license=('GPL-3.0-only')
 makedepends=('git' 'python' 'inkscape' 'xorg-xcursorgen')
-provides=("$_pkgname")
-conflicts=("$_pkgname")
+provides=('sweet-cursors')
+conflicts=('sweet-cursors')
 options=('!strip')
 source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
 	cd "$srcdir/$_pkgname"

@@ -14,7 +14,7 @@ pkgbase = tofi-rs
 	provides = tofi=1.2.0
 	conflicts = tofi
 	conflicts = tofi-git
-	options = !strip
+	conflicts = tofi-rs-git
 	source = tofi-rs-1.2.0.tar.gz::https://github.com/Gigas002/tofi-rs/archive/refs/tags/v1.2.0.tar.gz
 	b2sums = 2dd88e5237b52de2f2dd7640f919afa3a3e3201c3f99bbc7d6d76230ffb56011b4a675a839e649f3be4d6d9c8f713000332af9c9b33faef7cdfe9437ae92d735
 

@@ -15,6 +15,7 @@ makedepends=(
 optdepends=(
     'gnome-shell-extensions: User Themes extension, to use the GNOME Shell theme'
 )
+provides=('sweet-gtk-theme')
 conflicts=(
     'plasma5-themes-sweet-full-git'
     'sweet-gtk-theme-dark'
@@ -22,7 +23,7 @@ conflicts=(
     'sweet-theme-git'
 )
 source=("$_pkgname::git+$url.git#branch=master")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
     cd "$srcdir/$_pkgname"

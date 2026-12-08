@@ -14,7 +14,8 @@ optdepends=('steam: the Steam client gaki works alongside'
             'gnome-keyring: Secret Service provider for the session tokens'
             'keepassxc: alternative Secret Service provider'
             'xdg-utils: open store and community links')
-# makepkg's LTO puts GCC bytecode in ring's C objects, which rust-lld can't link
+conflicts=('gaki-git')
+# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
 options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('36d15a61f5b6001e0f9e67e1244dc7d87e90d33d83398fd3f507bd89ec409e957b74bcc9b5cb64bf2509f950de0087a2e66e3607e853b4fd021deead8c46ad19')

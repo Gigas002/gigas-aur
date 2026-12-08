@@ -7,12 +7,12 @@ pkgbase = imgvwr
 	arch = aarch64
 	license = AGPL-3.0-only
 	makedepends = cargo
-	makedepends = pkg-config
+	makedepends = pkgconf
 	depends = wayland
 	depends = libxkbcommon
 	depends = dav1d
 	optdepends = vulkan-icd-loader: GPU-accelerated rendering via Vulkan
-	options = !strip
+	conflicts = imgvwr-git
 	source = imgvwr-1.2.0.tar.gz::https://github.com/Gigas002/imgvwr/archive/refs/tags/v1.2.0.tar.gz
 	b2sums = b2e3f11cf4f42cdeee41728e27d8e60bd111eba0c459730e4bd998ce718035fc0189a346c5c2bd648c0ecb9409e39c3916f52fa2cd72c105c202908c3b654d99
 

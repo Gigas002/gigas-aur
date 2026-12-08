@@ -11,13 +11,19 @@ license=('GPL-3.0-only')
 depends=(networkmanager dbus)
 makedepends=(cargo)
 optdepends=()
+conflicts=('netman-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('c3d4f084f1e3107d1288bf93fec76875601a7cdc176c3b2755adc2516f58b1a222af83a9f9e0a02005b92774898f23a19540a758dc1a99851a0aa409a9ef3f57')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --release
+  cargo build --frozen --release
 }
 
 package() {

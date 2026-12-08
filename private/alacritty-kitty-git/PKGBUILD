@@ -14,7 +14,7 @@ optdepends=('ncurses: for alacritty terminfo database')
 provides=('alacritty')
 conflicts=('alacritty')
 source=("$_pkgname::git+$url.git#branch=feature/kitty-protocol-graphics")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"

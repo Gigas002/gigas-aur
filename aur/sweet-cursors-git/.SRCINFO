@@ -9,10 +9,10 @@ pkgbase = sweet-cursors-git
 	makedepends = python
 	makedepends = inkscape
 	makedepends = xorg-xcursorgen
-	provides = Sweet-cursors
-	conflicts = Sweet-cursors
+	provides = sweet-cursors
+	conflicts = sweet-cursors
 	options = !strip
 	source = Sweet-cursors::git+https://github.com/Gigas002/Sweet-cursors.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = sweet-cursors-git

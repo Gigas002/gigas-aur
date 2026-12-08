@@ -26,6 +26,6 @@ pkgbase = alacritty-kitty-git
 	provides = alacritty
 	conflicts = alacritty
 	source = alacritty::git+https://github.com/Gigas002/alacritty.git#branch=feature/kitty-protocol-graphics
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = alacritty-kitty-git

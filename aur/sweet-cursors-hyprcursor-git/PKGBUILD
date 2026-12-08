@@ -11,11 +11,11 @@ url="https://github.com/Gigas002/$_reponame"
 license=('GPL-3.0-only')
 makedepends=('git' 'python' 'inkscape' 'hyprcursor')
 depends=('hyprcursor')
-provides=("$_pkgname")
-conflicts=("$_pkgname")
+provides=('sweet-cursors-hyprcursor')
+conflicts=('sweet-cursors-hyprcursor')
 options=('!strip')
 source=("$_reponame::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
 	cd "$srcdir/$_reponame"

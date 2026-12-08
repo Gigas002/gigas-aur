@@ -20,6 +20,6 @@ pkgbase = gaki-git
 	conflicts = gaki
 	options = !lto
 	source = gaki::git+https://github.com/Gigas002/gaki.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = gaki-git

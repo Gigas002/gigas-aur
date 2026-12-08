@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later' 'LGPL-3.0-or-later')
 depends=('gcc-libs')
 makedepends=('cargo')
 provides=('scanmem' 'gameconqueror' 'libscanmem')
-conflicts=('scanmem' 'gameconqueror' 'libscanmem')
+conflicts=('scanmem' 'gameconqueror' 'libscanmem' 'scanmem-rs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('3aeaf28f2b04c5047db18dd8e45a795f137c3b822e60c2a5e85c943e3f5826a5da92e2617264776be3ee7fd34d8a3bfbe9aeef47ebb9ce22575c8c6a37e6aaab')
 

@@ -8,15 +8,14 @@ pkgbase = imgvwr-git
 	license = AGPL-3.0-only
 	makedepends = git
 	makedepends = cargo
-	makedepends = pkg-config
+	makedepends = pkgconf
 	depends = wayland
 	depends = libxkbcommon
 	depends = dav1d
 	optdepends = vulkan-icd-loader: GPU-accelerated rendering via Vulkan
 	provides = imgvwr
 	conflicts = imgvwr
-	options = !strip
 	source = git+https://github.com/Gigas002/imgvwr.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = imgvwr-git

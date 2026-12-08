@@ -12,7 +12,6 @@ makedepends=('git' 'cargo' 'pkgconf')
 depends=('wayland' 'fontconfig' 'libxkbcommon')
 provides=("tofi=${pkgver}" 'tofi-rs')
 conflicts=('tofi' 'tofi-git' 'tofi-rs')
-options=('!strip')
 source=("$_pkgname::git+$url.git")
 b2sums=('SKIP')
 
@@ -21,9 +20,14 @@ pkgver() {
     printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+    cd "$srcdir/$_pkgname"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
     cd "$srcdir/$_pkgname"
-    cargo build --release -p tofi-rs --no-default-features --features wayland,vello,history,logging
+    cargo build --frozen --release -p tofi-rs --no-default-features --features wayland,vello,history,logging
 }
 
 package() {

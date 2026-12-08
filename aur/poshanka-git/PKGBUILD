@@ -10,7 +10,7 @@ url="https://github.com/Gigas002/poshanka"
 license=('GPL-3.0-only')
 depends=(wayland fontconfig)
 makedepends=(git cargo)
-optdepends=('notred-git: default notification provider (notredctl CLI) that poshanka subscribes to')
+optdepends=('notred: default notification provider (notredctl CLI) that poshanka subscribes to')
 provides=(poshanka)
 conflicts=(poshanka)
 source=("${_pkgname}::git+$url.git")
@@ -21,9 +21,14 @@ pkgver() {
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+  cd "${_pkgname}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${_pkgname}"
-  cargo build --all-features --release
+  cargo build --frozen --all-features --release
 }
 
 package() {

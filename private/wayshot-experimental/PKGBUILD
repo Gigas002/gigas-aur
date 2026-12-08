@@ -20,9 +20,14 @@ conflicts=(${_pkgname} "${_pkgname}-git" "${_pkgname}-experimental-git")
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('44457d7621299759e95ef90a6a7e2ca9f982c69f8e497229714cdbf11dd88b935bb5da4434cf493309086b5fd099dcb6281185c2fe7c98842d75c11cc2e51847')
 
+prepare() {
+  cd "${_pkgname}-${pkgver}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${_pkgname}-${pkgver}"
-  cargo build --release -p wayshot --no-default-features --features jpeg,jxl,logger
+  cargo build --frozen --release -p wayshot --no-default-features --features jpeg,jxl,logger
   for f in docs/*.scd; do
     scdoc < "$f" > "${f%.scd}"
   done

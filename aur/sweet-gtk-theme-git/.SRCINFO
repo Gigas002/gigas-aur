@@ -8,11 +8,12 @@ pkgbase = sweet-gtk-theme-git
 	makedepends = git
 	makedepends = python
 	optdepends = gnome-shell-extensions: User Themes extension, to use the GNOME Shell theme
+	provides = sweet-gtk-theme
 	conflicts = plasma5-themes-sweet-full-git
 	conflicts = sweet-gtk-theme-dark
 	conflicts = sweet-gtk-theme
 	conflicts = sweet-theme-git
 	source = Sweet::git+https://github.com/Gigas002/Sweet-gtk.git#branch=master
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = sweet-gtk-theme-git

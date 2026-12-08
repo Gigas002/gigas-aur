@@ -9,6 +9,7 @@ pkgbase = abar
 	depends = wayland
 	depends = fontconfig
 	optdepends = socat
+	conflicts = abar-git
 	source = abar-0.3.0.tar.gz::https://github.com/Gigas002/abar/archive/refs/tags/v0.3.0.tar.gz
 	b2sums = 19f7a5671c4bab13605e8a761ebbd4b0270f3bee8244686672f8c7a1abce9e2a6e498d8b18ad3f3b4accd5b48aeba4066994132fcbe36af8dc042bacfb9346d3
 

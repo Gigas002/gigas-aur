@@ -15,9 +15,14 @@ conflicts=("${_pkgname}" "${_pkgname}-git" "${_pkgname}-experimental-git")
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('6d1517ffca3a5411764fdc0672e55248f50128e81ed28080f681bb5b5a42c47c72b68323f340e606eac0f6d24964da22c254ac9effc15da151d69cbb15daed0d')
 
+prepare() {
+  cd "${_pkgname}-${pkgver}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${_pkgname}-${pkgver}"
-  cargo build --release --all-features
+  cargo build --frozen --release --all-features
 }
 
 package() {

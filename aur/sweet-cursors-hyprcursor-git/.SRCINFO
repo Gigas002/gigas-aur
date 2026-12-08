@@ -10,10 +10,10 @@ pkgbase = sweet-cursors-hyprcursor-git
 	makedepends = inkscape
 	makedepends = hyprcursor
 	depends = hyprcursor
-	provides = Sweet-cursors-hyprcursor
-	conflicts = Sweet-cursors-hyprcursor
+	provides = sweet-cursors-hyprcursor
+	conflicts = sweet-cursors-hyprcursor
 	options = !strip
 	source = Sweet-cursors::git+https://github.com/Gigas002/Sweet-cursors.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = sweet-cursors-hyprcursor-git

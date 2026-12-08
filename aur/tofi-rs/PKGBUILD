@@ -11,15 +11,19 @@ license=('MIT')
 makedepends=('cargo' 'pkgconf')
 depends=('wayland' 'fontconfig' 'libxkbcommon')
 provides=("tofi=${pkgver}")
-conflicts=('tofi' 'tofi-git')
-options=('!strip')
+conflicts=('tofi' 'tofi-git' 'tofi-rs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('2dd88e5237b52de2f2dd7640f919afa3a3e3201c3f99bbc7d6d76230ffb56011b4a675a839e649f3be4d6d9c8f713000332af9c9b33faef7cdfe9437ae92d735')
 
 
+prepare() {
+    cd "$_pkgname-$pkgver"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
     cd "$_pkgname-$pkgver"
-    cargo build --release -p tofi-rs --no-default-features --features wayland,vello,history,logging
+    cargo build --frozen --release -p tofi-rs --no-default-features --features wayland,vello,history,logging
 }
 
 package() {

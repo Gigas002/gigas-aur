@@ -9,17 +9,22 @@ arch=("x86_64")
 url="https://github.com/Gigas002/diskonaut-ng"
 license=('MIT')
 depends=()
-makedepends=(cargo scdoc)
+makedepends=(cargo)
 optdepends=()
 provides=(diskonaut)
-conflicts=(diskonaut)
+conflicts=(diskonaut 'diskonaut-ng-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('dc8b8bb3fdf4f4976d2c18853be4f347264311f7aafbe5e3688c993673024f461cd8742eee8694174a900bb6efa014bdfae27bca4472526a30517f9df66d64ee')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --release
+  cargo build --frozen --release
 }
 
 package() {

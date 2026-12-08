@@ -10,7 +10,6 @@ pkgbase = calendar-tui-git
 	makedepends = cargo
 	provides = calendar-tui
 	conflicts = calendar-tui
-	options = !strip
 	source = calendar-tui::git+https://github.com/Gigas002/calendar-tui.git
 	b2sums = SKIP
 

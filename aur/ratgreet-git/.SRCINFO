@@ -13,6 +13,6 @@ pkgbase = ratgreet-git
 	provides = ratgreet
 	conflicts = ratgreet
 	source = ratgreet::git+https://github.com/Gigas002/ratgreet.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = ratgreet-git

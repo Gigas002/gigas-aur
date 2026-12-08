@@ -11,13 +11,19 @@ license=('GPL-3.0-only')
 depends=(wayland fontconfig)
 makedepends=(cargo)
 optdepends=('notred: default notification provider (notredctl CLI) that poshanka subscribes to')
+conflicts=('poshanka-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('a871adfb1a58deeeed86cb21ab53ce55eca7ca585429db65ebfee42ec5bccfc0430b5ef9dcce6131b5701b608df898c8e7f84c02bc98b219abd16448bb44e66b')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --all-features --release
+  cargo build --frozen --all-features --release
 }
 
 package() {

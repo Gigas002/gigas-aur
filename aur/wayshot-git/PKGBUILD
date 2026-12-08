@@ -18,16 +18,21 @@ optdepends=(
 provides=(${_pkgname})
 conflicts=(${_pkgname})
 source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+  cd "${_pkgname}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${_pkgname}"
-  cargo build --release --no-default-features --features jpeg,jxl,logger
+  cargo build --frozen --release -p wayshot --no-default-features --features jpeg,jxl,logger
   for f in docs/*.scd; do
     scdoc < "$f" > "${f%.scd}"
   done

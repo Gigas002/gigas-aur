@@ -10,6 +10,7 @@ url='https://github.com/Gigas002/ratgreet'
 license=('GPL-3.0-or-later')
 depends=('greetd' 'gcc-libs')
 makedepends=('cargo')
+conflicts=('ratgreet-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('dc60d7e4cc80badee833d28d9d0fa86e41df58adacf80413c48ad6d9991a66f588fab627d960ca0304d63f0dcd4bd0d60e04f4fde96e9d0b2f83f284d15f7810')
 

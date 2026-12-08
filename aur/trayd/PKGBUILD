@@ -11,13 +11,19 @@ license=('GPL-3.0-only')
 depends=(dbus)
 makedepends=(cargo)
 optdepends=()
+conflicts=('trayd-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('266524d3479a50a47aa9d225b1cb7c06a5339d143683046b63af5056ff5c523672c6bf082bfc9bb7195e390a8fabd46707df6a5f9e860fa97feef12f271fc65f')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --all-features --release
+  cargo build --frozen --all-features --release
 }
 
 package() {

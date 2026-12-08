@@ -16,10 +16,10 @@ optdepends=('steam: the Steam client gaki works alongside'
             'xdg-utils: open store and community links')
 provides=('gaki')
 conflicts=('gaki')
-# makepkg's LTO puts GCC bytecode in ring's C objects, which rust-lld can't link
+# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
 options=('!lto')
 source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 # Extra cargo features for both binaries, e.g. ('--features' 'store,social')
 # or ('--all-features'); empty builds the upstream defaults.

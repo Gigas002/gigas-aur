@@ -12,9 +12,10 @@ pkgbase = sweet-kde-theme-git
 	optdepends = sweet-cursors-git: KDE cursors
 	optdepends = sweet-kvantum-git: kvantum theme
 	optdepends = sweet-folders-git: folder icons
+	provides = sweet-kde-theme
 	conflicts = plasma5-themes-sweet-kde-git
 	conflicts = plasma5-themes-sweet-full-git
 	source = Sweet-kde::git+https://github.com/Gigas002/Sweet-kde.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = sweet-kde-theme-git

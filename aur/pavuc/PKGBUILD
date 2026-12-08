@@ -11,13 +11,19 @@ license=('GPL-3.0-or-later')
 depends=(libpulse)
 makedepends=(cargo)
 optdepends=('pipewire-pulse: PipeWire PulseAudio compatibility layer')
+conflicts=('pavuc-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('9506bd30c769f74f5d5d7038b7cd60fe42e1d7f30e37235e2be36e1d76ba8bfe5781c208bf191a9df54582ec079eeb4af826146ee919666851f88b5907d3b810')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --release
+  cargo build --frozen --release
 }
 
 package() {

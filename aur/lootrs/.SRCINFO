@@ -12,6 +12,7 @@ pkgbase = lootrs
 	optdepends = wine: wine runner
 	optdepends = umu-launcher: Proton runner
 	optdepends = winetricks: lootrs tricks for the wine runner
+	conflicts = lootrs-git
 	source = lootrs-0.2.0.tar.gz::https://github.com/Gigas002/lootrs/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = 7ea61dc6eb2555fa72e2063212daf9432c2a1fb8851c3da6e35b1657d84b3b83e79ac75a7deda685ee3e7ce88a2cbea2be0f57771763bdc1ee9bb83305e836ac
 

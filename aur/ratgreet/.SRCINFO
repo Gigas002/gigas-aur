@@ -9,6 +9,7 @@ pkgbase = ratgreet
 	makedepends = cargo
 	depends = greetd
 	depends = gcc-libs
+	conflicts = ratgreet-git
 	source = ratgreet-0.2.0.tar.gz::https://github.com/Gigas002/ratgreet/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = dc60d7e4cc80badee833d28d9d0fa86e41df58adacf80413c48ad6d9991a66f588fab627d960ca0304d63f0dcd4bd0d60e04f4fde96e9d0b2f83f284d15f7810
 

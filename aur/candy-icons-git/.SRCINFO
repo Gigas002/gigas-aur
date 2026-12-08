@@ -4,12 +4,12 @@ pkgbase = candy-icons-git
 	pkgrel = 1
 	url = https://github.com/EliverLara/candy-icons
 	arch = any
-	license = GPL3
+	license = GPL-3.0-only
 	makedepends = git
 	provides = candy-icons
 	conflicts = candy-icons
 	options = !strip
 	source = git+https://github.com/EliverLara/candy-icons.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = candy-icons-git

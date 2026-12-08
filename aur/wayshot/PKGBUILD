@@ -9,6 +9,7 @@ license=(GPL-3.0-or-later BSD-2-Clause)
 depends=(gcc-libs glibc cairo pango glib2 libdrm mesa wayland)
 optdepends=('slurp: alternative for region selection')
 makedepends=(cargo git scdoc)
+conflicts=('wayshot-git')
 source=("git+$url#tag=v$pkgver")
 b2sums=('87d5f365c55e71dffe9d1d283a59d420d84e38c6e51213a871dc539ad000b15d68e51e3370a43576f37821b77c85c878eb0c64c1c3bfc24b49a6b368d8ea2022')
 

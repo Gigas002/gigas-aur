@@ -17,7 +17,7 @@ optdepends=('xdg-utils: open media with default applications'
 provides=('tgrs')
 conflicts=('tgrs')
 source=("$_pkgname::git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"

@@ -7,7 +7,7 @@ pkgbase = waysip-git
 	license = MIT
 	makedepends = git
 	makedepends = cargo
-	makedepends = pkg-config
+	makedepends = pkgconf
 	depends = wayland
 	depends = pango
 	depends = cairo
@@ -15,6 +15,6 @@ pkgbase = waysip-git
 	provides = waysip=r321.cebca5c
 	conflicts = waysip
 	source = waysip::git+https://github.com/waycrate/waysip.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = waysip-git

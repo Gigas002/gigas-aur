@@ -11,21 +11,21 @@ license=('GPL-3.0-only')
 depends=(git)
 makedepends=(cargo)
 optdepends=('github-cli: route GitHub API requests through authenticated CLI instead of client-side API keys')
+conflicts=('wau-git')
+# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
+options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('097a2c9f773bbebe7ef0016325e404fadfdc4abe154a138eb6e471be49e9f7b81337068cb8ec9bb537c8cc95b605cffce849be2934f86a411a4019949309fc88')
 
 
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "$_pkgname-$pkgver"
-  # aws-lc-sys (pulled in transitively via reqwest->rustls->aws-lc-rs) only strips -flto*
-  # from CFLAGS for FIPS builds (see its cmake_builder.rs); with LTO in CFLAGS the vendored
-  # BoringSSL is compiled to GIMPLE objects that rustc/lld can't resolve, breaking the link
-  # with "undefined symbol: aws_lc_*" for a non-FIPS build. Strip LTO flags for this build only.
-  local _strip_lto='s/-flto[^ ]*//g; s/-f(no-)?fat-lto-objects//g'
-  export CFLAGS=$(sed -E "$_strip_lto" <<< "$CFLAGS")
-  export CXXFLAGS=$(sed -E "$_strip_lto" <<< "$CXXFLAGS")
-  export LDFLAGS=$(sed -E "$_strip_lto" <<< "$LDFLAGS")
-  cargo build --release --all-features
+  cargo build --frozen --release --all-features
 }
 
 package() {

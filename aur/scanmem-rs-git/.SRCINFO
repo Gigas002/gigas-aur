@@ -17,6 +17,6 @@ pkgbase = scanmem-rs-git
 	conflicts = gameconqueror
 	conflicts = libscanmem
 	source = scanmem-rs::git+https://github.com/Gigas002/scanmem-rs.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = scanmem-rs-git

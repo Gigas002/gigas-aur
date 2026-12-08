@@ -9,14 +9,19 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('GPL-3.0-only')
 makedepends=('cargo')
-options=('!strip')
+conflicts=('calendar-tui-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('a2b4c149768386dec3a09bbb6b36a175e513b0f983e6f9b6b9593d35bba7aaf25b5620935c38fe66060373ff803c9e63c96e286d9ad6ba7d89261d5070f6b095')
 
 
+prepare() {
+    cd "$_pkgname-$pkgver"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
     cd "$_pkgname-$pkgver"
-    cargo build --release --all-features
+    cargo build --frozen --release --all-features
 }
 
 package() {

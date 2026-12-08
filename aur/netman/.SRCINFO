@@ -8,6 +8,7 @@ pkgbase = netman
 	makedepends = cargo
 	depends = networkmanager
 	depends = dbus
+	conflicts = netman-git
 	source = netman-0.2.0.tar.gz::https://github.com/Gigas002/netman/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = c3d4f084f1e3107d1288bf93fec76875601a7cdc176c3b2755adc2516f58b1a222af83a9f9e0a02005b92774898f23a19540a758dc1a99851a0aa409a9ef3f57
 

@@ -8,14 +8,19 @@ arch=('x86_64')
 url="https://github.com/waycrate/waysip"
 license=('MIT')
 depends=(wayland pango cairo glib2)
-makedepends=(cargo)
+makedepends=(cargo pkgconf)
 conflicts=("${pkgname}-git")
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('b63637ef5aea217096974a84181575ed15452ee0a157da83aa103cc4a488a9b725d3876cfabfe342f7ea7f426dc5576bf3b1b6d1cf8dbc9bd9c396c21fc2e788')
 
+prepare() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
-  cargo build --release --all-features
+  cargo build --frozen --release --all-features
 }
 
 package() {

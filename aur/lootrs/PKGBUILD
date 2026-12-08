@@ -13,6 +13,7 @@ makedepends=('cargo')
 optdepends=('wine: wine runner'
             'umu-launcher: Proton runner'
             'winetricks: lootrs tricks for the wine runner')
+conflicts=('lootrs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('7ea61dc6eb2555fa72e2063212daf9432c2a1fb8851c3da6e35b1657d84b3b83e79ac75a7deda685ee3e7ce88a2cbea2be0f57771763bdc1ee9bb83305e836ac')
 

@@ -20,6 +20,6 @@ pkgbase = tgrs-git
 	provides = tgrs
 	conflicts = tgrs
 	source = tgrs::git+https://github.com/Gigas002/tgrs.git
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = tgrs-git

@@ -8,27 +8,32 @@ pkgdesc="Minimal Wayland image viewer"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('AGPL-3.0-only')
-makedepends=('git' 'cargo' 'pkg-config')
+makedepends=('git' 'cargo' 'pkgconf')
 depends=('wayland' 'libxkbcommon' 'dav1d')
 optdepends=('vulkan-icd-loader: GPU-accelerated rendering via Vulkan')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-options=('!strip')
 source=("git+$url.git")
-sha256sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
 	cd "$srcdir/$_pkgname"
 	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+	cd "$srcdir/$_pkgname"
+	cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
 	cd "$srcdir/$_pkgname"
-	cargo build --release -p imgvwr --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
+	cargo build --frozen --release -p imgvwr --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
 }
 
 package() {
 	cd "$srcdir/$_pkgname"
 	install -Dm0755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 	install -Dm644 "docs/$_pkgname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

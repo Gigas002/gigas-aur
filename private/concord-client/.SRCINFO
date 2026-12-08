@@ -20,6 +20,7 @@ pkgbase = concord-client
 	optdepends = xdg-desktop-portal: screen sharing and global push-to-talk shortcuts
 	provides = concord
 	conflicts = concord
+	conflicts = concord-client-git
 	options = !strip
 	options = !lto
 	source = concord-2.7.4.tar.gz::https://github.com/chojs23/concord/archive/refs/tags/v2.7.4.tar.gz
