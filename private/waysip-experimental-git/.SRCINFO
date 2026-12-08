@@ -11,8 +11,10 @@ pkgbase = waysip-experimental-git
 	depends = wayland
 	depends = fontconfig
 	provides = waysip=r339.b6ee28c
+	provides = waysip-experimental
 	conflicts = waysip
 	conflicts = waysip-git
+	conflicts = waysip-experimental
 	source = waysip::git+https://github.com/Gigas002/waysip.git#branch=experimental/audit
 	b2sums = SKIP
 

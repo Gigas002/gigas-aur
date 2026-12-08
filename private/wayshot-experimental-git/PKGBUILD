@@ -15,8 +15,8 @@ optdepends=(
   'slurp: interactive region selection'
   'waysip: interactive region selection (Wayland-native)'
 )
-provides=(${_pkgname})
-conflicts=(${_pkgname} "${_pkgname}-git")
+provides=(${_pkgname} "${_pkgname}-experimental")
+conflicts=(${_pkgname} "${_pkgname}-git" "${_pkgname}-experimental")
 source=("$_pkgname::git+$url.git#branch=experimental/audit")
 b2sums=('SKIP')
 

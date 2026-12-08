@@ -13,9 +13,11 @@ pkgbase = scanmem-rs-git
 	provides = scanmem
 	provides = gameconqueror
 	provides = libscanmem
+	provides = scanmem-rs
 	conflicts = scanmem
 	conflicts = gameconqueror
 	conflicts = libscanmem
+	conflicts = scanmem-rs
 	source = scanmem-rs::git+https://github.com/Gigas002/scanmem-rs.git
 	b2sums = SKIP
 

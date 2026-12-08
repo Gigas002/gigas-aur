@@ -24,7 +24,9 @@ pkgbase = alacritty-kitty-git
 	depends = libxrandr
 	optdepends = ncurses: for alacritty terminfo database
 	provides = alacritty
+	provides = alacritty-kitty
 	conflicts = alacritty
+	conflicts = alacritty-kitty
 	source = alacritty::git+https://github.com/Gigas002/alacritty.git#branch=feature/kitty-protocol-graphics
 	b2sums = SKIP
 

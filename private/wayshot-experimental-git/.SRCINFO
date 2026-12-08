@@ -15,8 +15,10 @@ pkgbase = wayshot-experimental-git
 	optdepends = slurp: interactive region selection
 	optdepends = waysip: interactive region selection (Wayland-native)
 	provides = wayshot
+	provides = wayshot-experimental
 	conflicts = wayshot
 	conflicts = wayshot-git
+	conflicts = wayshot-experimental
 	source = wayshot::git+https://github.com/Gigas002/wayshot.git#branch=experimental/audit
 	b2sums = SKIP
 

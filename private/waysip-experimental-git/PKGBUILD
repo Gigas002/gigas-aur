@@ -10,8 +10,8 @@ url="https://github.com/Gigas002/waysip"
 license=('MIT')
 depends=(wayland fontconfig)
 makedepends=(git cargo pkgconf)
-provides=("${_pkgname}=${pkgver}")
-conflicts=("${_pkgname}" "${_pkgname}-git")
+provides=("${_pkgname}=${pkgver}" "${_pkgname}-experimental")
+conflicts=("${_pkgname}" "${_pkgname}-git" "${_pkgname}-experimental")
 source=("$_pkgname::git+$url.git#branch=experimental/audit")
 b2sums=('SKIP')
 

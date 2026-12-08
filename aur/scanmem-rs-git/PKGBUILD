@@ -10,8 +10,8 @@ url='https://github.com/Gigas002/scanmem-rs'
 license=('GPL-3.0-or-later' 'LGPL-3.0-or-later')
 depends=('gcc-libs')
 makedepends=('cargo' 'git')
-provides=('scanmem' 'gameconqueror' 'libscanmem')
-conflicts=('scanmem' 'gameconqueror' 'libscanmem')
+provides=('scanmem' 'gameconqueror' 'libscanmem' 'scanmem-rs')
+conflicts=('scanmem' 'gameconqueror' 'libscanmem' 'scanmem-rs')
 source=("$_pkgname::git+$url.git")
 b2sums=('SKIP')
 
