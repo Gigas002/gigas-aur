@@ -1,16 +1,15 @@
 pkgbase = abar
-	pkgdesc = Minimalistic Wayland-native bar with pango and cairo
-	pkgver = 0.2.0
+	pkgdesc = Minimalistic Wayland-native bar rendered with vello_cpu and parley
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/abar
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cargo
-	depends = cairo
-	depends = pango
 	depends = wayland
+	depends = fontconfig
 	optdepends = socat
-	source = abar-0.2.0.tar.gz::https://github.com/Gigas002/abar/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = ccc415dbc7e71dfa9eafb0ecd2f01fe2a4074a108c000c18517fc19923f82c121290a5539a07c937e3659790b2374d25bff13720f0a2e204515eb0c0f3e36c7b
+	source = abar-0.3.0.tar.gz::https://github.com/Gigas002/abar/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = 19f7a5671c4bab13605e8a761ebbd4b0270f3bee8244686672f8c7a1abce9e2a6e498d8b18ad3f3b4accd5b48aeba4066994132fcbe36af8dc042bacfb9346d3
 
 pkgname = abar

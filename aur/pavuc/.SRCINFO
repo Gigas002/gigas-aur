@@ -1,6 +1,6 @@
 pkgbase = pavuc
 	pkgdesc = A pavucontrol analogue TUI built with ratatui
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/pavuc
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = pavuc
 	makedepends = cargo
 	depends = libpulse
 	optdepends = pipewire-pulse: PipeWire PulseAudio compatibility layer
-	source = pavuc-0.1.0.tar.gz::https://github.com/Gigas002/pavuc/archive/refs/tags/v0.1.0.tar.gz
-	b2sums = d799b73e246b092344cba85c39bb9b71e40a0374cc31e9e9d355860f105ee51c89226403c14ca13f12952985b3247ccc3c21216a43d496d32da62191212d5434
+	source = pavuc-0.2.0.tar.gz::https://github.com/Gigas002/pavuc/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = 9506bd30c769f74f5d5d7038b7cd60fe42e1d7f30e37235e2be36e1d76ba8bfe5781c208bf191a9df54582ec079eeb4af826146ee919666851f88b5907d3b810
 
 pkgname = pavuc

@@ -1,0 +1,5 @@
+[xdg-desktop-portal-gigas]
+source = "github"
+github = "Gigas002/xdg-desktop-portal-gigas"
+use_latest_release = true
+prefix = "v"

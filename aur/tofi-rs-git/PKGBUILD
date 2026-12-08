@@ -8,10 +8,10 @@ pkgdesc="A Wayland application launcher — Rust port of tofi"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('MIT')
-makedepends=('git' 'cargo')
-depends=('wayland' 'cairo' 'pango' 'harfbuzz' 'libxkbcommon')
-provides=("tofi=${pkgver}")
-conflicts=('tofi' 'tofi-git')
+makedepends=('git' 'cargo' 'pkgconf')
+depends=('wayland' 'fontconfig' 'libxkbcommon')
+provides=("tofi=${pkgver}" 'tofi-rs')
+conflicts=('tofi' 'tofi-git' 'tofi-rs')
 options=('!strip')
 source=("$_pkgname::git+$url.git")
 b2sums=('SKIP')
@@ -23,7 +23,7 @@ pkgver() {
 
 build() {
     cd "$srcdir/$_pkgname"
-    cargo build --release
+    cargo build --release -p tofi-rs --no-default-features --features wayland,vello,history,logging
 }
 
 package() {

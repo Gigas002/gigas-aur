@@ -2,7 +2,7 @@
 
 _pkgname="pavuc"
 pkgname=pavuc
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A pavucontrol analogue TUI built with ratatui"
 arch=("x86_64")
@@ -12,7 +12,7 @@ depends=(libpulse)
 makedepends=(cargo)
 optdepends=('pipewire-pulse: PipeWire PulseAudio compatibility layer')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('d799b73e246b092344cba85c39bb9b71e40a0374cc31e9e9d355860f105ee51c89226403c14ca13f12952985b3247ccc3c21216a43d496d32da62191212d5434')
+b2sums=('9506bd30c769f74f5d5d7038b7cd60fe42e1d7f30e37235e2be36e1d76ba8bfe5781c208bf191a9df54582ec079eeb4af826146ee919666851f88b5907d3b810')
 
 
 build() {

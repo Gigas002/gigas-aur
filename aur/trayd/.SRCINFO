@@ -1,13 +1,13 @@
 pkgbase = trayd
 	pkgdesc = Minimalistic Wayland system tray daemon with IPC socket
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/trayd
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cargo
 	depends = dbus
-	source = trayd-0.2.0.tar.gz::https://github.com/Gigas002/trayd/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = b54cb8213edbc69c90f20679272821a393ce3c8176cd152be5e66e7c612c67dcae0b32ff9deca680cecd3a6298030e67dd0638949a105301c96e9787f559fae6
+	source = trayd-0.3.0.tar.gz::https://github.com/Gigas002/trayd/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = 266524d3479a50a47aa9d225b1cb7c06a5339d143683046b63af5056ff5c523672c6bf082bfc9bb7195e390a8fabd46707df6a5f9e860fa97feef12f271fc65f
 
 pkgname = trayd

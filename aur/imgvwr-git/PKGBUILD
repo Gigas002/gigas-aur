@@ -24,7 +24,7 @@ pkgver() {
 
 build() {
 	cd "$srcdir/$_pkgname"
-	cargo build --release --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
+	cargo build --release -p imgvwr --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
 }
 
 package() {

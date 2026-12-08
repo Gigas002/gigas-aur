@@ -2,17 +2,17 @@
 
 _pkgname="poshanka"
 pkgname=poshanka
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Wayland-native popup renderer that subscribes to notred (or similar FDN daemon)"
 arch=("x86_64")
 url="https://github.com/Gigas002/poshanka"
 license=('GPL-3.0-only')
-depends=(wayland cairo pango)
+depends=(wayland fontconfig)
 makedepends=(cargo)
 optdepends=('notred: default notification provider (notredctl CLI) that poshanka subscribes to')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('7868e7dfedd708fb2f3ec6dbdb5caee4b9f10a0d4799f56eee922accdf04637bcea86d6d50228bacfb687efd575d9ad268b1093f379148ec83efc9f2d38973d6')
+b2sums=('a871adfb1a58deeeed86cb21ab53ce55eca7ca585429db65ebfee42ec5bccfc0430b5ef9dcce6131b5701b608df898c8e7f84c02bc98b219abd16448bb44e66b')
 
 
 build() {

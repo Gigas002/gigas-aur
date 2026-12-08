@@ -1,0 +1,5 @@
+[alacritty-kitty]
+source = "github"
+github = "Gigas002/alacritty"
+use_max_tag = true
+prefix = "v"

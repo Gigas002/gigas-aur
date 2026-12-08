@@ -1,0 +1,20 @@
+pkgbase = xdg-desktop-portal-gigas-git
+	pkgdesc = Extensible XDG Desktop Portal backend with script-driven terminal file chooser
+	pkgver = r18.f716a78
+	pkgrel = 1
+	url = https://github.com/Gigas002/xdg-desktop-portal-gigas
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = xdg-desktop-portal
+	provides = xdg-desktop-portal-gigas
+	provides = xdg-desktop-portal-impl
+	conflicts = xdg-desktop-portal-gigas
+	source = xdg-desktop-portal-gigas::git+https://github.com/Gigas002/xdg-desktop-portal-gigas.git
+	b2sums = SKIP
+
+pkgname = xdg-desktop-portal-gigas-git

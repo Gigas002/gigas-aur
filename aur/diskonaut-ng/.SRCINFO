@@ -1,6 +1,6 @@
 pkgbase = diskonaut-ng
 	pkgdesc = Diskonaut fork
-	pkgver = 0.13.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/diskonaut-ng
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = diskonaut-ng
 	makedepends = scdoc
 	provides = diskonaut
 	conflicts = diskonaut
-	source = diskonaut-ng-0.13.0.tar.gz::https://github.com/Gigas002/diskonaut-ng/archive/refs/tags/v0.13.0.tar.gz
-	b2sums = d7aea6d6062e8afbe8b57ac1c0e0561c4c55b94e2874ae3fefd82152097a51d7ee90753897baf20c30d24145fdf29692f77a532f5c809e45d07d239e140573b5
+	source = diskonaut-ng-0.14.0.tar.gz::https://github.com/Gigas002/diskonaut-ng/archive/refs/tags/v0.14.0.tar.gz
+	b2sums = dc8b8bb3fdf4f4976d2c18853be4f347264311f7aafbe5e3688c993673024f461cd8742eee8694174a900bb6efa014bdfae27bca4472526a30517f9df66d64ee
 
 pkgname = diskonaut-ng

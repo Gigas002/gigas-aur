@@ -2,7 +2,7 @@
 
 _pkgname=ratgreet
 pkgname=ratgreet
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Terminal login greeter for greetd, built with Rust and ratatui'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('greetd' 'gcc-libs')
 makedepends=('cargo')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('88cc3e3e70d788ef056cee538c43526243cba7103782b7438f5f172b7da7662a9fe3c8098d5fe168b305ec21feb289aba18d7a9fb34323829940e90dc1229dc0')
+b2sums=('dc60d7e4cc80badee833d28d9d0fa86e41df58adacf80413c48ad6d9991a66f588fab627d960ca0304d63f0dcd4bd0d60e04f4fde96e9d0b2f83f284d15f7810')
 
 
 prepare() {

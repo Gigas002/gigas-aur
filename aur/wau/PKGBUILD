@@ -2,7 +2,7 @@
 
 _pkgname="wau"
 pkgname=wau
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="World of Warcraft Addon Updater"
 arch=("x86_64")
@@ -12,7 +12,7 @@ depends=(git)
 makedepends=(cargo)
 optdepends=('github-cli: route GitHub API requests through authenticated CLI instead of client-side API keys')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('8428f330814978d895d86b44f384bd717e78038db0755f864115979a940628d2dc59a7b4819cf141df1f12caebb2242f8e07df41d5523fe419e7f6c7791c1138')
+b2sums=('097a2c9f773bbebe7ef0016325e404fadfdc4abe154a138eb6e471be49e9f7b81337068cb8ec9bb537c8cc95b605cffce849be2934f86a411a4019949309fc88')
 
 
 build() {

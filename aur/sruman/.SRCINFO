@@ -1,6 +1,6 @@
 pkgbase = sruman
 	pkgdesc = Steam Linux Runtime manager and launcher for native games, without Steam
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/sruman
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sruman
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = sruman-0.1.0.tar.gz::https://github.com/Gigas002/sruman/archive/refs/tags/v0.1.0.tar.gz
-	b2sums = ca15cf681d6564838d1c762ae3c5e599d811b4a08f78a65bad048e741d83faa6e4e93665b66686c2ffc4c9f40f178570995295d6c508b1a27eb22ae1c850e317
+	source = sruman-0.2.0.tar.gz::https://github.com/Gigas002/sruman/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = 8c46a3d826f39b1c7bc9eb892e554d420448c72caf39c6f5b8e201b35a0f0ba48874a6cb0ac25fb419f362e94e5700e0a711c781a6e151152a61a1b9eb025a6f
 
 pkgname = sruman

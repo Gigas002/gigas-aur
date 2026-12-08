@@ -2,7 +2,7 @@
 
 _pkgname=gaki
 pkgname=gaki
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('steam: the Steam client gaki works alongside'
 # makepkg's LTO puts GCC bytecode in ring's C objects, which rust-lld can't link
 options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('c317e1a58502138aedfe006a2299c6861bab28bea96372211722742849e2d1aac5afd2e4478f5fb88eaca97d46acf22b1d49d9d0ef8493df601484f53dc87e87')
+b2sums=('36d15a61f5b6001e0f9e67e1244dc7d87e90d33d83398fd3f507bd89ec409e957b74bcc9b5cb64bf2509f950de0087a2e66e3607e853b4fd021deead8c46ad19')
 
 # Extra cargo features for both binaries, e.g. ('--features' 'store,social')
 # or ('--all-features'); empty builds the upstream defaults.

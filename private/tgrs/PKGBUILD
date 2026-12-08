@@ -2,7 +2,7 @@
 
 _pkgname=tgrs
 pkgname=tgrs
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='A simple TUI for Telegram'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('xdg-utils: open media with default applications'
             'keepassxc: alternative Secret Service provider'
             'notification-daemon: desktop notifications (or any other notification server)')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('57ff0fa51cf2e0cd0e85c84d0858edfff8b2b3cbe54b8ebe17161d6d78478e0371647a6a9176b0f4d4b4c9783152115f617d75dfba78d97b14a11d6de3c6fcc1')
+b2sums=('b329a1066f5467f73cdb32d40ac0b05d57940018039edf76b18a79e1d95db13aa935d63f35b97a513c4ef0b606fd56caa4adebc1b9f939e6db9044c55eaa28c1')
 
 
 prepare() {

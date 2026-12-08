@@ -2,7 +2,7 @@
 
 pkgname=imgvwr
 _pkgname=imgvwr
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Minimal Wayland image viewer"
 arch=('x86_64' 'aarch64')
@@ -13,12 +13,12 @@ depends=('wayland' 'libxkbcommon' 'dav1d')
 optdepends=('vulkan-icd-loader: GPU-accelerated rendering via Vulkan')
 options=('!strip')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('d790ae0cb471d93529459ae8636d8431041ef2b24dbc0dc592d9b535603e0584d92aff14d4cbb28d313e90c59ff5347478ace29b5e4c0a051a0f8b1d2924f04e')
+b2sums=('b2e3f11cf4f42cdeee41728e27d8e60bd111eba0c459730e4bd998ce718035fc0189a346c5c2bd648c0ecb9409e39c3916f52fa2cd72c105c202908c3b654d99')
 
 
 build() {
 	cd "$_pkgname-$pkgver"
-	cargo build --release --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
+	cargo build --release -p imgvwr --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
 }
 
 package() {

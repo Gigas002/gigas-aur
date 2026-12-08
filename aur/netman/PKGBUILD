@@ -2,7 +2,7 @@
 
 _pkgname="netman"
 pkgname=netman
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="TUI applet analogue of network-manager-applet"
 arch=("x86_64")
@@ -12,7 +12,7 @@ depends=(networkmanager dbus)
 makedepends=(cargo)
 optdepends=()
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('9874d2df6183dfcb19c2dc40754b37d179004f31e272b6cd0da3edd9175848a8b8d16f96b4b276860d102a4a07bc93b6ce93bb25551fe93717b7b9cfb2bd3d01')
+b2sums=('c3d4f084f1e3107d1288bf93fec76875601a7cdc176c3b2755adc2516f58b1a222af83a9f9e0a02005b92774898f23a19540a758dc1a99851a0aa409a9ef3f57')
 
 
 build() {
