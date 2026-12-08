@@ -1,0 +1,35 @@
+# Maintainer: Gigas002 <gigas002@pm.me>
+
+_pkgname=cachyinstall
+pkgname=cachyinstall
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='TUI installer for a minimal, GUI-less CachyOS with bcachefs'
+arch=('x86_64')
+url="https://github.com/Gigas002/$_pkgname"
+license=('GPL-3.0-only')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+conflicts=('cachyinstall-git')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('02f137c453ca3345fc342743726e54b60f5d3242d5d335a804a32e05fdb3a53bba7f64ec71a5083914fa5cee23393b078bf141ae4154ee316b9751f75308c3ec')
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --release --frozen -p "$_pkgname"
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+}
