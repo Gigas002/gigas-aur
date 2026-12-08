@@ -1,0 +1,23 @@
+pkgbase = wayshot-experimental
+	pkgdesc = Screenshotting tool for wayland compositors
+	pkgver = 1.8.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/wayshot
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = scdoc
+	depends = gcc-libs
+	depends = glibc
+	depends = wayland
+	optdepends = wl-clipboard: copy screenshots to clipboard
+	optdepends = slurp: interactive region selection
+	optdepends = waysip: interactive region selection (Wayland-native)
+	provides = wayshot
+	conflicts = wayshot
+	conflicts = wayshot-git
+	conflicts = wayshot-experimental-git
+	source = wayshot-1.8.0.tar.gz::https://github.com/Gigas002/wayshot/archive/refs/tags/v1.8.0.tar.gz
+	b2sums = 44457d7621299759e95ef90a6a7e2ca9f982c69f8e497229714cdbf11dd88b935bb5da4434cf493309086b5fd099dcb6281185c2fe7c98842d75c11cc2e51847
+
+pkgname = wayshot-experimental

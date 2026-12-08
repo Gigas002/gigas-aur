@@ -1,0 +1,38 @@
+# Maintainer: gigas002 <gigas002@pm.me>
+
+_pkgname="wayshot"
+pkgname="${_pkgname}-experimental"
+pkgver=1.8.0
+pkgrel=1
+pkgdesc="Screenshotting tool for wayland compositors"
+arch=("x86_64")
+url="https://github.com/Gigas002/wayshot"
+license=('GPL-3.0-only')
+depends=(gcc-libs glibc wayland)
+makedepends=(cargo scdoc)
+optdepends=(
+  'wl-clipboard: copy screenshots to clipboard'
+  'slurp: interactive region selection'
+  'waysip: interactive region selection (Wayland-native)'
+)
+provides=(${_pkgname})
+conflicts=(${_pkgname} "${_pkgname}-git" "${_pkgname}-experimental-git")
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('44457d7621299759e95ef90a6a7e2ca9f982c69f8e497229714cdbf11dd88b935bb5da4434cf493309086b5fd099dcb6281185c2fe7c98842d75c11cc2e51847')
+
+build() {
+  cd "${_pkgname}-${pkgver}"
+  cargo build --release -p wayshot --no-default-features --features jpeg,jxl,logger
+  for f in docs/*.scd; do
+    scdoc < "$f" > "${f%.scd}"
+  done
+}
+
+package() {
+  cd "${_pkgname}-${pkgver}"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/${_pkgname}"
+  install -Dm644 LICENSE-GPL "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  for f in docs/wayshot.[0-9]; do
+    install -Dm644 "$f" "$pkgdir/usr/share/man/man${f##*.}/${f##*/}"
+  done
+}

@@ -1,0 +1,5 @@
+[wayshot-experimental]
+source = "github"
+github = "Gigas002/wayshot"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,19 @@
+pkgbase = waysip-experimental
+	pkgdesc = A wayland-native, blazing-fast area selection tool
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/waysip
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = wayland
+	depends = fontconfig
+	provides = waysip=0.8.0
+	conflicts = waysip
+	conflicts = waysip-git
+	conflicts = waysip-experimental-git
+	source = waysip-0.8.0.tar.gz::https://github.com/Gigas002/waysip/archive/refs/tags/v0.8.0.tar.gz
+	b2sums = 6d1517ffca3a5411764fdc0672e55248f50128e81ed28080f681bb5b5a42c47c72b68323f340e606eac0f6d24964da22c254ac9effc15da151d69cbb15daed0d
+
+pkgname = waysip-experimental

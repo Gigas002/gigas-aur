@@ -27,7 +27,7 @@ pkgver() {
 
 build() {
   cd "${_pkgname}"
-  cargo build --release --no-default-features --features jpeg,jxl,logger
+  cargo build --release -p wayshot --no-default-features --features jpeg,jxl,logger
   for f in docs/*.scd; do
     scdoc < "$f" > "${f%.scd}"
   done

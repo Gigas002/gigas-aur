@@ -8,8 +8,8 @@ pkgdesc="A wayland-native, blazing-fast area selection tool"
 arch=('x86_64')
 url="https://github.com/Gigas002/waysip"
 license=('MIT')
-depends=(wayland pango cairo glib2)
-makedepends=(git cargo pkg-config)
+depends=(wayland fontconfig)
+makedepends=(git cargo pkgconf)
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 source=("$_pkgname::git+$url.git#branch=experimental/audit")

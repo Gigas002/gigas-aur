@@ -7,11 +7,9 @@ pkgbase = waysip-experimental-git
 	license = MIT
 	makedepends = git
 	makedepends = cargo
-	makedepends = pkg-config
+	makedepends = pkgconf
 	depends = wayland
-	depends = pango
-	depends = cairo
-	depends = glib2
+	depends = fontconfig
 	provides = waysip=r339.b6ee28c
 	conflicts = waysip
 	conflicts = waysip-git
