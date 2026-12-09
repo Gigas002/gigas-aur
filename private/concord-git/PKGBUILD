@@ -1,7 +1,7 @@
 # Maintainer: Gigas002 <gigas002@pm.me>
 
 _pkgname="concord"
-pkgname="${_pkgname}-client-git"
+pkgname="${_pkgname}-git"
 pkgver=r1027.f41a58a
 pkgrel=1
 pkgdesc="A feature-rich TUI client for Discord"
@@ -11,8 +11,8 @@ license=('GPL-3.0-only')
 depends=(gcc-libs glibc alsa-lib libdrm libva libpipewire mesa)
 makedepends=(git cargo clang cmake nasm pkgconf)
 optdepends=('xdg-desktop-portal: screen sharing and global push-to-talk shortcuts')
-provides=(concord 'concord-client')
-conflicts=(concord 'concord-client')
+provides=(concord)
+conflicts=(concord)
 options=('!strip' '!lto')
 source=("${_pkgname}::git+$url.git")
 b2sums=('SKIP')

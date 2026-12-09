@@ -1,4 +1,4 @@
-pkgbase = concord-client-git
+pkgbase = concord-git
 	pkgdesc = A feature-rich TUI client for Discord
 	pkgver = r1027.f41a58a
 	pkgrel = 1
@@ -20,12 +20,10 @@ pkgbase = concord-client-git
 	depends = mesa
 	optdepends = xdg-desktop-portal: screen sharing and global push-to-talk shortcuts
 	provides = concord
-	provides = concord-client
 	conflicts = concord
-	conflicts = concord-client
 	options = !strip
 	options = !lto
 	source = concord::git+https://github.com/chojs23/concord.git
 	b2sums = SKIP
 
-pkgname = concord-client-git
+pkgname = concord-git

@@ -1,4 +1,4 @@
-[concord-client]
+[concord]
 source = "github"
 github = "chojs23/concord"
 use_latest_release = true
