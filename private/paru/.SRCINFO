@@ -19,6 +19,7 @@ pkgbase = paru
 	optdepends = bat: colored pkgbuild printing
 	optdepends = devtools: build in chroot and downloading pkgbuilds
 	conflicts = paru-git
+	options = !lto
 	backup = etc/paru.conf
 	source = paru-2.2.2.tar.gz::https://github.com/Gigas002/paru/archive/refs/tags/v2.2.2.tar.gz
 	b2sums = b10e9167942a583a0ab519c13a76cb03739ac1613e5964c27fe7f2c61de2eeb8fae22d073ad4bec5fe186efb2324f394641f14fcb7a03244bf1dd55f9dec1cd5

@@ -13,6 +13,7 @@ makedepends=('cargo' 'cmake')
 depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
 conflicts=('paru-git')
+options=('!lto')
 b2sums=('b10e9167942a583a0ab519c13a76cb03739ac1613e5964c27fe7f2c61de2eeb8fae22d073ad4bec5fe186efb2324f394641f14fcb7a03244bf1dd55f9dec1cd5')
 
 prepare() {
@@ -32,6 +33,7 @@ build() {
     export CARGO_PROFILE_RELEASE_LTO=off
   fi
 
+  export AWS_LC_SYS_USE_SYSTEM=0
   cargo build --frozen --features "${_features:-}" --release --target-dir target
   ./scripts/mkmo locale/
 }
