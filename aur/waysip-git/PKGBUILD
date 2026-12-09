@@ -1,4 +1,4 @@
-# Maintainer: gigas002 <gigas002@pm.me>
+# Maintainer: gigas002
 
 _pkgname="waysip"
 pkgname="${_pkgname}-git"
