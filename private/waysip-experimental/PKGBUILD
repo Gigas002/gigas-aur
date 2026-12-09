@@ -2,7 +2,7 @@
 
 _pkgname="waysip"
 pkgname="${_pkgname}-experimental"
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="A wayland-native, blazing-fast area selection tool"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=(cargo pkgconf)
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git" "${_pkgname}-experimental-git")
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('6d1517ffca3a5411764fdc0672e55248f50128e81ed28080f681bb5b5a42c47c72b68323f340e606eac0f6d24964da22c254ac9effc15da151d69cbb15daed0d')
+b2sums=('1046a53739a3e1c9f1eaa5f935a1d66061d66b86a284ca0d36b3755cfd98d571ac9fe0087ef154505758ea0fe8852c0a5468e11675c648d25d7054d48210adc7')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
