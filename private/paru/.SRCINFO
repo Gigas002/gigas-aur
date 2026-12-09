@@ -1,0 +1,26 @@
+pkgbase = paru
+	pkgdesc = Feature packed AUR helper
+	pkgver = 2.2.2
+	pkgrel = 1
+	url = https://github.com/Gigas002/paru
+	arch = i686
+	arch = pentium4
+	arch = x86_64
+	arch = arm
+	arch = armv7h
+	arch = armv6h
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = cmake
+	depends = git>=2.40
+	depends = pacman>=7.1
+	depends = libalpm.so
+	optdepends = bat: colored pkgbuild printing
+	optdepends = devtools: build in chroot and downloading pkgbuilds
+	conflicts = paru-git
+	backup = etc/paru.conf
+	source = paru-2.2.2.tar.gz::https://github.com/Gigas002/paru/archive/refs/tags/v2.2.2.tar.gz
+	b2sums = b10e9167942a583a0ab519c13a76cb03739ac1613e5964c27fe7f2c61de2eeb8fae22d073ad4bec5fe186efb2324f394641f14fcb7a03244bf1dd55f9dec1cd5
+
+pkgname = paru

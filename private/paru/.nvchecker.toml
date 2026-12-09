@@ -1,0 +1,5 @@
+[paru]
+source = "github"
+github = "Gigas002/paru"
+use_max_tag = true
+prefix = "v"
