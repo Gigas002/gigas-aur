@@ -5,7 +5,7 @@
 
 pkgname=ladybird
 epoch=1
-pkgver=2026.49.2
+pkgver=2026.50.0
 pkgrel=1
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
@@ -20,12 +20,10 @@ source=(
   "hb-fc-whole-archive.patch"
   "gcc-build.patch"
 )
-sha256sums=(
-  'SKIP'
-  'SKIP'
-  'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
-  '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
-)
+sha256sums=('cdbfcacce0833bf687c79dde914135cc37835dcb1cade7ec957deb729b4573c2'
+            '2a238fa46d9ce4fd7cd4b1088ed63dcdd030b3ccb21c4ed97c61c84564423f03'
+            'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
+            '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d')
 
 prepare() {
   export VCPKG_ROOT="${srcdir}/vcpkg"
