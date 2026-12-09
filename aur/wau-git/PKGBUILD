@@ -8,13 +8,11 @@ pkgdesc="World of Warcraft Addon Updater"
 arch=("x86_64")
 url="https://github.com/Gigas002/wau"
 license=('GPL-3.0-only')
-depends=(git)
-makedepends=(git cargo)
+depends=(git libcrypto-awslc libcrypto-awslc.so)
+makedepends=(git cargo pkgconf)
 optdepends=('github-cli: route GitHub API requests through authenticated CLI instead of client-side API keys')
 provides=(wau)
 conflicts=(wau)
-# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
-options=('!lto')
 source=("${_pkgname}::git+$url.git")
 b2sums=('SKIP')
 
@@ -30,6 +28,7 @@ prepare() {
 
 build() {
   cd "${_pkgname}"
+  export AWS_LC_SYS_USE_SYSTEM=1
   cargo build --frozen --release --all-features
 }
 

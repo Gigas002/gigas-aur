@@ -3,16 +3,14 @@
 _pkgname=sruman
 pkgname=sruman
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Steam Linux Runtime manager and launcher for native games, without Steam'
 arch=('x86_64')
 url='https://github.com/Gigas002/sruman'
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc')
-makedepends=('cargo')
+depends=('gcc-libs' 'glibc' 'libcrypto-awslc' 'libcrypto-awslc.so')
+makedepends=('cargo' 'pkgconf')
 conflicts=('sruman-git')
-# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
-options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('8c46a3d826f39b1c7bc9eb892e554d420448c72caf39c6f5b8e201b35a0f0ba48874a6cb0ac25fb419f362e94e5700e0a711c781a6e151152a61a1b9eb025a6f')
 
@@ -25,6 +23,7 @@ prepare() {
 build() {
   cd "$_pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  export AWS_LC_SYS_USE_SYSTEM=1
   cargo build --release --frozen -p "$_pkgname"
 }
 

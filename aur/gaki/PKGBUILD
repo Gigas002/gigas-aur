@@ -3,19 +3,19 @@
 _pkgname=gaki
 pkgname=gaki
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/gaki'
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'dbus')
+depends=('gcc-libs' 'glibc' 'dbus' 'libcrypto-awslc' 'libcrypto-awslc.so')
 makedepends=('cargo' 'pkgconf')
 optdepends=('steam: the Steam client gaki works alongside'
             'gnome-keyring: Secret Service provider for the session tokens'
             'keepassxc: alternative Secret Service provider'
             'xdg-utils: open store and community links')
 conflicts=('gaki-git')
-# aws-lc-sys C objects built with -flto cannot be linked by rustc/lld
+# psm/stacker C/asm objects built with -flto cannot be linked by rustc/lld
 options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('36d15a61f5b6001e0f9e67e1244dc7d87e90d33d83398fd3f507bd89ec409e957b74bcc9b5cb64bf2509f950de0087a2e66e3607e853b4fd021deead8c46ad19')
@@ -33,6 +33,14 @@ prepare() {
 build() {
   cd "$_pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  export AWS_LC_SYS_USE_SYSTEM=1
+  # Prepend AWS-LC's libdir so -lcrypto resolves to libcrypto-awslc before
+  # libdbus-sys's -L/usr/lib finds OpenSSL's libcrypto.so.
+  local _awslc_libdir
+  _awslc_libdir="$(pkg-config --variable=libdir libcrypto-awslc)"
+  if [[ -n "$_awslc_libdir" && "$_awslc_libdir" != /usr/lib ]]; then
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-L native=$_awslc_libdir"
+  fi
   cargo build --release --frozen -p gaki-cli -p gaki-tui "${_features[@]}"
 }
 

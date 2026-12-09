@@ -2,15 +2,15 @@
 
 pkgname=mitos
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast and minimal modal text editor'
 arch=('x86_64')
 url='https://mitos.computer'
 license=('MPL-2.0')
-depends=('gcc-libs' 'glibc')
-makedepends=('cargo')
+depends=('gcc-libs' 'glibc' 'libcrypto-awslc' 'libcrypto-awslc.so')
+makedepends=('cargo' 'pkgconf')
 conflicts=('mitos-git')
-# makepkg's LTO turns the bundled C (tree-sitter, aws-lc) into GCC LTO objects
+# makepkg's LTO turns the bundled C (tree-sitter) into GCC LTO objects
 # that the Rust link (lld) can't read; the opt profile does its own LTO.
 options=('!lto' '!debug')
 optdepends=(
@@ -38,6 +38,7 @@ build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export AWS_LC_SYS_USE_SYSTEM=1
   # Where `ms` looks for its runtime when the user has none of their own.
   export MITOS_DEFAULT_RUNTIME=/usr/lib/mitos/runtime
 

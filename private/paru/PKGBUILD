@@ -2,18 +2,17 @@
 
 pkgname=paru
 pkgver=2.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Feature packed AUR helper'
 url='https://github.com/Gigas002/paru'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 backup=('etc/paru.conf')
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
 license=('GPL-3.0-or-later')
-makedepends=('cargo' 'cmake')
-depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so')
+makedepends=('cargo' 'pkgconf')
+depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so' 'libcrypto-awslc' 'libcrypto-awslc.so')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
 conflicts=('paru-git')
-options=('!lto')
 b2sums=('b10e9167942a583a0ab519c13a76cb03739ac1613e5964c27fe7f2c61de2eeb8fae22d073ad4bec5fe186efb2324f394641f14fcb7a03244bf1dd55f9dec1cd5')
 
 prepare() {
@@ -33,7 +32,14 @@ build() {
     export CARGO_PROFILE_RELEASE_LTO=off
   fi
 
-  export AWS_LC_SYS_USE_SYSTEM=0
+  export AWS_LC_SYS_USE_SYSTEM=1
+  # Prepend AWS-LC's libdir so -lcrypto resolves to libcrypto-awslc before
+  # alpm-sys's -L/usr/lib finds OpenSSL's libcrypto.so.
+  local _awslc_libdir
+  _awslc_libdir="$(pkg-config --variable=libdir libcrypto-awslc)"
+  if [[ -n "$_awslc_libdir" && "$_awslc_libdir" != /usr/lib ]]; then
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-L native=$_awslc_libdir"
+  fi
   cargo build --frozen --features "${_features:-}" --release --target-dir target
   ./scripts/mkmo locale/
 }

@@ -10,8 +10,8 @@ source=("$_pkgname::git+$url.git")
 backup=('etc/paru.conf')
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
 license=('GPL-3.0-or-later')
-makedepends=('cargo' 'cmake' 'git')
-depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so')
+makedepends=('cargo' 'git' 'pkgconf')
+depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so' 'libcrypto-awslc' 'libcrypto-awslc.so')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
 provides=('paru')
 conflicts=('paru')
@@ -43,6 +43,14 @@ build() {
     export CARGO_PROFILE_RELEASE_LTO=off
   fi
 
+  export AWS_LC_SYS_USE_SYSTEM=1
+  # Prepend AWS-LC's libdir so -lcrypto resolves to libcrypto-awslc before
+  # alpm-sys's -L/usr/lib finds OpenSSL's libcrypto.so.
+  local _awslc_libdir
+  _awslc_libdir="$(pkg-config --variable=libdir libcrypto-awslc)"
+  if [[ -n "$_awslc_libdir" && "$_awslc_libdir" != /usr/lib ]]; then
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-L native=$_awslc_libdir"
+  fi
   PARU_VERSION=$pkgver cargo build --frozen --features "${_features:-}" --release --target-dir target
   ./scripts/mkmo locale/
 }

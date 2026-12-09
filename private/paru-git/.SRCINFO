@@ -12,11 +12,13 @@ pkgbase = paru-git
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	makedepends = cmake
 	makedepends = git
+	makedepends = pkgconf
 	depends = git>=2.40
 	depends = pacman>=7.1
 	depends = libalpm.so
+	depends = libcrypto-awslc
+	depends = libcrypto-awslc.so
 	optdepends = bat: colored pkgbuild printing
 	optdepends = devtools: build in chroot and downloading pkgbuilds
 	provides = paru

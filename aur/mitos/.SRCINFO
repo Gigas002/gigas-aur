@@ -1,13 +1,16 @@
 pkgbase = mitos
 	pkgdesc = Fast and minimal modal text editor
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://mitos.computer
 	arch = x86_64
 	license = MPL-2.0
 	makedepends = cargo
+	makedepends = pkgconf
 	depends = gcc-libs
 	depends = glibc
+	depends = libcrypto-awslc
+	depends = libcrypto-awslc.so
 	optdepends = wl-clipboard: Wayland clipboard support
 	optdepends = xclip: X11 clipboard support
 	optdepends = xsel: X11 clipboard support
