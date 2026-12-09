@@ -1,0 +1,5 @@
+[bald-bin]
+source = "github"
+github = "kevinheavey/bald"
+use_latest_release = true
+prefix = "v"
