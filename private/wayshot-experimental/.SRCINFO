@@ -1,6 +1,6 @@
 pkgbase = wayshot-experimental
 	pkgdesc = Screenshotting tool for wayland compositors
-	pkgver = 1.8.0
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/wayshot
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = wayshot-experimental
 	conflicts = wayshot
 	conflicts = wayshot-git
 	conflicts = wayshot-experimental-git
-	source = wayshot-1.8.0.tar.gz::https://github.com/Gigas002/wayshot/archive/refs/tags/v1.8.0.tar.gz
-	b2sums = 44457d7621299759e95ef90a6a7e2ca9f982c69f8e497229714cdbf11dd88b935bb5da4434cf493309086b5fd099dcb6281185c2fe7c98842d75c11cc2e51847
+	source = wayshot-1.9.0.tar.gz::https://github.com/Gigas002/wayshot/archive/refs/tags/v1.9.0.tar.gz
+	b2sums = 666de59b986ec65bdf93045226044af613ea580a149ed9c3711fa2f1e3dd2c951a5e63576532347e26e85e4af95296241b4ea04706170d5a069a50685f943c5e
 
 pkgname = wayshot-experimental
