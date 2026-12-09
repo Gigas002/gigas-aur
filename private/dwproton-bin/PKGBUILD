@@ -2,7 +2,7 @@
 # Original maintainer: Shira Nguyen <sn3446409@gmail.com>
 
 _pkgname=dwproton
-pkgname=${_pkgname}-slim-bin
+pkgname=${_pkgname}-bin
 _srcver=11.0-18
 pkgver=${_srcver//-/_}
 pkgrel=1
@@ -13,7 +13,7 @@ url="https://dawn.wine/dawn-winery/dwproton"
 license=('BSD-2-Clause' 'LGPL-2.1-only' 'Zlib' 'MIT' 'MPL-2.0' 'custom')
 options=(!strip emptydirs)
 provides=('proton' 'dwproton')
-conflicts=('dwproton-bin')
+conflicts=('dwproton')
 _srcdir="${_pkgname}-${_srcver}-${CARCH}"
 source=("${url}/releases/download/${_pkgname}-${_srcver}/${_srcdir}.tar.xz")
 sha512sums=('0da303b774dcd1193419c548c02e3d6f45c2bb92a123768931465fe845fe89c61a373d775bd03f87b0b217800e747af31d314ad3bac74ced9017079bc9b72e9d')

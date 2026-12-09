@@ -1,4 +1,4 @@
-pkgbase = dwproton-slim-bin
+pkgbase = dwproton-bin
 	pkgdesc = Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS.
 	pkgver = 11.0_18
 	pkgrel = 1
@@ -42,10 +42,10 @@ pkgbase = dwproton-slim-bin
 	optdepends = NTSYNC-MODULE
 	provides = proton
 	provides = dwproton
-	conflicts = dwproton-bin
+	conflicts = dwproton
 	options = !strip
 	options = emptydirs
 	source = https://dawn.wine/dawn-winery/dwproton/releases/download/dwproton-11.0-18/dwproton-11.0-18-x86_64.tar.xz
 	sha512sums = 0da303b774dcd1193419c548c02e3d6f45c2bb92a123768931465fe845fe89c61a373d775bd03f87b0b217800e747af31d314ad3bac74ced9017079bc9b72e9d
 
-pkgname = dwproton-slim-bin
+pkgname = dwproton-bin
