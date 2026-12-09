@@ -1,5 +1,0 @@
-[paru]
-source = "github"
-github = "Morganamilo/paru"
-use_latest_release = true
-prefix = "v"
