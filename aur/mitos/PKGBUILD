@@ -9,6 +9,7 @@ url='https://mitos.computer'
 license=('MPL-2.0')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
+conflicts=('mitos-git')
 # makepkg's LTO turns the bundled C (tree-sitter, aws-lc) into GCC LTO objects
 # that the Rust link (lld) can't read; the opt profile does its own LTO.
 options=('!lto' '!debug')

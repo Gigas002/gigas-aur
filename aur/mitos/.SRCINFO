@@ -11,6 +11,7 @@ pkgbase = mitos
 	optdepends = wl-clipboard: Wayland clipboard support
 	optdepends = xclip: X11 clipboard support
 	optdepends = xsel: X11 clipboard support
+	conflicts = mitos-git
 	noextract = mitos-0.3.0.tar.xz
 	options = !lto
 	options = !debug

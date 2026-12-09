@@ -1,0 +1,71 @@
+# Maintainer: gigas002
+
+_pkgname=mitos
+pkgname=${_pkgname}-git
+pkgver=0.3.0.r0.g35bbc96
+pkgrel=1
+pkgdesc='Fast and minimal modal text editor'
+arch=('x86_64')
+url='https://mitos.computer'
+license=('MPL-2.0')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo' 'git')
+provides=('mitos')
+conflicts=('mitos')
+# makepkg's LTO turns the bundled C (tree-sitter, aws-lc) into GCC LTO objects
+# that the Rust link (lld) can't read; the opt profile does its own LTO.
+options=('!lto' '!debug')
+optdepends=(
+  'wl-clipboard: Wayland clipboard support'
+  'xclip: X11 clipboard support'
+  'xsel: X11 clipboard support'
+)
+source=("$_pkgname::git+https://github.com/mitos-editor/mitos.git")
+b2sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  git describe --long --tags --match 'v*' --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+  cargo run --frozen --release --package grammar-build --bin grammar-fetch
+}
+
+build() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  # Where `ms` looks for its runtime when the user has none of their own.
+  export MITOS_DEFAULT_RUNTIME=/usr/lib/mitos/runtime
+
+  cargo run --frozen --release --package grammar-build --bin grammar-build
+  cargo build --frozen --profile opt
+}
+
+package() {
+  cd "$_pkgname"
+
+  install -Dm755 target/opt/ms -t "$pkgdir/usr/bin"
+
+  # Runtime: themes, queries, dictionaries, tutor and compiled grammars,
+  # without the grammar sources (same as upstream's .deb).
+  install -d "$pkgdir/usr/lib/mitos"
+  cp -r --no-preserve=ownership runtime "$pkgdir/usr/lib/mitos/"
+  rm -rf "$pkgdir/usr/lib/mitos/runtime/grammars/sources"
+
+  install -Dm644 contrib/completion/ms.bash "$pkgdir/usr/share/bash-completion/completions/ms"
+  install -Dm644 contrib/completion/ms.fish "$pkgdir/usr/share/fish/vendor_completions.d/ms.fish"
+  install -Dm644 contrib/completion/ms.zsh "$pkgdir/usr/share/zsh/site-functions/_ms"
+
+  install -Dm644 contrib/Mitos.desktop -t "$pkgdir/usr/share/applications"
+  install -Dm644 book/theme/favicon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/Mitos.svg"
+  install -Dm644 contrib/Mitos.appdata.xml \
+    "$pkgdir/usr/share/metainfo/com.github.matoous.Mitos.metainfo.xml"
+
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+}
