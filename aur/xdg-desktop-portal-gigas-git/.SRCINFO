@@ -1,6 +1,6 @@
 pkgbase = xdg-desktop-portal-gigas-git
 	pkgdesc = Modular script-driven XDG Desktop Portal backend written in Rust
-	pkgver = r18.f716a78
+	pkgver = r44.ff08c06
 	pkgrel = 1
 	url = https://github.com/Gigas002/xdg-desktop-portal-gigas
 	arch = x86_64

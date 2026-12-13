@@ -1,6 +1,6 @@
 pkgbase = waycast-git
 	pkgdesc = Screencast for Wayland compositors: raw frames or a PipeWire stream
-	pkgver = r1.66ab643
+	pkgver = r6.b1cbf54
 	pkgrel = 1
 	url = https://github.com/gigas002/waycast
 	arch = x86_64

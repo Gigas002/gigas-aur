@@ -1,6 +1,6 @@
 pkgbase = wayfreeze-git
 	pkgdesc = Freezes the screen of a Wayland compositor while a command runs
-	pkgver = r1.8099973
+	pkgver = r3.872898d
 	pkgrel = 1
 	url = https://github.com/gigas002/wayfreeze
 	arch = x86_64

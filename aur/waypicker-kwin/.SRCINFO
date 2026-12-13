@@ -1,6 +1,6 @@
 pkgbase = waypicker-kwin
 	pkgdesc = Color picker for Wayland compositors implementing ext-image-copy-capture-v1, with KWin support
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/gigas002/waypicker
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = waypicker-kwin
 	depends = wayland
 	provides = waypicker
 	conflicts = waypicker
-	source = waypicker-kwin-0.1.0.tar.gz::https://github.com/gigas002/waypicker/archive/refs/tags/v0.1.0.tar.gz
-	b2sums = d34aa116096359b9ca039123ccd4365c7ac501d2a8d4affa9fa3152630adf6fcdeb4c0dd82e67b9c23f400cfa5911c6b7a10e086e13ba0e402b4b5f510257abf
+	source = waypicker-kwin-0.1.1.tar.gz::https://github.com/gigas002/waypicker/archive/refs/tags/v0.1.1.tar.gz
+	b2sums = 2cf11527195a7410a69ad00edb5c96136c38dccbc15013f82be6f290c3ee6c8c968054e1dc097f63bc75b173c4005535e97ac0f72614dcb94c3cce2d115a89a5
 
 pkgname = waypicker-kwin

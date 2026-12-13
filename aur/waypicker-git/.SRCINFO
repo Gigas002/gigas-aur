@@ -1,6 +1,6 @@
 pkgbase = waypicker-git
 	pkgdesc = Color picker for Wayland compositors implementing ext-image-copy-capture-v1
-	pkgver = r1.70e4f79
+	pkgver = r3.995f850
 	pkgrel = 1
 	url = https://github.com/gigas002/waypicker
 	arch = x86_64

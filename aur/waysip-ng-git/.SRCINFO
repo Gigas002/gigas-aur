@@ -1,6 +1,6 @@
 pkgbase = waysip-ng-git
 	pkgdesc = Area selector for Wayland compositors, like slurp
-	pkgver = r369.6834b61
+	pkgver = r371.0fd389b
 	pkgrel = 1
 	url = https://github.com/gigas002/waysip
 	arch = x86_64
