@@ -1,0 +1,21 @@
+pkgbase = wayfreeze-kwin-git
+	pkgdesc = Freezes the screen of a Wayland compositor while a command runs, with KWin support
+	pkgver = r1.8099973
+	pkgrel = 1
+	url = https://github.com/gigas002/wayfreeze
+	arch = x86_64
+	license = BSD-2-Clause
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = mesa
+	depends = wayland
+	provides = wayfreeze
+	conflicts = wayfreeze
+	source = wayfreeze::git+https://github.com/gigas002/wayfreeze.git#branch=master
+	b2sums = SKIP
+
+pkgname = wayfreeze-kwin-git

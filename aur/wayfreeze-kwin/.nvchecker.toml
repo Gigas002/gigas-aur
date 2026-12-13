@@ -1,0 +1,5 @@
+[wayfreeze-kwin]
+source = "github"
+github = "gigas002/wayfreeze"
+use_max_tag = true
+prefix = "v"
