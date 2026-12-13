@@ -1,0 +1,43 @@
+# Maintainer: Gigas002
+
+_pkgname="concord"
+pkgname="${_pkgname}-streaming-git"
+pkgver=r1027.f41a58a
+pkgrel=1
+pkgdesc="A feature-rich TUI client for Discord, with voice chat and screen streaming"
+arch=('x86_64')
+url="https://github.com/chojs23/$_pkgname"
+license=('GPL-3.0-only')
+depends=(gcc-libs glibc alsa-lib libdrm libva libpipewire mesa)
+makedepends=(git cargo clang cmake nasm pkgconf)
+optdepends=('xdg-desktop-portal: screen sharing and global push-to-talk shortcuts')
+provides=(concord concord-streaming)
+conflicts=(concord concord-streaming)
+options=('!strip' '!lto')
+source=("${_pkgname}::git+$url.git")
+b2sums=('SKIP')
+
+pkgver() {
+  cd "${_pkgname}"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd "${_pkgname}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "${_pkgname}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${srcdir}=/build"
+  cargo build --frozen --release
+}
+
+package() {
+  cd "${_pkgname}"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/concord"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
