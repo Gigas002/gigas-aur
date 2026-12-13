@@ -1,0 +1,24 @@
+pkgbase = wayshot-ng-git
+	pkgdesc = Screenshot tool for Wayland compositors implementing ext-image-copy-capture-v1
+	pkgver = r1268.0327ae3
+	pkgrel = 1
+	url = https://github.com/gigas002/wayshot
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = BSD-2-Clause
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = libjxl
+	depends = wayland
+	provides = wayshot
+	provides = wayshot-ng
+	conflicts = wayshot
+	conflicts = wayshot-ng
+	source = wayshot::git+https://github.com/gigas002/wayshot.git#branch=experimental/ng
+	b2sums = SKIP
+
+pkgname = wayshot-ng-git

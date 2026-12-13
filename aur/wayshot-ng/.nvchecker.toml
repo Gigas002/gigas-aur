@@ -1,0 +1,5 @@
+[wayshot-ng]
+source = "github"
+github = "gigas002/wayshot"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,41 @@
+# Maintainer: Gigas002
+
+pkgname="wayshot-ng-kwin"
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Screenshot tool for Wayland compositors implementing ext-image-copy-capture-v1, with KWin support"
+arch=('x86_64')
+url="https://github.com/gigas002/wayshot"
+license=('GPL-3.0-or-later' 'BSD-2-Clause' 'MIT')
+depends=('gcc-libs' 'glibc' 'libjxl' 'wayland')
+makedepends=('cargo' 'pkgconf')
+provides=('wayshot' 'wayshot-ng')
+conflicts=('wayshot' 'wayshot-ng')
+source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('b2c07e591c48289656c2ff2b8fd9f96405b412cc70caf01f19fac9e8ef2a9f5684b14ae03d484d6e09336343f2f3b157fd5aaa0f6b46dbaeaab5695dc14090c8')
+
+prepare() {
+  cd "wayshot-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "wayshot-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p wayshot --features kwin
+}
+
+package() {
+  cd "wayshot-${pkgver}"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/wayshot"
+  install -Dm644 -t "$pkgdir/usr/share/applications/" "crates/wayshot/data/wayshot.desktop"
+  install -Dm644 "crates/wayshot/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-GPL"
+  install -Dm644 "LICENSE-BSD" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-BSD"
+  # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
+  local _waycapture
+  _waycapture=$(cargo metadata --frozen --format-version 1 \
+    | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
+  install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
+}
