@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="waypicker-kwin"
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Color picker for Wayland compositors implementing ext-image-copy-capture-v1, with KWin support"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'pkgconf')
 provides=('waypicker')
 conflicts=('waypicker')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('d34aa116096359b9ca039123ccd4365c7ac501d2a8d4affa9fa3152630adf6fcdeb4c0dd82e67b9c23f400cfa5911c6b7a10e086e13ba0e402b4b5f510257abf')
+b2sums=('2cf11527195a7410a69ad00edb5c96136c38dccbc15013f82be6f290c3ee6c8c968054e1dc097f63bc75b173c4005535e97ac0f72614dcb94c3cce2d115a89a5')
 
 prepare() {
   cd "waypicker-${pkgver}"
@@ -34,7 +34,7 @@ package() {
   install -Dm644 "crates/waypicker/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
   local _waycapture
-  _waycapture=$(cargo metadata --frozen --format-version 1 \
+  _waycapture=$(cargo metadata --frozen --format-version 1 --filter-platform "$(rustc --print host-tuple)" \
     | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
   install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
 }

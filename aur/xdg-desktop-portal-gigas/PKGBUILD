@@ -2,7 +2,7 @@
 
 _pkgname=xdg-desktop-portal-gigas
 pkgname=xdg-desktop-portal-gigas
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Modular script-driven XDG Desktop Portal backend written in Rust'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 provides=('xdg-desktop-portal-impl')
 conflicts=('xdg-desktop-portal-gigas-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('43c0cdd09ff205db177933157730fdcb4aa5f2016a8c4a8149d049da11a5f4319663480e0fb6295659ff42fefed392d850f23a9e4d82c19b0ad6ae78324b4bdc')
+b2sums=('3d7bf21397507e1859c3798b58587328fabb4654664ecb9e05ba0a4e1980c037c7d188e42c52bbc002c6c7b296232ce22d9945a1d937c65fda1f1cc093350daa')
 
 prepare() {
   cd "$_pkgname-$pkgver"

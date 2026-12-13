@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="waycast-kwin-git"
-pkgver=r1.66ab643
+pkgver=r6.b1cbf54
 pkgrel=1
 pkgdesc="Screencast for Wayland compositors: raw frames or a PipeWire stream, with KWin support"
 arch=('x86_64')
@@ -40,7 +40,7 @@ package() {
   install -Dm644 "crates/waycast/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
   local _waycapture
-  _waycapture=$(cargo metadata --frozen --format-version 1 \
+  _waycapture=$(cargo metadata --frozen --format-version 1 --filter-platform "$(rustc --print host-tuple)" \
     | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
   install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
 }

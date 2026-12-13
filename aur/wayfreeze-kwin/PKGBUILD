@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="wayfreeze-kwin"
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Freezes the screen of a Wayland compositor while a command runs, with KWin support"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'pkgconf')
 provides=('wayfreeze')
 conflicts=('wayfreeze')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('733cfd7bc1ad0b6dc31708ae707d913edae47087e20b9a92a1fba8d29cf45316981bef17d8a2b4259e195bca0b7e8b9d39fb4478b897aaaca646386d3b4cd30e')
+b2sums=('f5b466bcd33ccfb868729d02c7de4003004092df1e802217c120c90476d9ad1de02ca1ad9149bf1a8a886bac51f699cfb1a75d459d42916b39ea7fcf5a4a4924')
 
 prepare() {
   cd "wayfreeze-${pkgver}"
@@ -34,7 +34,7 @@ package() {
   install -Dm644 "crates/wayfreeze/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
   local _waycapture
-  _waycapture=$(cargo metadata --frozen --format-version 1 \
+  _waycapture=$(cargo metadata --frozen --format-version 1 --filter-platform "$(rustc --print host-tuple)" \
     | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
   install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
 }

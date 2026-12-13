@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="waysip-ng-git"
-pkgver=r369.6834b61
+pkgver=r371.0fd389b
 pkgrel=1
 pkgdesc="Area selector for Wayland compositors, like slurp"
 arch=('x86_64')
@@ -38,7 +38,7 @@ package() {
   install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
   local _waycapture
-  _waycapture=$(cargo metadata --frozen --format-version 1 \
+  _waycapture=$(cargo metadata --frozen --format-version 1 --filter-platform "$(rustc --print host-tuple)" \
     | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
   install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
 }
