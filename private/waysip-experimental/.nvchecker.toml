@@ -1,5 +1,0 @@
-[waysip-experimental]
-source = "github"
-github = "Gigas002/waysip"
-use_max_tag = true
-prefix = "v"
