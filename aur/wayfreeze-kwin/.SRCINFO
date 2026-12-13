@@ -1,6 +1,6 @@
 pkgbase = wayfreeze-kwin
 	pkgdesc = Freezes the screen of a Wayland compositor while a command runs, with KWin support
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/gigas002/wayfreeze
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = wayfreeze-kwin
 	depends = wayland
 	provides = wayfreeze
 	conflicts = wayfreeze
-	source = wayfreeze-kwin-0.1.1.tar.gz::https://github.com/gigas002/wayfreeze/archive/refs/tags/v0.1.1.tar.gz
-	b2sums = f5b466bcd33ccfb868729d02c7de4003004092df1e802217c120c90476d9ad1de02ca1ad9149bf1a8a886bac51f699cfb1a75d459d42916b39ea7fcf5a4a4924
+	source = wayfreeze-kwin-0.1.2.tar.gz::https://github.com/gigas002/wayfreeze/archive/refs/tags/v0.1.2.tar.gz
+	b2sums = 5981972c8128868c2dcf31b775af8aecc6f874cfcf1c16221065859ddcc02e2048adba3dcbc51ec8beae4bd7751ed557e21524c84c1ae3141b5f6e63e48906e9
 
 pkgname = wayfreeze-kwin
