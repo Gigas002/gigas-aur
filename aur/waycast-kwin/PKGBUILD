@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="waycast-kwin"
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Screencast for Wayland compositors: raw frames or a PipeWire stream, with KWin support"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('waycast')
 conflicts=('waycast')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('3f560ec3a47e85c75ba3b98f2748a6e6891d21ba7f747a3a98ab1dc4e4099c8141c525b9c62675bb77d0295a3b4aa829c53ad0f0f83daf424add115e22bb5e10')
+b2sums=('f09f61b438c6c15ca99e178b1a0d09c516408d5ac46d7f8b035febc9afa6c42604c658e44f86654772a239a7f614e71561b401d62ed3c64c3476c38e0c995e7d')
 
 prepare() {
   cd "waycast-${pkgver}"

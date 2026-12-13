@@ -1,8 +1,8 @@
 # Maintainer: Gigas002
 
 pkgname="wayshot-ng-kwin"
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.1.2
+pkgrel=1
 pkgdesc="Screenshot tool for Wayland compositors implementing ext-image-copy-capture-v1, with KWin support"
 arch=('x86_64')
 url="https://github.com/gigas002/wayshot"
@@ -12,7 +12,7 @@ makedepends=('cargo' 'pkgconf')
 provides=('wayshot' 'wayshot-ng')
 conflicts=('wayshot' 'wayshot-ng')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('b2c07e591c48289656c2ff2b8fd9f96405b412cc70caf01f19fac9e8ef2a9f5684b14ae03d484d6e09336343f2f3b157fd5aaa0f6b46dbaeaab5695dc14090c8')
+b2sums=('6ceb9aff11a3d64f348d69393e876170d1ee27c31a903514b816c92656f308f5ecf9bc79d071c3f513ca5a381aa228ce310d894df8934ed2bcbb3bb0d2de39b1')
 
 prepare() {
   cd "wayshot-${pkgver}"
