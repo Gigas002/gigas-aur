@@ -3,14 +3,13 @@
 _pkgname="concord"
 pkgname="${_pkgname}-git"
 pkgver=r1027.f41a58a
-pkgrel=1
+pkgrel=2
 pkgdesc="A feature-rich TUI client for Discord"
 arch=('x86_64')
 url="https://github.com/chojs23/$_pkgname"
 license=('GPL-3.0-only')
-depends=(gcc-libs glibc alsa-lib libdrm libva libpipewire mesa)
-makedepends=(git cargo clang cmake nasm pkgconf)
-optdepends=('xdg-desktop-portal: screen sharing and global push-to-talk shortcuts')
+depends=(gcc-libs glibc)
+makedepends=(git cargo clang cmake pkgconf)
 provides=(concord)
 conflicts=(concord)
 options=('!strip' '!lto')
