@@ -18,6 +18,10 @@ source "$scripts/lib.sh"
 summary=${SUMMARY_FILE:-/dev/null}
 updates=() failures=() skipped=() unchecked=()
 
+# Upstream version in vercmp-comparable form: "12.0-rc2" -> "12.0rc2" (sorts
+# below 12.0), any other '-' -> '_' ("11.0-18" -> "11.0_18").
+cmp_version() { sed -E 's/-(rc|alpha|beta|pre)/\1/gI; s/-/_/g' <<< "$1"; }
+
 reset_tree() { git reset -q --hard; git switch -q "$BASE_BRANCH" 2>/dev/null || true; }
 
 check_script() {
@@ -52,7 +56,7 @@ check_nvchecker() {
     fi
     cur=$(current_version "$dir")
     [[ $new != "$cur" ]] || return 0
-    if (( $(vercmp "${new//-/_}" "${cur//-/_}") <= 0 )); then
+    if (( $(vercmp "$(cmp_version "$new")" "$(cmp_version "$cur")") <= 0 )); then
         skipped+=("$name: upstream $new is not newer than $cur"); return
     fi
     if pr_declined "$name: $cur -> $new" "$name"; then

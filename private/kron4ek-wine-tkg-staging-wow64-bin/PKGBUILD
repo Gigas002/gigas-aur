@@ -1,6 +1,7 @@
 # Maintainer: gigas002
 pkgname="kron4ek-wine-tkg-staging-wow64-bin"
-pkgver=11.23
+_srcver=11.23
+pkgver=${_srcver//-/}
 pkgrel=1
 pkgdesc="A compatibility layer for running Windows programs (WOW64 with TkG-Staging patches)"
 url="https://github.com/Kron4ek/Wine-Builds"
@@ -38,7 +39,7 @@ conflicts=(
   "wine-staging"
   "wine-wow64"
 )
-source=("https://github.com/Kron4ek/Wine-Builds/releases/download/${pkgver}/wine-${pkgver}-staging-tkg-amd64-wow64.tar.xz")
+source=("https://github.com/Kron4ek/Wine-Builds/releases/download/${_srcver}/wine-${_srcver}-staging-tkg-amd64-wow64.tar.xz")
 sha256sums=('ff46fd9db0feeeadef682062eabfece270e3ef5da910a7092725a18505c07ab8')
 
 package() {
@@ -47,6 +48,6 @@ package() {
   install -d "${pkgdir}/usr"
 
   ## Install wine package (preserve symlinks, permissions and timestamps)
-  cp -a "${srcdir}/wine-${pkgver}-staging-tkg-amd64-wow64"/{bin,include,lib,share} "${pkgdir}/usr/"
+  cp -a "${srcdir}/wine-${_srcver}-staging-tkg-amd64-wow64"/{bin,include,lib,share} "${pkgdir}/usr/"
 
 }
