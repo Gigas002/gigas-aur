@@ -1,0 +1,5 @@
+[waysip-ng]
+source = "github"
+github = "gigas002/waysip"
+use_max_tag = true
+prefix = "v"

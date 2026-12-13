@@ -1,0 +1,39 @@
+# Maintainer: Gigas002
+
+pkgname="waysip-ng"
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Area selector for Wayland compositors, like slurp"
+arch=('x86_64')
+url="https://github.com/gigas002/waysip"
+license=('MIT' 'BSD-2-Clause')
+depends=('gcc-libs' 'glibc' 'fontconfig' 'wayland')
+makedepends=('cargo' 'pkgconf')
+provides=('waysip')
+conflicts=('waysip')
+source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('83083c9523c27c341168849671902e468caf9d81acbc008ffea97a31b02f0d4e747257ddbc2fa67af9956eaabe25cf40610fd02a4e322dc3c1d52b680da82b91')
+
+prepare() {
+  cd "waysip-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "waysip-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p waysip
+}
+
+package() {
+  cd "waysip-${pkgver}"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/waysip"
+  install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
+  local _waycapture
+  _waycapture=$(cargo metadata --frozen --format-version 1 \
+    | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
+  install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
+}

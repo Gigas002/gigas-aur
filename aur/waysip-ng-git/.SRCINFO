@@ -1,0 +1,23 @@
+pkgbase = waysip-ng-git
+	pkgdesc = Area selector for Wayland compositors, like slurp
+	pkgver = r369.6834b61
+	pkgrel = 1
+	url = https://github.com/gigas002/waysip
+	arch = x86_64
+	license = MIT
+	license = BSD-2-Clause
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = fontconfig
+	depends = wayland
+	provides = waysip
+	provides = waysip-ng
+	conflicts = waysip
+	conflicts = waysip-ng
+	source = waysip::git+https://github.com/gigas002/waysip.git#branch=experimental/ng
+	b2sums = SKIP
+
+pkgname = waysip-ng-git
