@@ -1,0 +1,45 @@
+# Maintainer: Gigas002
+
+pkgname="waypicker-kwin-git"
+pkgver=r1.70e4f79
+pkgrel=1
+pkgdesc="Color picker for Wayland compositors implementing ext-image-copy-capture-v1, with KWin support"
+arch=('x86_64')
+url="https://github.com/gigas002/waypicker"
+license=('GPL-3.0-or-later' 'BSD-2-Clause' 'MIT')
+depends=('gcc-libs' 'glibc' 'wayland')
+makedepends=('git' 'cargo' 'pkgconf')
+provides=('waypicker')
+conflicts=('waypicker')
+source=("waypicker::git+$url.git#branch=master")
+b2sums=('SKIP')
+
+pkgver() {
+  cd "waypicker"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd "waypicker"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "waypicker"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p waypicker --features kwin
+}
+
+package() {
+  cd "waypicker"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/waypicker"
+  install -Dm644 -t "$pkgdir/usr/share/applications/" "crates/waypicker/data/waypicker.desktop"
+  install -Dm644 "crates/waypicker/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
+  local _waycapture
+  _waycapture=$(cargo metadata --frozen --format-version 1 \
+    | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
+  install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
+}

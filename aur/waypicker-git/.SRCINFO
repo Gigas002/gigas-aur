@@ -1,0 +1,21 @@
+pkgbase = waypicker-git
+	pkgdesc = Color picker for Wayland compositors implementing ext-image-copy-capture-v1
+	pkgver = r1.70e4f79
+	pkgrel = 1
+	url = https://github.com/gigas002/waypicker
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = BSD-2-Clause
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = wayland
+	provides = waypicker
+	conflicts = waypicker
+	source = waypicker::git+https://github.com/gigas002/waypicker.git#branch=master
+	b2sums = SKIP
+
+pkgname = waypicker-git

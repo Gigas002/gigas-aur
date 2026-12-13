@@ -1,0 +1,5 @@
+[waypicker-kwin]
+source = "github"
+github = "gigas002/waypicker"
+use_max_tag = true
+prefix = "v"
