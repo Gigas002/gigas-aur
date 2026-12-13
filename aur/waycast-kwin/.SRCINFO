@@ -1,0 +1,23 @@
+pkgbase = waycast-kwin
+	pkgdesc = Screencast for Wayland compositors: raw frames or a PipeWire stream, with KWin support
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/gigas002/waycast
+	arch = x86_64
+	license = BSD-2-Clause
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	makedepends = clang
+	depends = gcc-libs
+	depends = glibc
+	depends = libpipewire
+	depends = mesa
+	depends = wayland
+	provides = waycast
+	conflicts = waycast
+	options = !lto
+	source = waycast-kwin-0.1.0.tar.gz::https://github.com/gigas002/waycast/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = e58f05329676c249ff207a7097e1e7e1029b5c23005da5daaa929bbe29a1f418843576ed2e8822aa65bff5177acaccd991ce0f1635aaff15a0db41f668916c49
+
+pkgname = waycast-kwin

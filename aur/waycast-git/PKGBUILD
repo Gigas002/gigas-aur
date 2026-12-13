@@ -1,0 +1,45 @@
+# Maintainer: Gigas002
+
+pkgname="waycast-git"
+pkgver=r1.66ab643
+pkgrel=1
+pkgdesc="Screencast for Wayland compositors: raw frames or a PipeWire stream"
+arch=('x86_64')
+url="https://github.com/gigas002/waycast"
+license=('BSD-2-Clause' 'MIT')
+depends=('gcc-libs' 'glibc' 'libpipewire' 'mesa' 'wayland')
+makedepends=('git' 'cargo' 'pkgconf' 'clang')
+provides=('waycast')
+conflicts=('waycast')
+options=('!lto')
+source=("waycast::git+$url.git#branch=master")
+b2sums=('SKIP')
+
+pkgver() {
+  cd "waycast"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd "waycast"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "waycast"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p waycast
+}
+
+package() {
+  cd "waycast"
+  install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/waycast"
+  install -Dm644 "crates/waycast/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # waycapture (BSD-2-Clause AND MIT) comes in as a git dependency: its LICENSE holds both texts.
+  local _waycapture
+  _waycapture=$(cargo metadata --frozen --format-version 1 \
+    | grep -o '"manifest_path":"[^"]*/waycapture-core/Cargo.toml"' | cut -d'"' -f4)
+  install -Dm644 "${_waycapture%/Cargo.toml}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-waycapture"
+}

@@ -1,0 +1,24 @@
+pkgbase = waycast-git
+	pkgdesc = Screencast for Wayland compositors: raw frames or a PipeWire stream
+	pkgver = r1.66ab643
+	pkgrel = 1
+	url = https://github.com/gigas002/waycast
+	arch = x86_64
+	license = BSD-2-Clause
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	makedepends = clang
+	depends = gcc-libs
+	depends = glibc
+	depends = libpipewire
+	depends = mesa
+	depends = wayland
+	provides = waycast
+	conflicts = waycast
+	options = !lto
+	source = waycast::git+https://github.com/gigas002/waycast.git#branch=master
+	b2sums = SKIP
+
+pkgname = waycast-git

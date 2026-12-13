@@ -1,0 +1,5 @@
+[waycast-kwin]
+source = "github"
+github = "gigas002/waycast"
+use_max_tag = true
+prefix = "v"
