@@ -1,7 +1,7 @@
 # Maintainer: Gigas002
 
 pkgname="wayfreeze-kwin"
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Freezes the screen of a Wayland compositor while a command runs, with KWin support"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'pkgconf')
 provides=('wayfreeze')
 conflicts=('wayfreeze')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('5981972c8128868c2dcf31b775af8aecc6f874cfcf1c16221065859ddcc02e2048adba3dcbc51ec8beae4bd7751ed557e21524c84c1ae3141b5f6e63e48906e9')
+b2sums=('9ce0c55a28a0a8da2eed32a6430fb75a66ba6f43e643132c7a1adf4eca77f80b326d535a79998ceff706f956dfe95ac12f0e46d9765332a9b0352df71b76fd6b')
 
 prepare() {
   cd "wayfreeze-${pkgver}"

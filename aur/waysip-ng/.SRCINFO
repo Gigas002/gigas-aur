@@ -1,6 +1,6 @@
 pkgbase = waysip-ng
 	pkgdesc = Area selector for Wayland compositors, like slurp
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/gigas002/waysip
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = waysip-ng
 	depends = wayland
 	provides = waysip
 	conflicts = waysip
-	source = waysip-ng-0.1.1.tar.gz::https://github.com/gigas002/waysip/archive/refs/tags/v0.1.1.tar.gz
-	b2sums = d8d9510f4c3962f247a9dbf6017a6b0b1f20a3dbc4f98486896ecc5df90e6dba14761d949b93b11e6b70583bc497b9b4fecbb838d863ddbb9b8d9add1d8290d3
+	source = waysip-ng-0.2.0.tar.gz::https://github.com/gigas002/waysip/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = e4eb0443bcfcbef6707a598544d7bbe3df90dd77047cbe729ffe92bc4168ae6087cb31e224217744cbd6534e158da49e30c2a2bcb6ea6190203b65623c87fe0e
 
 pkgname = waysip-ng
