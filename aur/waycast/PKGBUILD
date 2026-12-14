@@ -11,7 +11,7 @@ depends=('gcc-libs' 'glibc' 'libpipewire' 'mesa' 'wayland')
 makedepends=('cargo' 'pkgconf' 'clang')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('f09f61b438c6c15ca99e178b1a0d09c516408d5ac46d7f8b035febc9afa6c42604c658e44f86654772a239a7f614e71561b401d62ed3c64c3476c38e0c995e7d')
+b2sums=('1e94a5c92583696aec3ecd72e03e7e62cd1a7b55dd8ed471f79f07c82718b7dd75d8aec13aa9afb41214a3d33eabbb294817052c8f9f1441610fdc0e842d3280')
 
 prepare() {
   cd "waycast-${pkgver}"

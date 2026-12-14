@@ -1,6 +1,6 @@
 pkgbase = waycast
 	pkgdesc = Screencast for Wayland compositors: raw frames or a PipeWire stream
-	pkgver = 0.1.3
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/gigas002/waycast
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = waycast
 	depends = mesa
 	depends = wayland
 	options = !lto
-	source = waycast-0.1.3.tar.gz::https://github.com/gigas002/waycast/archive/refs/tags/v0.1.3.tar.gz
-	b2sums = f09f61b438c6c15ca99e178b1a0d09c516408d5ac46d7f8b035febc9afa6c42604c658e44f86654772a239a7f614e71561b401d62ed3c64c3476c38e0c995e7d
+	source = waycast-0.2.0.tar.gz::https://github.com/gigas002/waycast/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = 1e94a5c92583696aec3ecd72e03e7e62cd1a7b55dd8ed471f79f07c82718b7dd75d8aec13aa9afb41214a3d33eabbb294817052c8f9f1441610fdc0e842d3280
 
 pkgname = waycast
