@@ -2,10 +2,10 @@
 # Contributor: Frestein <fresteinart@gmail.com>
 
 pkgname=telegram-tdlib
-pkgver=1.8.70
+pkgver=1.8.72
 pkgrel=1
 # TDLib tags no releases: each version is the commit "Update version to $pkgver."
-_commit=23383aef218a3123f02b744bfa91bde21056a814
+_commit=13dc0eb1222c037858df722cb0141ec436bb23b2
 pkgdesc='Cross-platform library for building Telegram clients'
 arch=('x86_64' 'aarch64')
 url='https://core.telegram.org/tdlib'
@@ -14,7 +14,7 @@ depends=('gcc-libs' 'glibc' 'openssl' 'zlib')
 makedepends=('cmake' 'git' 'gperf')
 options=('!lto' '!debug')
 source=("$pkgname::git+https://github.com/tdlib/td.git#commit=$_commit")
-sha256sums=('288ae9010a14131d9e65d46d2daac9a2f5337efd533552421201a29378536269')
+sha256sums=('9862b647996e1935fb9c9adeed98ff9f684d236d5e390d1b46d770282ec705b6')
 
 pkgver() {
   cd "$pkgname"
