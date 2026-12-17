@@ -5,7 +5,7 @@
 
 pkgname=ladybird
 epoch=1
-pkgver=2026.50.2
+pkgver=2026.51.0
 pkgrel=1
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
@@ -20,7 +20,7 @@ source=(
   "hb-fc-whole-archive.patch"
   "gcc-build.patch"
 )
-sha256sums=('126cfba842ec96451bc16a845c951eb7ae0fe3318a46a2e3bd61e2e8bf8a9dcf'
+sha256sums=('791b42f5171ac80eaadb911346dab4bea2555f13c977d38db56f4bace8108be6'
             '2a238fa46d9ce4fd7cd4b1088ed63dcdd030b3ccb21c4ed97c61c84564423f03'
             'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
             '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d')
