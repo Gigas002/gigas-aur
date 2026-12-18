@@ -3,7 +3,7 @@
 _pkgname=tgrs
 pkgname=tgrs
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A simple TUI for Telegram'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
@@ -11,8 +11,7 @@ license=('MIT OR Apache-2.0')
 depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib')
 makedepends=('cargo' 'pkgconf')
 optdepends=('xdg-utils: open media with default applications'
-            'gnome-keyring: Secret Service provider for the encrypted TDLib database'
-            'keepassxc: alternative Secret Service provider'
+            'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
             'notification-daemon: desktop notifications (or any other notification server)')
 conflicts=('tgrs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")

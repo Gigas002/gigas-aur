@@ -3,7 +3,7 @@
 _pkgname=gaki
 pkgname=gaki-git
 pkgver=r553.49fd710
-pkgrel=1
+pkgrel=2
 pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/gaki'
@@ -11,8 +11,7 @@ license=('GPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'dbus' 'libcrypto-awslc' 'libcrypto-awslc.so')
 makedepends=('cargo' 'git' 'pkgconf')
 optdepends=('steam: the Steam client gaki works alongside'
-            'gnome-keyring: Secret Service provider for the session tokens'
-            'keepassxc: alternative Secret Service provider'
+            'org.freedesktop.secrets: Secret Service provider for the session tokens'
             'xdg-utils: open store and community links')
 provides=('gaki')
 conflicts=('gaki')
