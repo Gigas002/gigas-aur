@@ -3,14 +3,14 @@
 _pkgname=xdg-desktop-portal-gigas
 pkgname="${_pkgname}-git"
 pkgver=r56.352ef00
-pkgrel=1
+pkgrel=2
 pkgdesc='Modular script-driven XDG Desktop Portal backend written in Rust'
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'xdg-desktop-portal')
 makedepends=('git' 'cargo')
-provides=('xdg-desktop-portal-gigas' 'xdg-desktop-portal-impl')
+provides=('xdg-desktop-portal-gigas' 'xdg-desktop-portal-impl' 'xdg-desktop-portal-gtk')
 conflicts=('xdg-desktop-portal-gigas')
 source=("$_pkgname::git+$url.git")
 b2sums=('SKIP')
