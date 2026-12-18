@@ -2,18 +2,18 @@
 
 pkgname=imgvwr
 _pkgname=imgvwr
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Minimal Wayland image viewer"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('AGPL-3.0-only')
 makedepends=('cargo' 'pkgconf')
-depends=('wayland' 'libxkbcommon' 'dav1d')
+depends=('wayland' 'libxkbcommon')
 optdepends=('vulkan-icd-loader: GPU-accelerated rendering via Vulkan')
 conflicts=('imgvwr-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('b2e3f11cf4f42cdeee41728e27d8e60bd111eba0c459730e4bd998ce718035fc0189a346c5c2bd648c0ecb9409e39c3916f52fa2cd72c105c202908c3b654d99')
+b2sums=('0d36580f533809abdd88036221da21ee020e76c7a9ccbc4fb870be1e921b11a82b08b3665af0dd4ab09823c823d42caec662f853146d7a522d51dc2bb633b811')
 
 
 prepare() {
@@ -23,7 +23,7 @@ prepare() {
 
 build() {
 	cd "$_pkgname-$pkgver"
-	cargo build --frozen --release -p imgvwr --features jpeg,webp,webp-anim,avif,avif-anim,jxl,jxl-anim,gif,apng,decorations,gpu-vulkan,dmabuf
+	cargo build --frozen --release -p imgvwr --features jpeg,webp,jxl,gif,decorations,dmabuf
 }
 
 package() {
