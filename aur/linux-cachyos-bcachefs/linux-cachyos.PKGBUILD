@@ -140,27 +140,31 @@
 # 1. Compile Kernel with _autofdo=yes and _build_debug=yes
 # 2. Boot the kernel in QEMU or on your system, see Workload
 # 3. Profile the kernel and convert the profile, see Generating the Profile for AutoFDO
-# 4. Put the profile into the sourcedir
-# 5. Run kernel build again with the _autofdo_profile_name path to profile specified
+# 4. Put the profile beside the PKGBUILD and set _autofdo_profile_name to its filename.
+# 5. Run updpkgsums with the same options as makepkg whenever profile inputs change.
 : "${_autofdo:=no}"
 
 # Name for the AutoFDO profile
 : "${_autofdo_profile_name:=}"
 
-# Propeller should be applied, after the kernel is optimized with AutoFDO
-# Workflow:
-# 1. Proceed with above AutoFDO Optimization, but enable at the final compilation also _propeller
-# 2. Boot into the AutoFDO Kernel and profile it
-# 3. Convert the profile into the propeller profile, example:
-# create_llvm_prof --binary=/usr/src/debug/linux-cachyos-rc/vmlinux --profile=propeller.data --format=propeller --propeller_output_module_name --out=propeller_cc_profile.txt --propeller_symorder=propeller_ld_profile.txt
-# 4. Place the propeller_cc_profile.txt and propeller_ld_profile.txt into the srcdir
-# 5. Enable _propeller_prefix
+# Propeller on top of AutoFDO
+# 1. Keep the AutoFDO profile and _build_debug=yes. Enable _propeller=yes.
+# 2. Boot the training kernel and record the workload again without perf record -z.
+# 3. From the PKGBUILD directory, use the matching training kernel's vmlinux:
+#    generate_propeller_profiles --binary=/usr/src/debug/linux-cachyos/vmlinux \
+#        --profile=propeller.data --cc_profile=propeller_cc_profile.txt \
+#        --ld_profile=propeller_ld_profile.txt
+# 4. Set _propeller_profiles=yes to require both files, run updpkgsums and rebuild
+#    with the same AutoFDO profile. Use makepkg without -e to stage new files.
 : "${_propeller:=no}"
 
-# Enable this after the profiles have been generated
-: "${_propeller_profiles:=no}"
+# auto uses a complete pair beside the PKGBUILD and trains if both are absent.
+# Use no to retrain with old files present, or yes to require both files.
+: "${_propeller_profiles:=auto}"
 
 # ATTENTION: Do not modify after this line
+_die() { error "$@" ; exit 1; }
+
 _is_lto_kernel() {
     [[ "$_use_llvm_lto" = "thin" || "$_use_llvm_lto" = "full"  || "$_use_llvm_lto" = "thin-dist" ]]
     return $?
@@ -181,12 +185,12 @@ fi
 
 pkgbase="linux-$_pkgsuffix"
 _major=7.3
-_minor=8
+_minor=9
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
 _tagrel=1
-pkgrel=1
+pkgrel=2
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS with other patches and improvements.'
 _kernver="$pkgver-$pkgrel"
@@ -221,7 +225,7 @@ _patchsource="https://raw.githubusercontent.com/cachyos/kernel-patches/master/${
 _nv_ver=620.85.02
 _nv_pkg="NVIDIA-Linux-x86_64-${_nv_ver}"
 _nv_open_pkg="NVIDIA-kernel-module-source-${_nv_ver}"
-_nv_580xx_ver=580.196.07
+_nv_580xx_ver=580.196.11
 _nv_580xx_pkg="NVIDIA-Linux-x86_64-${_nv_580xx_ver}"
 source=(
     "https://github.com/CachyOS/linux/releases/download/${_srcname}/${_srcname}.tar.gz"{,.asc}
@@ -230,6 +234,7 @@ source=(
 validpgpkeys=(
   E18447AC260021D31F3FF6C4C8A2A4774B8B63C4  # Eric Naim <dnaim@cachyos.org>
   E8B9AA39F054E30E8290D492C3C4820857F654FE  # Peter Jung <admin@ptr1337.dev>
+  FA8F4EED8E0A3C02E087A18E886DC30D41BCA90F  # Peter Jung <ptr1337@cachyos.org>
 )
 
 # LLVM makedepends
@@ -261,29 +266,52 @@ fi
 if [ "$_build_nvidia_open" = "yes" ]; then
     source+=("https://download.nvidia.com/XFree86/${_nv_open_pkg%"-$_nv_ver"}/${_nv_open_pkg}.tar.xz"
              "${_patchsource}/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch"
-             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch")
+             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch"
+             "${_patchsource}/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch")
 fi
 
 if [ "$_build_nvidia_580xx" = "yes" ]; then
     source+=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${_nv_580xx_ver}/${_nv_580xx_pkg}.run"
              "${_patchsource}/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch"
-             "${_patchsource}/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch")
+             "${_patchsource}/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch"
+             "${_patchsource}/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch")
 fi
 
-# Use generated AutoFDO Profile
-if [ "$_autofdo" = "yes" ] && [ -n "$_autofdo_profile_name" ]; then
-    if [ -e "$_autofdo_profile_name" ]; then
-        source+=("$_autofdo_profile_name")
-    else
-        _die "Failed to find file ${_autofdo_profile_name}"
+if [[ $_autofdo = yes || $_propeller = yes ]] && ! _is_lto_kernel; then
+    _die "AutoFDO and Propeller require a Clang build. Set _use_llvm_lto=thin."
+fi
+
+# Keep the selected profiles in source so makepkg verifies their checksums.
+_profile_files=()
+if [[ $_autofdo = yes && -n $_autofdo_profile_name ]]; then
+    _profile_files+=("$_autofdo_profile_name")
+fi
+
+if [[ $_propeller = yes ]]; then
+    case "$_propeller_profiles" in
+        auto)
+            if [[ -e propeller_cc_profile.txt || -e propeller_ld_profile.txt ||
+                  -L propeller_cc_profile.txt || -L propeller_ld_profile.txt ]]; then
+                _propeller_profiles=yes
+            else
+                _propeller_profiles=no
+            fi ;;
+        yes|no) ;;
+        *) _die "Set _propeller_profiles to auto, yes or no." ;;
+    esac
+    if [[ $_propeller_profiles = yes ]]; then
+        _profile_files+=(propeller_cc_profile.txt propeller_ld_profile.txt)
     fi
+elif [[ $_propeller_profiles = yes ]]; then
+    _die "Set _propeller=yes to use Propeller profiles."
 fi
 
-# Use generated Propeller Profile
-if [ "$_propeller" = "yes" ] && [ "$_propeller_profiles" = "yes" ]; then
-    source+=(propeller_cc_profile.txt
-             propeller_ld_profile.txt)
-fi
+for _profile in "${_profile_files[@]}"; do
+    [[ $_profile != */* ]] || _die "Use a profile filename beside the PKGBUILD: $_profile"
+    [[ -f $_profile && -r $_profile && -s $_profile ]] ||
+        _die "Missing, unreadable or empty profile beside the PKGBUILD: $_profile"
+    source+=("$_profile")
+done
 
 if [ "$_build_r8125" = "yes" ]; then
     source+=("git+https://github.com/aravance/r8125.git")
@@ -304,8 +332,6 @@ esac
 export KBUILD_BUILD_HOST=cachyos
 export KBUILD_BUILD_USER="$pkgbase"
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
-
-_die() { error "$@" ; exit 1; }
 
 prepare() {
     if [ "$_build_nvidia_580xx" = "yes" ]; then
@@ -474,27 +500,6 @@ prepare() {
 
     echo "Selecting '$_hugepage' TRANSPARENT_HUGEPAGE config..."
 
-    # Enable Clang AutoFDO
-    # Add additonal check if Thin or Full LTO is enabled otherwise die
-    if [ "$_autofdo" = "yes" ]; then
-        scripts/config -e AUTOFDO_CLANG
-    fi
-
-    if [ "$_autofdo" = "yes" ] && [ -n "$_autofdo_profile_name" ]; then
-        echo "AutoFDO profile has been found..."
-        BUILD_FLAGS+=(CLANG_AUTOFDO_PROFILE="${srcdir}/${_autofdo_profile_name}")
-    fi
-
-    # Propeller Optimization
-    if [ "$_propeller" = "yes" ]; then
-        scripts/config -e PROPELLER_CLANG
-    fi
-
-    if [ "$_propeller" = "yes" ] && [ "$_propeller_profiles" = "yes" ]; then
-        echo "Propeller profile has been found..."
-        BUILD_FLAGS+=(CLANG_PROPELLER_PROFILE_PREFIX="${srcdir}/propeller")
-    fi
-
     ### Optionally use running kernel's config
     # code originally by nous; http://aur.archlinux.org/packages.php?ID=40191
     if [ "$_use_current" = "yes" ]; then
@@ -519,6 +524,14 @@ prepare() {
         else
             _die "No modprobed.db data found"
         fi
+    fi
+
+    # Apply requested profiling options after importing or pruning the config.
+    if [ "$_autofdo" = "yes" ]; then
+        scripts/config -e AUTOFDO_CLANG
+    fi
+    if [ "$_propeller" = "yes" ]; then
+        scripts/config -e PROPELLER_CLANG
     fi
 
     ### Rewrite configuration
@@ -566,6 +579,30 @@ _sign_modules() {
 
 build() {
     cd "$_srcname"
+
+    # makepkg -e skips prepare() and source extraction.
+    local profile
+    for profile in "${_profile_files[@]}"; do
+        [[ -f $srcdir/$profile && -r $srcdir/$profile && -s $srcdir/$profile ]] ||
+            _die "Missing or invalid $profile in srcdir. Rerun makepkg without -e."
+    done
+    if [ "$_autofdo" = "yes" ]; then
+        grep -qx 'CONFIG_AUTOFDO_CLANG=y' .config || _die "Prepare a kernel with CONFIG_AUTOFDO_CLANG=y."
+        if [ -n "$_autofdo_profile_name" ]; then
+            echo "Using AutoFDO profile $_autofdo_profile_name..."
+            BUILD_FLAGS+=(CLANG_AUTOFDO_PROFILE="${srcdir}/${_autofdo_profile_name}")
+        fi
+    fi
+    if [ "$_propeller" = "yes" ]; then
+        grep -qx 'CONFIG_PROPELLER_CLANG=y' .config || _die "Prepare a kernel with CONFIG_PROPELLER_CLANG=y."
+        if [ "$_propeller_profiles" = "yes" ]; then
+            echo "Using Propeller compiler and linker profiles..."
+            BUILD_FLAGS+=(CLANG_PROPELLER_PROFILE_PREFIX="${srcdir}/propeller")
+        else
+            echo "Building a Propeller training kernel..."
+        fi
+    fi
+
     make "${BUILD_FLAGS[@]}" -j"$(nproc)" all
 
     if ! _is_ci_build; then
@@ -872,7 +909,7 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('2c4431a2b5033832bb934845977ee8a6355228b41527fd70e0c3dc51453344c639710f28718e503a880b2273d8c82af5976ff20b8aabb3c1a372e3f37de89864'
+b2sums=('dd6d5bf09ed0edafd56b8a4421aa9c431e3d169bb3701ad377240edc674ae49b3a92df396a3a2f4b791fbafb6391aeb62f488054285e7910d0c93e75531e214d'
         'SKIP'
         'e6fc382da6b317f14b0ffe1e22e120ea8c9efa03a95ee58360765629b7b81f89e98f04349134232215ae0ff8aa10c2200a7551a3c3aeb1e5d1fb1e4c5673f0e9'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e')

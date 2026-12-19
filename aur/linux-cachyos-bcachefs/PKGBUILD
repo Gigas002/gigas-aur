@@ -17,8 +17,8 @@
 
 # bcachefs version to build in. Keep in step with the bcachefs-tools package
 # (update.sh does that and refreshes the checksum).
-_bcachefs_ver=1.39.7
-_bcachefs_b2sum='ff067f77ea2de9944b1a83d7058d357833aa13f2445c680c002593535fedbe81d551f9c960a715b5fed4d5e193563dfb9d5872004b5e299a8e0c98c1973268b0'
+_bcachefs_ver=1.40.2
+_bcachefs_b2sum='330d0291c7864237e1a480068f07dde8e06e8fb9b09b44d4c2bd82c8b33f84fe2209639546889d5d6370e53bbba4f3612d4d9f4a7c7a69f3baff08e890b6504f'
 
 # Defaults that differ from upstream. Must be set before sourcing it.
 : "${_build_nvidia_open:=no}"
