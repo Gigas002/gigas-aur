@@ -1,6 +1,6 @@
 pkgbase = concord-streaming
 	pkgdesc = A feature-rich TUI client for Discord, with voice chat and screen streaming
-	pkgver = 2.7.4
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/chojs23/concord
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = concord-streaming
 	conflicts = concord
 	options = !strip
 	options = !lto
-	source = concord-2.7.4.tar.gz::https://github.com/chojs23/concord/archive/refs/tags/v2.7.4.tar.gz
-	b2sums = f37540fa0c343524a73efbdc0f8ec6d2983a7b0913180a155693fd3baae77f252303207ded652bdd595dfe9501a3d3feffd5ce825d8868f907ab8ea7cff6793a
+	source = concord-2.8.0.tar.gz::https://github.com/chojs23/concord/archive/refs/tags/v2.8.0.tar.gz
+	b2sums = d70445fd192a92db92762de5f5cfc02bf8f674b9f9d666fbdbab575d297468e7cc216d31af19a907436dbd660048ebb4aac2cddc06ec2f68b59d4768fd0dd450
 
 pkgname = concord-streaming
