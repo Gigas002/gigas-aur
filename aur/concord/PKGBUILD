@@ -1,8 +1,8 @@
 # Maintainer: Gigas002
 
 pkgname="concord"
-pkgver=2.7.4
-pkgrel=2
+pkgver=2.8.0
+pkgrel=1
 pkgdesc="A feature-rich TUI client for Discord"
 arch=('x86_64')
 url="https://github.com/chojs23/$pkgname"
@@ -12,7 +12,7 @@ makedepends=(cargo clang cmake pkgconf)
 conflicts=('concord-git')
 options=('!strip' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('f37540fa0c343524a73efbdc0f8ec6d2983a7b0913180a155693fd3baae77f252303207ded652bdd595dfe9501a3d3feffd5ce825d8868f907ab8ea7cff6793a')
+b2sums=('d70445fd192a92db92762de5f5cfc02bf8f674b9f9d666fbdbab575d297468e7cc216d31af19a907436dbd660048ebb4aac2cddc06ec2f68b59d4768fd0dd450')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
