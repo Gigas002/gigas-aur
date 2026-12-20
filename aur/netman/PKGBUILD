@@ -2,7 +2,7 @@
 
 _pkgname="netman"
 pkgname=netman
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="TUI applet analogue of network-manager-applet"
 arch=("x86_64")
@@ -13,7 +13,7 @@ makedepends=(cargo)
 optdepends=()
 conflicts=('netman-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('c3d4f084f1e3107d1288bf93fec76875601a7cdc176c3b2755adc2516f58b1a222af83a9f9e0a02005b92774898f23a19540a758dc1a99851a0aa409a9ef3f57')
+b2sums=('b087814c8d6de0b3c6af3117c55164f7b3dec25105a1d5cbc3f12b8433dccbd9e1015ddbe7e79bce242ee278bac133b9e4456b4172206d3f3857fb7404101477')
 
 
 prepare() {
