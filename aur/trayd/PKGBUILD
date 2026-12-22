@@ -23,14 +23,13 @@ prepare() {
 
 build() {
   cd "$_pkgname-$pkgver"
-  cargo build --frozen --all-features --release
+  cargo build --frozen --all-features --release -p trayd -p trayctl
 }
 
 package() {
   cd "$_pkgname-$pkgver"
   install -Dm0755 -t "$pkgdir/usr/bin/" \
     "target/release/trayd" \
-    "target/release/trayctl" \
-    "target/release/tray-tui"
+    "target/release/trayctl"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
