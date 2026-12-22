@@ -1,7 +1,7 @@
 pkgbase = gaki
 	pkgdesc = Headless Steam launcher and library manager: CLI and TUI
-	pkgver = 0.2.0
-	pkgrel = 3
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/Gigas002/gaki
 	arch = x86_64
 	arch = aarch64
@@ -18,7 +18,7 @@ pkgbase = gaki
 	optdepends = xdg-utils: open store and community links
 	conflicts = gaki-git
 	options = !lto
-	source = gaki-0.2.0.tar.gz::https://github.com/Gigas002/gaki/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = 36d15a61f5b6001e0f9e67e1244dc7d87e90d33d83398fd3f507bd89ec409e957b74bcc9b5cb64bf2509f950de0087a2e66e3607e853b4fd021deead8c46ad19
+	source = gaki-0.3.0.tar.gz::https://github.com/Gigas002/gaki/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = 6c2e2fffbe6105de2df2c7cc2230558543c8a48ea56b7bffd13aa134bbef1481fddd174ccac1e58f4645ba67c4437e3923650e487386ecaec5cede6cf0b786cb
 
 pkgname = gaki
