@@ -1,6 +1,6 @@
 pkgbase = ratgreet
 	pkgdesc = Terminal login greeter for greetd, built with Rust and ratatui
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/ratgreet
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = ratgreet
 	depends = greetd
 	depends = gcc-libs
 	conflicts = ratgreet-git
-	source = ratgreet-0.2.0.tar.gz::https://github.com/Gigas002/ratgreet/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = dc60d7e4cc80badee833d28d9d0fa86e41df58adacf80413c48ad6d9991a66f588fab627d960ca0304d63f0dcd4bd0d60e04f4fde96e9d0b2f83f284d15f7810
+	source = ratgreet-0.3.0.tar.gz::https://github.com/Gigas002/ratgreet/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = d1841d9c35098d39a84cc1d089cc9a5a9b80db121673968e984fb46f60187be78c3f58161419ee9a3100974f7a6a19a66fbf8e60bb26e2cd557537ad4d125918
 
 pkgname = ratgreet

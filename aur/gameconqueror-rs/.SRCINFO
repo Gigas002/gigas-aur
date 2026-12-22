@@ -1,6 +1,6 @@
 pkgbase = gameconqueror-rs
 	pkgdesc = Rust rewrite of GameConqueror: process memory scanner and editor (TUI)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/scanmem-rs
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = gameconqueror-rs
 	provides = gameconqueror
 	conflicts = gameconqueror
 	conflicts = gameconqueror-rs-git
-	source = scanmem-rs-0.2.0.tar.gz::https://github.com/Gigas002/scanmem-rs/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = 3aeaf28f2b04c5047db18dd8e45a795f137c3b822e60c2a5e85c943e3f5826a5da92e2617264776be3ee7fd34d8a3bfbe9aeef47ebb9ce22575c8c6a37e6aaab
+	source = scanmem-rs-0.3.0.tar.gz::https://github.com/Gigas002/scanmem-rs/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = af4d4814f5acfa9a2bc4897efae39b7b308d645c28b8d403a7ad471ec635c290fc39d8de67fba6e1154a595a8ada031ad20e603f4973e1cc6ee5ffa8c5906a3c
 
 pkgname = gameconqueror-rs
