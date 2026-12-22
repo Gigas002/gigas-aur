@@ -2,7 +2,7 @@
 
 pkgname=tofi-rs
 _pkgname=tofi-rs
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A Wayland application launcher — Rust port of tofi"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('wayland' 'fontconfig' 'libxkbcommon')
 provides=("tofi=${pkgver}")
 conflicts=('tofi' 'tofi-git' 'tofi-rs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('2dd88e5237b52de2f2dd7640f919afa3a3e3201c3f99bbc7d6d76230ffb56011b4a675a839e649f3be4d6d9c8f713000332af9c9b33faef7cdfe9437ae92d735')
+b2sums=('27c5ee61af3e7ff68bf323ab6317ac828ea4d1efe83ce22c1ea05b140f8076fbab5213815639df1510794361c46de2a66d7d571cb504c1cf8562f75bcd6cc721')
 
 
 prepare() {
