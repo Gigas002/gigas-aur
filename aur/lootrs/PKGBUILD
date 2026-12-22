@@ -2,7 +2,7 @@
 
 _pkgname=lootrs
 pkgname=lootrs
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Minimal TUI and CLI for running Windows games through wine, Proton (umu) or natively'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('wine: wine runner'
             'winetricks: lootrs tricks for the wine runner')
 conflicts=('lootrs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('7ea61dc6eb2555fa72e2063212daf9432c2a1fb8851c3da6e35b1657d84b3b83e79ac75a7deda685ee3e7ce88a2cbea2be0f57771763bdc1ee9bb83305e836ac')
+b2sums=('0ed68386a0f30ac3aec7c80cf252ea2af8d98c776c09af3188979c54c10c1576b47e132d829a4cc192f3c92b7f8e35e155bfd4669e97d1ec7b61ee409e6f297b')
 
 
 prepare() {
