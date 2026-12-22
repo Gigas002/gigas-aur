@@ -1,5 +1,5 @@
 pkgbase = lootrs-git
-	pkgdesc = Minimal TUI and CLI for running Windows games through wine, Proton (umu) or natively
+	pkgdesc = Minimal CLI for running Windows games through wine, Proton (umu) or natively
 	pkgver = r49.a3f15b3
 	pkgrel = 1
 	url = https://github.com/Gigas002/lootrs
