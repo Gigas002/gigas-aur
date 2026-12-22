@@ -1,0 +1,36 @@
+# Maintainer: Gigas002
+
+_pkgname=scanmem-rs
+pkgname=gameconqueror-rs
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Rust rewrite of GameConqueror: process memory scanner and editor (TUI)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Gigas002/scanmem-rs'
+license=('GPL-3.0-or-later' 'LGPL-3.0-or-later')
+depends=('gcc-libs')
+makedepends=('cargo')
+provides=('gameconqueror')
+conflicts=('gameconqueror' 'gameconqueror-rs-git')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('3aeaf28f2b04c5047db18dd8e45a795f137c3b822e60c2a5e85c943e3f5826a5da92e2617264776be3ee7fd34d8a3bfbe9aeef47ebb9ce22575c8c6a37e6aaab')
+
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --release --all-features --frozen -p gameconqueror
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 target/release/gameconqueror "$pkgdir/usr/bin/gameconqueror"
+  install -Dm644 LICENSE-GPL-3.0 "$pkgdir/usr/share/licenses/$pkgname/LICENSE-GPL-3.0"
+  install -Dm644 LICENSE-LGPL-3.0 "$pkgdir/usr/share/licenses/$pkgname/LICENSE-LGPL-3.0"
+}

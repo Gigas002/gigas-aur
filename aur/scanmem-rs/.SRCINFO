@@ -1,5 +1,5 @@
 pkgbase = scanmem-rs
-	pkgdesc = Rust rewrite of scanmem/GameConqueror: process memory scanner and editor
+	pkgdesc = Rust rewrite of scanmem: process memory scanner and editor (CLI)
 	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/scanmem-rs
@@ -10,10 +10,8 @@ pkgbase = scanmem-rs
 	makedepends = cargo
 	depends = gcc-libs
 	provides = scanmem
-	provides = gameconqueror
 	provides = libscanmem
 	conflicts = scanmem
-	conflicts = gameconqueror
 	conflicts = libscanmem
 	conflicts = scanmem-rs-git
 	source = scanmem-rs-0.2.0.tar.gz::https://github.com/Gigas002/scanmem-rs/archive/refs/tags/v0.2.0.tar.gz
