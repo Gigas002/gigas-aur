@@ -10,7 +10,6 @@ pkgbase = notred-git
 	depends = dbus
 	provides = notred
 	provides = notredctl
-	provides = notred-tui
 	conflicts = notred
 	options = !lto
 	source = notred::git+https://github.com/Gigas002/notred.git
