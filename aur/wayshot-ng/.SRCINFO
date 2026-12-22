@@ -1,6 +1,6 @@
 pkgbase = wayshot-ng
 	pkgdesc = Screenshot tool for Wayland compositors implementing ext-image-copy-capture-v1
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/gigas002/wayshot
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = wayshot-ng
 	depends = wayland
 	provides = wayshot
 	conflicts = wayshot
-	source = wayshot-ng-0.2.0.tar.gz::https://github.com/gigas002/wayshot/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = 1b5b4cbc89ae3b6ace7e48cd7813127b0287c8a51ca162136bd1aff4fb271f28a0a25dbc2d2b4641329e7c4c465d47b05c736dd4c87b7d430693565b5b24ebe3
+	source = wayshot-ng-0.3.0.tar.gz::https://github.com/gigas002/wayshot/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = e4272acb9ee210c37ef6143975b0b7a40baa5e7528c474d6ecb4fe0c976f7e1cc1054726fda3021a0f8e55bcc429670c3c3ebc6b9998e3f3657a746f1587ad91
 
 pkgname = wayshot-ng
