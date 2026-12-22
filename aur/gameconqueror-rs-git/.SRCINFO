@@ -1,0 +1,20 @@
+pkgbase = gameconqueror-rs-git
+	pkgdesc = Rust rewrite of GameConqueror: process memory scanner and editor (TUI)
+	pkgver = r95.445827a
+	pkgrel = 1
+	url = https://github.com/Gigas002/scanmem-rs
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	license = LGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	provides = gameconqueror
+	provides = gameconqueror-rs
+	conflicts = gameconqueror
+	conflicts = gameconqueror-rs
+	source = scanmem-rs::git+https://github.com/Gigas002/scanmem-rs.git
+	b2sums = SKIP
+
+pkgname = gameconqueror-rs-git
