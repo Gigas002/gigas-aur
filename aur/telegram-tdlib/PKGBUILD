@@ -3,7 +3,7 @@
 
 pkgname=telegram-tdlib
 pkgver=1.8.72
-pkgrel=1
+pkgrel=2
 # TDLib tags no releases: each version is the commit "Update version to $pkgver."
 _commit=13dc0eb1222c037858df722cb0141ec436bb23b2
 pkgdesc='Cross-platform library for building Telegram clients'
@@ -24,17 +24,20 @@ pkgver() {
 build() {
   cmake -B build -S "$pkgname" \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF \
+    -DTD_INSTALL_STATIC_LIBRARIES=OFF
 
-  # A compiler job peaks at ~2.8 GB here (measured, 1.8.70): cap MAKEFLAGS' -j to what the
-  # available memory allows, so -j$(nproc) can't run the machine out of memory.
+  # As many jobs as MAKEFLAGS says, else one per thread, but no more than fit in the memory
+  # that is available. Measured for tdjson 1.8.72: one file takes 2.3 GB to compile, most
+  # take 0.5, and N neighbours never more than 1.5 GB + N * 0.8 GB.
   local jobs mem_jobs
-  jobs=$(sed -n 's/.*-j *\([0-9]\+\).*/\1/p' <<< "${MAKEFLAGS:-}")
-  mem_jobs=$(( $(awk '/^MemAvailable:/ {print $2}' /proc/meminfo) / (3 * 1024 * 1024) ))
-  jobs=${jobs:-1}
-  (( mem_jobs < 1 )) && mem_jobs=1
+  jobs=$(sed -nE 's/.*(-j|--jobs)[ =]*([0-9]+).*/\2/p' <<< "${MAKEFLAGS:-}")
+  jobs=${jobs:-$(nproc)}
+  mem_jobs=$(awk '/^MemAvailable:/ {print int(($2 / 1024 - 1500) / 800)}' /proc/meminfo)
   (( jobs > mem_jobs )) && jobs=$mem_jobs
-  cmake --build build --parallel "$jobs"
+  (( jobs < 1 )) && jobs=1
+  cmake --build build --target tdjson --parallel "$jobs"
 }
 
 package() {
