@@ -1,0 +1,5 @@
+[isocast-bin]
+source = "github"
+github = "anomalyco/isocast"
+use_latest_release = true
+prefix = "v"

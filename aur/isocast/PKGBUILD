@@ -1,0 +1,63 @@
+# Maintainer: Gigas002
+# Contributor: Caleb Maclennan <caleb@alerque.com>
+
+pkgname=isocast
+pkgver=0.0.16
+pkgrel=1
+pkgdesc='Screen recorder and streaming app that records every source as its own file (without browser sources)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/anomalyco/isocast'
+license=('MIT OR Apache-2.0')
+# Linked: openssl, glib2, gstreamer, gst-plugins-base-libs. The rest is loaded at run time.
+depends=('fontconfig' 'glib2' 'glibc' 'gst-plugins-base' 'gst-plugins-base-libs'
+         'gstreamer' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libopenh264.so=8-64'
+         'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11'
+         'openh264>=2.6' 'openssl' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
+makedepends=('cargo' 'clang' 'cmake' 'git' 'libpipewire' 'nasm' 'ninja' 'pkgconf')
+optdepends=('gst-libav: H.264/AAC media files'
+            'gst-plugins-good: VP8/VP9 media files'
+            'libpipewire: Wayland screen capture, audio capture and playback'
+            'V4L2LOOPBACK-MODULE: virtual camera'
+            'org.freedesktop.secrets: keep stream and pairing keys in the keyring'
+            'pipewire: Wayland screen capture, audio capture and playback'
+            'xdg-desktop-portal: choose screens and windows on Wayland')
+# Bundled C libraries built with -flto cannot be linked by rustc/lld
+options=('!lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('6e638733bf996178d17854d5b677b9bcbaa943d798c4a553171ac3494c84c031')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  # Bundle AWS-LC: an installed libcrypto-awslc would be picked up instead, and
+  # its libdir makes OpenSSL's -lcrypto resolve to AWS-LC's libcrypto.so.
+  export AWS_LC_SYS_USE_SYSTEM=0
+  # Remote engines compare commits. Take the release's from the tarball, or
+  # build.rs asks git and gets the commit of whatever repo this is built in.
+  ISOCAST_BUILD_COMMIT="$(gzip -dc "$srcdir/$pkgname-$pkgver.tar.gz" | git get-tar-commit-id)"
+  export ISOCAST_BUILD_COMMIT
+  # isocast-browser (browser sources) is left out: it needs gtk4 and webkitgtk-6.0.
+  # isocast-rune is the desktop app, installed as isocast-ui.
+  cargo build --frozen --release \
+    -p isocast-cli -p isocast-daemon -p isocast-media -p isocast-rune
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+
+  install -Dm755 target/release/isocast{,d,-media,-vst2} -t "$pkgdir/usr/bin/"
+  install -Dm755 target/release/isocast-rune "$pkgdir/usr/bin/isocast-ui"
+
+  install -Dm644 packaging/linux/dev.isocast.Isocast.desktop -t "$pkgdir/usr/share/applications/"
+  install -d "$pkgdir/usr/share/icons"
+  cp -r --no-preserve=ownership packaging/linux/icons/hicolor "$pkgdir/usr/share/icons/"
+
+  install -Dm644 LICENSE-MIT LICENSE-APACHE THIRD_PARTY_NOTICES -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

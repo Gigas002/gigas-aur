@@ -1,0 +1,42 @@
+# Maintainer: Gigas002
+# Contributor: sankity <rifkisani dot rs at gmail dot com>
+
+pkgname=isocast-bin
+pkgver=0.0.16
+pkgrel=1
+pkgdesc='Screen recorder and streaming app that records every source as its own file (upstream binary, without browser sources)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/anomalyco/isocast'
+license=('MIT OR Apache-2.0')
+# Linked: openssl-3, glib2, gstreamer, gst-plugins-base-libs. The rest is loaded at run time.
+depends=('fontconfig' 'glib2' 'glibc' 'gst-plugins-base' 'gst-plugins-base-libs'
+         'gstreamer' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libopenh264.so=8-64'
+         'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11'
+         'openh264>=2.6' 'openssl-3' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
+optdepends=('gst-libav: H.264/AAC media files'
+            'gst-plugins-good: VP8/VP9 media files'
+            'libpipewire: Wayland screen capture, audio capture and playback'
+            'V4L2LOOPBACK-MODULE: virtual camera'
+            'org.freedesktop.secrets: keep stream and pairing keys in the keyring'
+            'pipewire: Wayland screen capture, audio capture and playback'
+            'xdg-desktop-portal: choose screens and windows on Wayland')
+provides=("${pkgname%-bin}=$pkgver")
+conflicts=("${pkgname%-bin}")
+options=('!strip' '!debug')
+source_x86_64=("${pkgname%-bin}-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/isocast-linux-x86_64.tar.gz")
+source_aarch64=("${pkgname%-bin}-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/isocast-linux-aarch64.tar.gz")
+sha256sums_x86_64=('fe8cc2f8ee9e8ac33206164aab8b7fdb410b88943aa3c7cfd0b036b40bdee998')
+sha256sums_aarch64=('8800f76ccdcc3c11d9ca7e6377ccc658afdb56c3920a51fa1c3d08a8b914e3de')
+
+package() {
+  cd "isocast-linux-$CARCH"
+
+  # isocast-browser (browser sources) is left out: it needs gtk4 and webkitgtk-6.0.
+  install -Dm755 isocast{,d,-media,-ui,-vst2} -t "$pkgdir/usr/bin/"
+
+  install -Dm644 dev.isocast.Isocast.desktop -t "$pkgdir/usr/share/applications/"
+  install -d "$pkgdir/usr/share/icons"
+  cp -r --no-preserve=ownership icons/hicolor "$pkgdir/usr/share/icons/"
+
+  install -Dm644 LICENSE-MIT LICENSE-APACHE THIRD_PARTY_NOTICES -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
