@@ -1,7 +1,7 @@
 pkgbase = steam-nolib32
 	pkgdesc = Valve's digital software delivery system
 	pkgver = 1.0.0.87
-	pkgrel = 3
+	pkgrel = 4
 	url = https://steampowered.com/
 	arch = x86_64
 	license = LicenseRef-steam-subscriber-agreement
@@ -51,12 +51,12 @@ pkgname = steam-nolib32
 	depends = xdg-user-dirs
 	depends = xorg-xrandr
 	depends = xz
-	depends = zenity
 	depends = steam-devices
 	optdepends = ntsync-autoload: for NTSync support
 	optdepends = polkit: to setup SteamVR without root access
 	optdepends = xdg-desktop-portal-impl: file & folder picker
 	optdepends = xorg-fonts-misc: for non-latin locales
+	optdepends = zenity: startup error and progress dialogs
 	provides = steam=1.0.0.87
 	conflicts = steam
 

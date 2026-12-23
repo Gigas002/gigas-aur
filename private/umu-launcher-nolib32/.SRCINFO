@@ -1,7 +1,7 @@
 pkgbase = umu-launcher-nolib32
 	pkgdesc = The Unified Launcher for Windows Games on Linux, to run Proton with fixes outside of Steam (no lib32 deps)
 	pkgver = 1.4.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Open-Wine-Components/umu-launcher
 	arch = x86_64
 	license = GPL-3.0-only
@@ -22,7 +22,6 @@ pkgbase = umu-launcher-nolib32
 	depends = freetype2
 	depends = gdk-pixbuf2
 	depends = ttf-font
-	depends = zenity
 	depends = lsb-release
 	depends = nss
 	depends = usbutils
@@ -43,6 +42,7 @@ pkgbase = umu-launcher-nolib32
 	depends = python-urllib3
 	optdepends = ntsync-autoload: for NTSync support
 	optdepends = python-truststore: verify certificates using OS trust stores
+	optdepends = zenity: download progress dialogs (UMU_ZENITY=1)
 	provides = umu-launcher=1.4.4
 	conflicts = umu-launcher
 	source = git+https://github.com/Open-Wine-Components/umu-launcher.git#tag=1.4.4
