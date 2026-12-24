@@ -1,0 +1,5 @@
+[hyprpolkitagent-noqt]
+source = "github"
+github = "hyprwm/hyprpolkitagent"
+use_latest_release = true
+prefix = "v"

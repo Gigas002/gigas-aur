@@ -1,0 +1,23 @@
+pkgbase = hyprpolkitagent-noqt
+	pkgdesc = Polkit authentication agent for Hyprland (no Qt deps)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/hyprwm/hyprpolkitagent
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = cmake
+	depends = glibc
+	depends = hyprlang
+	depends = hyprtoolkit
+	depends = hyprutils
+	depends = libgcc
+	depends = libstdc++
+	depends = polkit
+	depends = sdbus-cpp
+	provides = hyprpolkitagent=0.2.0
+	conflicts = hyprpolkitagent
+	source = hyprpolkitagent-0.2.0.tar.gz::https://github.com/hyprwm/hyprpolkitagent/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = 438518ad6ff83ba78768e1a8e0f034a5db5e76fa7c5e21b7bd2e1744d1f5dea34c7a83fab13252555eb199a5e479a6a9ceb29e510417aa626db4da1b9d6564d2
+
+pkgname = hyprpolkitagent-noqt

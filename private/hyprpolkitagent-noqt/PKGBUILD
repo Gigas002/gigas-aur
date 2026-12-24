@@ -1,0 +1,42 @@
+# Local fork of Arch extra/hyprpolkitagent without the Qt dependencies (qt6-base,
+# qt6-declarative, polkit-qt6, hyprland-qt-support): since 0.2.0 the agent uses
+# hyprtoolkit and nothing links Qt
+# Original maintainer: Caleb Maclennan <caleb@alerque.com>
+# Contributor: Adam Perkowski <adas1per@protonmail.com>
+
+_pkgname=hyprpolkitagent
+pkgname=${_pkgname}-noqt
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Polkit authentication agent for Hyprland (no Qt deps)'
+arch=('x86_64' 'aarch64')
+url="https://github.com/hyprwm/${_pkgname}"
+license=('BSD-3-Clause')
+provides=("${_pkgname}=${pkgver}")
+conflicts=("${_pkgname}")
+depends=(
+  glibc
+  hyprlang
+  hyprtoolkit
+  hyprutils
+  libgcc
+  'libstdc++'
+  polkit
+  sdbus-cpp
+)
+makedepends=(cmake)
+source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('438518ad6ff83ba78768e1a8e0f034a5db5e76fa7c5e21b7bd2e1744d1f5dea34c7a83fab13252555eb199a5e479a6a9ceb29e510417aa626db4da1b9d6564d2')
+
+build() {
+  cmake -S "${_pkgname}-${pkgver}" -B build \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_LIBEXECDIR="lib/${_pkgname}"
+  cmake --build build
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+  install -Dm644 "${_pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
