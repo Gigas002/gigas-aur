@@ -1,0 +1,38 @@
+# Maintainer: Gigas002
+
+_pkgname=rrmj
+pkgname=rrmj
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Riichi mahjong in a terminal (Ratatui frontend)'
+arch=('x86_64' 'aarch64')
+url="https://github.com/Gigas002/$_pkgname"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs')
+makedepends=('cargo')
+provides=('rrmj-ratatui')
+conflicts=('rrmj-git')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('3bddaaa81426f7bdffef558aa53366cc4eff1380b618ee1e3f79cf032d7d27a384383ff8c85f2bec35a001be31492e1553a4f0c82f0968d9444cc46e64be5c65')
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --frozen --release -p rrmj-ratatui -p rrmj-assets
+  ./target/release/rrmj-assets build assets dist/assets
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm0755 target/release/rrmj-ratatui "$pkgdir/usr/lib/rrmj-ratatui/rrmj-ratatui"
+  cp -r dist/assets "$pkgdir/usr/lib/rrmj-ratatui/assets"
+  install -dm0755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/rrmj-ratatui/rrmj-ratatui "$pkgdir/usr/bin/rrmj-ratatui"
+  install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm0644 README.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+}

@@ -24,7 +24,6 @@ pkgbase = askr-git
 	provides = org.gnome.keyring.SystemPrompter
 	provides = askr-keyring
 	provides = askr-polkit
-	provides = askr-demo
 	conflicts = askr
 	source = askr::git+https://github.com/Gigas002/askr.git
 	b2sums = SKIP

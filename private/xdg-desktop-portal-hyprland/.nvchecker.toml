@@ -1,4 +1,4 @@
-[xdg-desktop-portal-hyprland-noqt]
+[xdg-desktop-portal-hyprland]
 source = "github"
 github = "hyprwm/xdg-desktop-portal-hyprland"
 use_latest_release = true

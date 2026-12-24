@@ -1,0 +1,25 @@
+pkgbase = rrmj-git
+	pkgdesc = Riichi mahjong in Rust (Ratatui TUI and Bevy GUI)
+	pkgver = r211.97d70b7
+	pkgrel = 1
+	url = https://github.com/Gigas002/rrmj
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = gcc-libs
+	depends = wayland
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	provides = rrmj
+	provides = rrmj-ratatui
+	provides = rrmj-bevy
+	conflicts = rrmj
+	conflicts = rrmj-bevy
+	source = rrmj::git+https://github.com/Gigas002/rrmj.git
+	b2sums = SKIP
+
+pkgname = rrmj-git

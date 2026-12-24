@@ -2,19 +2,21 @@
 
 _pkgname=tgrs
 pkgname=tgrs-git
-pkgver=r1027.dd8214a
-pkgrel=2
-pkgdesc='A simple TUI for Telegram'
+pkgver=r1196.744e740
+pkgrel=1
+pkgdesc='Telegram client in Rust (Ratatui TUI and egui/GPUI/Rune/Xilem GUIs)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
 license=('MIT OR Apache-2.0')
-depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib')
+depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib' 'wayland' 'libxkbcommon' 'freetype2' 'fontconfig' 'vulkan-icd-loader')
 makedepends=('cargo' 'git' 'pkgconf')
-optdepends=('xdg-utils: open media with default applications'
-            'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
-            'notification-daemon: desktop notifications (or any other notification server)')
-provides=('tgrs')
-conflicts=('tgrs')
+optdepends=(
+  'xdg-desktop-portal: open media and pick files via XDG Desktop Portal'
+  'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
+  'notification-daemon: desktop notifications (or any other notification server)'
+)
+provides=('tgrs' 'tgrs-ratatui' 'tgrs-egui' 'tgrs-gpui' 'tgrs-rune' 'tgrs-xilem')
+conflicts=('tgrs' 'tgrs-egui' 'tgrs-gpui' 'tgrs-rune' 'tgrs-xilem')
 source=("$_pkgname::git+$url.git")
 b2sums=('SKIP')
 
@@ -25,19 +27,27 @@ pkgver() {
 
 prepare() {
   cd "$_pkgname"
-  cargo fetch --locked
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
   cd "$_pkgname"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo build --release --frozen -p "$_pkgname"
+  cargo build --release --frozen \
+    -p tgrs-ratatui \
+    -p tgrs-egui \
+    -p tgrs-gpui \
+    -p tgrs-rune \
+    -p tgrs-xilem
 }
 
 package() {
   cd "$_pkgname"
-
-  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm755 -t "$pkgdir/usr/bin/" \
+    target/release/tgrs-ratatui \
+    target/release/tgrs-egui \
+    target/release/tgrs-gpui \
+    target/release/tgrs-rune \
+    target/release/tgrs-xilem
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r examples "$pkgdir/usr/share/doc/$pkgname/"

@@ -4,16 +4,14 @@
 # Original maintainer: Caleb Maclennan <caleb@alerque.com>
 # Contributor: Adam Perkowski <adas1per@protonmail.com>
 
-_pkgname=hyprpolkitagent
-pkgname=${_pkgname}-noqt
+pkgname=hyprpolkitagent
 pkgver=0.2.0
 pkgrel=1
 pkgdesc='Polkit authentication agent for Hyprland (no Qt deps)'
 arch=('x86_64' 'aarch64')
-url="https://github.com/hyprwm/${_pkgname}"
+url="https://github.com/hyprwm/${pkgname}"
 license=('BSD-3-Clause')
-provides=("${_pkgname}=${pkgver}")
-conflicts=("${_pkgname}")
+provides=('polkit-authentication-agent')
 depends=(
   glibc
   hyprlang
@@ -25,18 +23,18 @@ depends=(
   sdbus-cpp
 )
 makedepends=(cmake)
-source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('438518ad6ff83ba78768e1a8e0f034a5db5e76fa7c5e21b7bd2e1744d1f5dea34c7a83fab13252555eb199a5e479a6a9ceb29e510417aa626db4da1b9d6564d2')
 
 build() {
-  cmake -S "${_pkgname}-${pkgver}" -B build \
+  cmake -S "${pkgname}-${pkgver}" -B build \
     -D CMAKE_BUILD_TYPE=Release \
     -D CMAKE_INSTALL_PREFIX=/usr \
-    -D CMAKE_INSTALL_LIBEXECDIR="lib/${_pkgname}"
+    -D CMAKE_INSTALL_LIBEXECDIR="lib/${pkgname}"
   cmake --build build
 }
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
-  install -Dm644 "${_pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -Dm644 "${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }

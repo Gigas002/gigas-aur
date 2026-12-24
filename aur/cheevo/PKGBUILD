@@ -1,0 +1,38 @@
+# Maintainer: Gigas002
+
+_pkgname=cheevo
+pkgname=cheevo
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Unlock Steam achievements from the terminal: CLI and TUI'
+arch=('x86_64')
+url='https://github.com/Gigas002/cheevo'
+license=('GPL-3.0-only')
+depends=('gcc-libs' 'glibc' 'libcrypto-awslc' 'libcrypto-awslc.so')
+makedepends=('cargo' 'pkgconf')
+optdepends=('org.freedesktop.secrets: Secret Service provider, needed to sign in'
+            'steam: unlocking through the running client (unlock_via = "steamclient")')
+conflicts=('cheevo-git')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+b2sums=('1831185c1d88e4ff77b2111d5ea1b759623b0ecaa7dc98fccb50f07b73657eb08b3a1638930fba7e2082882341bbcc707b36a4b7027a5fce07ccad27f45c1570')
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export AWS_LC_SYS_USE_SYSTEM=1
+  cargo build --release --frozen -p cheevo -p cheevo-tui
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+
+  install -Dm755 target/release/cheevo target/release/cheevo-tui -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 examples/config.toml -t "$pkgdir/usr/share/doc/$pkgname/examples/"
+}

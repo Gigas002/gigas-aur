@@ -1,5 +1,5 @@
-[hyprpolkitagent-noqt]
+[cheevo]
 source = "github"
-github = "hyprwm/hyprpolkitagent"
+github = "Gigas002/cheevo"
 use_latest_release = true
 prefix = "v"

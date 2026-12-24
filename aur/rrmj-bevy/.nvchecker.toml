@@ -1,0 +1,5 @@
+[rrmj-bevy]
+source = "github"
+github = "Gigas002/rrmj"
+use_latest_release = true
+prefix = "v"

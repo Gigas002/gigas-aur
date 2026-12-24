@@ -1,0 +1,41 @@
+# Maintainer: Gigas002
+
+_pkgname=tgrs
+pkgname=tgrs-rune
+pkgver=0.3.0
+pkgrel=2
+pkgdesc='Telegram client in Rust (Rune GUI frontend)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Gigas002/tgrs'
+license=('MIT OR Apache-2.0')
+depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader')
+makedepends=('cargo' 'git' 'pkgconf')
+optdepends=(
+  'xdg-desktop-portal: open media and pick files via XDG Desktop Portal'
+  'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
+  'notification-daemon: desktop notifications (or any other notification server)'
+)
+conflicts=('tgrs-git')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "tgrs-rune.desktop")
+b2sums=('9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c'
+        '14c1581a05a78e8132964340db04eaf46cc02ab4dbd37ad76fb82a159ddf244c217d40b14c3880352e10b77ea4218ab6e9597270654f6e7da86544bbb65dd7a5')
+
+prepare() {
+  cd "$_pkgname-$pkgver"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$_pkgname-$pkgver"
+  cargo build --release --frozen -p tgrs-rune
+}
+
+package() {
+  cd "$_pkgname-$pkgver"
+  install -Dm755 target/release/tgrs-rune "$pkgdir/usr/bin/tgrs-rune"
+  install -Dm644 "$srcdir/tgrs-rune.desktop" -t "$pkgdir/usr/share/applications/"
+  install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
+}

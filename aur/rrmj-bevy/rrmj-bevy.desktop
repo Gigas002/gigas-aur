@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=rrmj
+GenericName=Riichi mahjong
+Comment=Riichi mahjong in a Bevy GUI
+Exec=rrmj-bevy
+Icon=rrmj-bevy
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=mahjong;riichi;
+StartupNotify=false
