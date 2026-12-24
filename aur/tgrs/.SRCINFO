@@ -1,7 +1,7 @@
 pkgbase = tgrs
 	pkgdesc = A simple TUI for Telegram
-	pkgver = 0.2.0
-	pkgrel = 2
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/Gigas002/tgrs
 	arch = x86_64
 	arch = aarch64
@@ -16,7 +16,7 @@ pkgbase = tgrs
 	optdepends = org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database
 	optdepends = notification-daemon: desktop notifications (or any other notification server)
 	conflicts = tgrs-git
-	source = tgrs-0.2.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = b329a1066f5467f73cdb32d40ac0b05d57940018039edf76b18a79e1d95db13aa935d63f35b97a513c4ef0b606fd56caa4adebc1b9f939e6db9044c55eaa28c1
+	source = tgrs-0.3.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = 9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c
 
 pkgname = tgrs
