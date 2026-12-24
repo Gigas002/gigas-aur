@@ -1,0 +1,57 @@
+# Local fork of Arch extra/xdg-desktop-portal-hyprland without the qt6-base dependency:
+# since 1.5.0 the share picker uses hyprtoolkit and nothing links Qt
+# Original maintainer: Caleb Maclennan <caleb@alerque.com>
+# Contributor: Aaron Blasko <blaskoazzolaaaron [at] gmail.com>
+
+_pkgname=xdg-desktop-portal-hyprland
+pkgname=${_pkgname}-noqt
+pkgver=1.5.0
+pkgrel=1
+pkgdesc='xdg-desktop-portal backend for Hyprland (no Qt deps)'
+arch=('x86_64')
+url="https://github.com/hyprwm/${_pkgname}"
+license=('BSD-3-Clause')
+provides=("${_pkgname}=${pkgver}" 'xdg-desktop-portal-impl')
+conflicts=("${_pkgname}")
+depends=(
+  glibc
+  hyprlang
+  hyprtoolkit
+  hyprutils
+  libdrm
+  libgcc
+  libpipewire
+  'libstdc++'
+  mesa
+  pipewire
+  sdbus-cpp
+  wayland
+  xdg-desktop-portal
+)
+makedepends=(
+  cmake
+  hyprland-protocols
+  hyprwayland-scanner
+  wayland-protocols
+)
+optdepends=(
+  'grim: required for the screenshot portal to function'
+  'slurp: region selection for screenshots and screen sharing'
+  'hyprpicker: color picking'
+)
+source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('34edfeb3e90e733f6632072749e868ce7546f08c5eef89837252811e6d30c59d449d7fa324d6d2c28be140a01cf113a98495f5b98e50e66ed53813a85a478b72')
+
+build() {
+  cmake -S "${_pkgname}-${pkgver}" -B build \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_LIBEXECDIR=/usr/lib \
+    -D BUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+  install -Dm644 "${_pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}

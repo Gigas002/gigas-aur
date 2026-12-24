@@ -1,0 +1,34 @@
+pkgbase = xdg-desktop-portal-hyprland-noqt
+	pkgdesc = xdg-desktop-portal backend for Hyprland (no Qt deps)
+	pkgver = 1.5.0
+	pkgrel = 1
+	url = https://github.com/hyprwm/xdg-desktop-portal-hyprland
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = hyprland-protocols
+	makedepends = hyprwayland-scanner
+	makedepends = wayland-protocols
+	depends = glibc
+	depends = hyprlang
+	depends = hyprtoolkit
+	depends = hyprutils
+	depends = libdrm
+	depends = libgcc
+	depends = libpipewire
+	depends = libstdc++
+	depends = mesa
+	depends = pipewire
+	depends = sdbus-cpp
+	depends = wayland
+	depends = xdg-desktop-portal
+	optdepends = grim: required for the screenshot portal to function
+	optdepends = slurp: region selection for screenshots and screen sharing
+	optdepends = hyprpicker: color picking
+	provides = xdg-desktop-portal-hyprland=1.5.0
+	provides = xdg-desktop-portal-impl
+	conflicts = xdg-desktop-portal-hyprland
+	source = xdg-desktop-portal-hyprland-1.5.0.tar.gz::https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/refs/tags/v1.5.0.tar.gz
+	b2sums = 34edfeb3e90e733f6632072749e868ce7546f08c5eef89837252811e6d30c59d449d7fa324d6d2c28be140a01cf113a98495f5b98e50e66ed53813a85a478b72
+
+pkgname = xdg-desktop-portal-hyprland-noqt
