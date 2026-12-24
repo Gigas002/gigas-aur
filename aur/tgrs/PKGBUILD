@@ -2,37 +2,37 @@
 
 _pkgname=tgrs
 pkgname=tgrs
-pkgver=0.2.0
-pkgrel=2
-pkgdesc='A simple TUI for Telegram'
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='A simple TUI for Telegram (Ratatui frontend)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
 license=('MIT OR Apache-2.0')
 depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib')
-makedepends=('cargo' 'pkgconf')
-optdepends=('xdg-utils: open media with default applications'
-            'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
-            'notification-daemon: desktop notifications (or any other notification server)')
+makedepends=('cargo' 'git' 'pkgconf')
+optdepends=(
+  'xdg-desktop-portal: open media and pick files via XDG Desktop Portal'
+  'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
+  'notification-daemon: desktop notifications (or any other notification server)'
+)
+provides=('tgrs-ratatui')
 conflicts=('tgrs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('b329a1066f5467f73cdb32d40ac0b05d57940018039edf76b18a79e1d95db13aa935d63f35b97a513c4ef0b606fd56caa4adebc1b9f939e6db9044c55eaa28c1')
-
+b2sums=('9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c')
 
 prepare() {
   cd "$_pkgname-$pkgver"
-  cargo fetch --locked
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
   cd "$_pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo build --release --frozen -p "$_pkgname"
+  cargo build --release --frozen -p tgrs-ratatui
 }
 
 package() {
   cd "$_pkgname-$pkgver"
-
-  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm755 target/release/tgrs-ratatui "$pkgdir/usr/bin/tgrs-ratatui"
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
