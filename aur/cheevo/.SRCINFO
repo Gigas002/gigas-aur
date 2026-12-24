@@ -1,0 +1,20 @@
+pkgbase = cheevo
+	pkgdesc = Unlock Steam achievements from the terminal: CLI and TUI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/cheevo
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = libcrypto-awslc
+	depends = libcrypto-awslc.so
+	optdepends = org.freedesktop.secrets: Secret Service provider, needed to sign in
+	optdepends = steam: unlocking through the running client (unlock_via = "steamclient")
+	conflicts = cheevo-git
+	source = cheevo-0.1.0.tar.gz::https://github.com/Gigas002/cheevo/archive/refs/tags/v0.1.0.tar.gz
+	b2sums = 1831185c1d88e4ff77b2111d5ea1b759623b0ecaa7dc98fccb50f07b73657eb08b3a1638930fba7e2082882341bbcc707b36a4b7027a5fce07ccad27f45c1570
+
+pkgname = cheevo

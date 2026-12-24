@@ -1,0 +1,5 @@
+[cheevo]
+source = "github"
+github = "Gigas002/cheevo"
+use_latest_release = true
+prefix = "v"
