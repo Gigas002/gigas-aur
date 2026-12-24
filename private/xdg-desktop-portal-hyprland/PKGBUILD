@@ -3,16 +3,14 @@
 # Original maintainer: Caleb Maclennan <caleb@alerque.com>
 # Contributor: Aaron Blasko <blaskoazzolaaaron [at] gmail.com>
 
-_pkgname=xdg-desktop-portal-hyprland
-pkgname=${_pkgname}-noqt
+pkgname=xdg-desktop-portal-hyprland
 pkgver=1.5.0
 pkgrel=1
 pkgdesc='xdg-desktop-portal backend for Hyprland (no Qt deps)'
-arch=('x86_64')
-url="https://github.com/hyprwm/${_pkgname}"
+arch=('x86_64' 'aarch64')
+url="https://github.com/hyprwm/${pkgname}"
 license=('BSD-3-Clause')
-provides=("${_pkgname}=${pkgver}" 'xdg-desktop-portal-impl')
-conflicts=("${_pkgname}")
+provides=('xdg-desktop-portal-impl')
 depends=(
   glibc
   hyprlang
@@ -39,11 +37,11 @@ optdepends=(
   'slurp: region selection for screenshots and screen sharing'
   'hyprpicker: color picking'
 )
-source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('34edfeb3e90e733f6632072749e868ce7546f08c5eef89837252811e6d30c59d449d7fa324d6d2c28be140a01cf113a98495f5b98e50e66ed53813a85a478b72')
 
 build() {
-  cmake -S "${_pkgname}-${pkgver}" -B build \
+  cmake -S "${pkgname}-${pkgver}" -B build \
     -D CMAKE_BUILD_TYPE=Release \
     -D CMAKE_INSTALL_PREFIX=/usr \
     -D CMAKE_INSTALL_LIBEXECDIR=/usr/lib \
@@ -53,5 +51,5 @@ build() {
 
 package() {
   DESTDIR="${pkgdir}" cmake --install build
-  install -Dm644 "${_pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -Dm644 "${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
