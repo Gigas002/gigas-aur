@@ -20,7 +20,6 @@ provides=(
   'org.gnome.keyring.SystemPrompter'
   'askr-keyring'
   'askr-polkit'
-  'askr-demo'
 )
 conflicts=('askr')
 source=("${_pkgname}::git+$url.git")
@@ -38,15 +37,14 @@ prepare() {
 
 build() {
   cd "${_pkgname}"
-  cargo build --frozen --release --all-features -p askr
+  cargo build --frozen --release --all-features -p askr --bin askr-keyring --bin askr-polkit
 }
 
 package() {
   cd "${_pkgname}"
   install -Dm0755 -t "$pkgdir/usr/bin/" \
     "target/release/askr-keyring" \
-    "target/release/askr-polkit" \
-    "target/release/askr-demo"
+    "target/release/askr-polkit"
   install -Dm0644 -t "$pkgdir/usr/lib/systemd/user/" \
     "examples/systemd/askr-keyring.service" \
     "examples/systemd/askr-polkit.service"

@@ -22,7 +22,6 @@ pkgbase = askr
 	provides = org.gnome.keyring.SystemPrompter
 	provides = askr-keyring
 	provides = askr-polkit
-	provides = askr-demo
 	conflicts = askr-git
 	source = askr-0.1.0.tar.gz::https://github.com/Gigas002/askr/archive/refs/tags/v0.1.0.tar.gz
 	b2sums = 985cea5b633573c41be7ea7b2124b04515f0f4d212202af33f4e5cb87566131299f37c46702b628c97283541ebd4ffe40fd16aa4ba5d995446c0d4e04d683de0
