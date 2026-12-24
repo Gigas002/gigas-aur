@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=tgrs (GPUI)
+GenericName=Telegram client
+Comment=Telegram client in Rust
+Exec=tgrs-gpui
+Icon=telegram
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=telegram;tgrs;chat;messenger;
+StartupWMClass=tgrs-gpui
+StartupNotify=false

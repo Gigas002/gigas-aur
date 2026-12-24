@@ -3,7 +3,7 @@
 _pkgname=tgrs
 pkgname=tgrs-egui
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Telegram client in Rust (egui GUI frontend)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
@@ -16,8 +16,10 @@ optdepends=(
   'notification-daemon: desktop notifications (or any other notification server)'
 )
 conflicts=('tgrs-git')
-source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c')
+source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "tgrs-egui.desktop")
+b2sums=('9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c'
+        '640d7b6864173901b2ce92af8c1859454d773a57a6f074e3173b7afcf4cb46225eee1a914352c84ea700dcd912a702d994beee62147f1d0a4f5d3417d00d59a1')
 
 prepare() {
   cd "$_pkgname-$pkgver"
@@ -32,6 +34,7 @@ build() {
 package() {
   cd "$_pkgname-$pkgver"
   install -Dm755 target/release/tgrs-egui "$pkgdir/usr/bin/tgrs-egui"
+  install -Dm644 "$srcdir/tgrs-egui.desktop" -t "$pkgdir/usr/share/applications/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r examples "$pkgdir/usr/share/doc/$pkgname/"

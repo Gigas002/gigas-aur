@@ -1,7 +1,7 @@
 pkgbase = tgrs-egui
 	pkgdesc = Telegram client in Rust (egui GUI frontend)
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Gigas002/tgrs
 	arch = x86_64
 	arch = aarch64
@@ -22,6 +22,8 @@ pkgbase = tgrs-egui
 	optdepends = notification-daemon: desktop notifications (or any other notification server)
 	conflicts = tgrs-git
 	source = tgrs-0.3.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.3.0.tar.gz
+	source = tgrs-egui.desktop
 	b2sums = 9286b5c63418b1e31f63859f28c0b894e487cbf219d36e2ef02791b6e9e6255b1598b5b8cf2d85bf26ba8e7ed1c4b7c3efdc0ff31750f9d43d55c2d799f5314c
+	b2sums = 640d7b6864173901b2ce92af8c1859454d773a57a6f074e3173b7afcf4cb46225eee1a914352c84ea700dcd912a702d994beee62147f1d0a4f5d3417d00d59a1
 
 pkgname = tgrs-egui

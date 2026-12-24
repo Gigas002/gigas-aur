@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=tgrs (Xilem)
+GenericName=Telegram client
+Comment=Telegram client in Rust
+Exec=tgrs-xilem
+Icon=telegram
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=telegram;tgrs;chat;messenger;
+StartupNotify=false
