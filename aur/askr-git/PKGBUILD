@@ -1,0 +1,56 @@
+# Maintainer: Gigas002
+
+_pkgname=askr
+pkgname="${_pkgname}-git"
+pkgver=r15.0a1576f
+pkgrel=1
+pkgdesc="Minimalist Wayland-native keyring prompter and PolicyKit1 authentication agent"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Gigas002/$_pkgname"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'wayland' 'fontconfig' 'libxkbcommon' 'systemd-libs' 'polkit' 'dbus')
+makedepends=('git' 'cargo' 'pkgconf')
+optdepends=(
+  'oo7: Secret Service daemon using org.gnome.keyring.SystemPrompter'
+  'gnome-keyring: GNOME Secret Service daemon using org.gnome.keyring.SystemPrompter'
+)
+provides=(
+  'askr'
+  'polkit-authentication-agent'
+  'org.gnome.keyring.SystemPrompter'
+  'askr-keyring'
+  'askr-polkit'
+  'askr-demo'
+)
+conflicts=('askr')
+source=("${_pkgname}::git+$url.git")
+b2sums=('SKIP')
+
+pkgver() {
+  cd "${_pkgname}"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  cd "${_pkgname}"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "${_pkgname}"
+  cargo build --frozen --release --all-features -p askr
+}
+
+package() {
+  cd "${_pkgname}"
+  install -Dm0755 -t "$pkgdir/usr/bin/" \
+    "target/release/askr-keyring" \
+    "target/release/askr-polkit" \
+    "target/release/askr-demo"
+  install -Dm0644 -t "$pkgdir/usr/lib/systemd/user/" \
+    "examples/systemd/askr-keyring.service" \
+    "examples/systemd/askr-polkit.service"
+  install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm0644 README.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm0644 examples/config.toml examples/theme.toml -t "$pkgdir/usr/share/doc/$pkgname/examples/"
+}

@@ -1,0 +1,5 @@
+[askr]
+source = "github"
+github = "Gigas002/askr"
+use_latest_release = true
+prefix = "v"
