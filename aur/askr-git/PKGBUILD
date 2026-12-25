@@ -2,9 +2,9 @@
 
 _pkgname=askr
 pkgname="${_pkgname}-git"
-pkgver=r15.0a1576f
+pkgver=r25.177297e
 pkgrel=1
-pkgdesc="Minimalist Wayland-native keyring prompter and PolicyKit1 authentication agent"
+pkgdesc="Minimalist Wayland-native keyring prompter, PolicyKit1 authentication agent and GnuPG pinentry"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
 license=('GPL-3.0-only')
@@ -13,6 +13,7 @@ makedepends=('git' 'cargo' 'pkgconf')
 optdepends=(
   'oo7: Secret Service daemon using org.gnome.keyring.SystemPrompter'
   'gnome-keyring: GNOME Secret Service daemon using org.gnome.keyring.SystemPrompter'
+  'gnupg: gpg-agent, which starts askr-pinentry'
 )
 provides=(
   'askr'
@@ -20,6 +21,7 @@ provides=(
   'org.gnome.keyring.SystemPrompter'
   'askr-keyring'
   'askr-polkit'
+  'askr-pinentry'
 )
 conflicts=('askr')
 source=("${_pkgname}::git+$url.git")
@@ -37,14 +39,15 @@ prepare() {
 
 build() {
   cd "${_pkgname}"
-  cargo build --frozen --release --all-features -p askr --bin askr-keyring --bin askr-polkit
+  cargo build --frozen --release --all-features -p askr --bin askr-keyring --bin askr-polkit --bin askr-pinentry
 }
 
 package() {
   cd "${_pkgname}"
   install -Dm0755 -t "$pkgdir/usr/bin/" \
     "target/release/askr-keyring" \
-    "target/release/askr-polkit"
+    "target/release/askr-polkit" \
+    "target/release/askr-pinentry"
   install -Dm0644 -t "$pkgdir/usr/lib/systemd/user/" \
     "examples/systemd/askr-keyring.service" \
     "examples/systemd/askr-polkit.service"
