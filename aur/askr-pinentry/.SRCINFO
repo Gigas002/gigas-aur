@@ -1,0 +1,19 @@
+pkgbase = askr-pinentry
+	pkgdesc = Minimalist Wayland-native pinentry for GnuPG
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/Gigas002/askr
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libxkbcommon
+	optdepends = gnupg: gpg-agent, which starts the pinentry
+	source = askr-0.2.0.tar.gz::https://github.com/Gigas002/askr/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = ed1e3743eb9190f4df9ccbffe9b9c172237571785b0acefd6ee8eb50e92b70fdb9cd3a887c76af7ab576e935b7f92bca0faa96efe5cf5fc5f69aaf902134e24a
+
+pkgname = askr-pinentry
