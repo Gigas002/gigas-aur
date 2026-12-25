@@ -1,6 +1,6 @@
 pkgbase = cachyinstall
 	pkgdesc = TUI installer for a minimal, GUI-less CachyOS with bcachefs
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Gigas002/cachyinstall
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = cachyinstall
 	depends = gcc-libs
 	depends = glibc
 	conflicts = cachyinstall-git
-	source = cachyinstall-0.2.0.tar.gz::https://github.com/Gigas002/cachyinstall/archive/refs/tags/v0.2.0.tar.gz
-	b2sums = d8f532eb1420442b99c4a71753aeb8449c3d045e83b8b3ecd303f3e156f19c6f26044d0166206f2bcb94a3e9f2eeb28a804527d9b1245f121598b7eed0f96d50
+	source = cachyinstall-0.3.0.tar.gz::https://github.com/Gigas002/cachyinstall/archive/refs/tags/v0.3.0.tar.gz
+	b2sums = 6958b54ec3f760b0bf255d3b112ed29b3d542a00422f22ac2925468db23dd0c9e68bc0f3ef0e779f8a8dba9f359665637e5695518513b8cc202271ffdb95f6ff
 
 pkgname = cachyinstall
