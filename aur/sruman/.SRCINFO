@@ -1,6 +1,6 @@
 pkgbase = sruman
 	pkgdesc = Steam Linux Runtime manager and launcher for native games, without Steam
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/Gigas002/sruman
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = sruman
 	depends = libcrypto-awslc
 	depends = libcrypto-awslc.so
 	conflicts = sruman-git
-	source = sruman-0.3.0.tar.gz::https://github.com/Gigas002/sruman/archive/refs/tags/v0.3.0.tar.gz
-	b2sums = 07453c95bdf3a2a8b92dfbf9b96ed157b580f7dec9f3b47eb94ca602ed12af4e50c77a88a03ed976b77b125f1578b6fb1ec184fa49ac4fa75c5ed98bbb6d4075
+	source = sruman-0.3.1.tar.gz::https://github.com/Gigas002/sruman/archive/refs/tags/v0.3.1.tar.gz
+	b2sums = 7dac344d2dcec1bb62fed6f8e616280e746c94a85ce307a193e9f031c47fbd801e4fb7d21b1821bdca171650da19d438987985ff8e5209385943647fc8cc13f7
 
 pkgname = sruman
