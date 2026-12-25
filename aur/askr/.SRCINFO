@@ -1,7 +1,7 @@
 pkgbase = askr
 	pkgdesc = Minimalist Wayland-native keyring prompter, PolicyKit1 authentication agent and GnuPG pinentry
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Gigas002/askr
 	arch = x86_64
 	arch = aarch64
@@ -24,6 +24,7 @@ pkgbase = askr
 	provides = askr-keyring
 	provides = askr-polkit
 	provides = askr-pinentry
+	provides = pinentry
 	conflicts = askr-git
 	source = askr-0.2.0.tar.gz::https://github.com/Gigas002/askr/archive/refs/tags/v0.2.0.tar.gz
 	b2sums = ed1e3743eb9190f4df9ccbffe9b9c172237571785b0acefd6ee8eb50e92b70fdb9cd3a887c76af7ab576e935b7f92bca0faa96efe5cf5fc5f69aaf902134e24a

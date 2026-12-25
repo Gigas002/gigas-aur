@@ -3,7 +3,7 @@
 _pkgname=askr
 pkgname="${_pkgname}-git"
 pkgver=r25.177297e
-pkgrel=1
+pkgrel=2
 pkgdesc="Minimalist Wayland-native keyring prompter, PolicyKit1 authentication agent and GnuPG pinentry"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Gigas002/$_pkgname"
@@ -22,6 +22,7 @@ provides=(
   'askr-keyring'
   'askr-polkit'
   'askr-pinentry'
+  'pinentry'
 )
 conflicts=('askr')
 source=("${_pkgname}::git+$url.git")
