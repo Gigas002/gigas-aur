@@ -3,7 +3,7 @@
 # Contributor: Sandy Carter <bwrsandman@gmail.com>
 
 pkgname=vcmi
-pkgver=1.7.5
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Open-source engine for Heroes of Might and Magic III"
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('boost' 'cmake' 'qt6-tools' 'ninja')
 _pkgsrc="${pkgname}-${pkgver}"
 source=("${_pkgsrc}.tar.gz::https://github.com/${pkgname}/${pkgname}/releases/download/${pkgver}/VCMI-Sources.tar.gz")
 noextract=("${_pkgsrc}.tar.gz")
-sha256sums=('e5822c193348534bb25d14e04ebec2d241058d12fa84beaa8234ee016710eb7a')
+sha256sums=('b6c70312d95e140cabbb7d744ae5c63b2953c26d190e6e47d634c6558f99a1b5')
 
 prepare() {
   mkdir -p "$_pkgsrc"
