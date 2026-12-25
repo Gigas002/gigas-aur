@@ -2,7 +2,7 @@
 
 _pkgname=gaki
 pkgname=gaki
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Headless Steam launcher and library manager: CLI and TUI'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=('gaki-git')
 # psm/stacker C/asm objects built with -flto cannot be linked by rustc/lld
 options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('6c2e2fffbe6105de2df2c7cc2230558543c8a48ea56b7bffd13aa134bbef1481fddd174ccac1e58f4645ba67c4437e3923650e487386ecaec5cede6cf0b786cb')
+b2sums=('f19032885931e332efa2e373a9745e149149d066b46561302008043de4b04ebbb2c01190c8faec8a1b98bf9f68a9ef452185325c234ac8b13b1f36f11cfbf2f7')
 
 # Extra cargo features for both binaries, e.g. ('--features' 'store,social')
 # or ('--all-features'); empty builds the upstream defaults.
