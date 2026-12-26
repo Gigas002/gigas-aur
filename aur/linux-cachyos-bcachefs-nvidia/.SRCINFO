@@ -1,7 +1,7 @@
 pkgbase = linux-cachyos-bcachefs
-	pkgdesc = Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS, with bcachefs built in.
-	pkgver = 7.3.8
-	pkgrel = 1
+	pkgdesc = Linux EEVDF + LTO + AutoFDO Cachy Sauce Kernel by CachyOS, with bcachefs built in.
+	pkgver = 7.4.0
+	pkgrel = 6
 	url = https://github.com/CachyOS/linux-cachyos
 	arch = x86_64
 	license = GPL-2.0-only
@@ -27,31 +27,33 @@ pkgbase = linux-cachyos-bcachefs
 	makedepends = clang
 	makedepends = llvm
 	makedepends = lld
-	makedepends = pahole>=1:1.32-2
 	options = !strip
 	options = !debug
 	options = !lto
-	source = https://github.com/CachyOS/linux/releases/download/cachyos-7.3.8-1/cachyos-7.3.8-1.tar.gz
-	source = https://github.com/CachyOS/linux/releases/download/cachyos-7.3.8-1/cachyos-7.3.8-1.tar.gz.asc
+	source = https://github.com/CachyOS/linux/releases/download/cachyos-7.4.0-5/cachyos-7.4.0-5.tar.gz
+	source = https://github.com/CachyOS/linux/releases/download/cachyos-7.4.0-5/cachyos-7.4.0-5.tar.gz.asc
 	source = config
-	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.3/misc/dkms-clang.patch
+	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.4/misc/dkms-clang.patch
 	source = https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz
-	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.3/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch
-	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.3/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch
-	source = bcachefs-tools-1.39.7.tar.gz::https://github.com/koverstreet/bcachefs-tools/archive/refs/tags/v1.39.7.tar.gz
+	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.4/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch
+	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.4/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch
+	source = https://raw.githubusercontent.com/cachyos/kernel-patches/master/7.4/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch
+	source = bcachefs-tools-1.40.2.tar.gz::https://github.com/koverstreet/bcachefs-tools/archive/refs/tags/v1.40.2.tar.gz
 	validpgpkeys = E18447AC260021D31F3FF6C4C8A2A4774B8B63C4
 	validpgpkeys = E8B9AA39F054E30E8290D492C3C4820857F654FE
-	b2sums = 2c4431a2b5033832bb934845977ee8a6355228b41527fd70e0c3dc51453344c639710f28718e503a880b2273d8c82af5976ff20b8aabb3c1a372e3f37de89864
+	validpgpkeys = FA8F4EED8E0A3C02E087A18E886DC30D41BCA90F
+	b2sums = ecfed7f5cef61be6de6b21d0c19100f978a7e6350731ae4a28c02d0d0613f16ecbec3ed1bd0c5bb05c7d119cfc22687f6a9b00d11672150eb96ff8cb070e35f3
 	b2sums = SKIP
-	b2sums = e6fc382da6b317f14b0ffe1e22e120ea8c9efa03a95ee58360765629b7b81f89e98f04349134232215ae0ff8aa10c2200a7551a3c3aeb1e5d1fb1e4c5673f0e9
-	b2sums = c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e
+	b2sums = 8c3d46ba9f6b83ca27a796374841254f02bd4600f58a78a9a07b88719996c3e546569cebab39611fc438ddb844aa54aa8968aed471acfa3530ae7c5eee19eea5
+	b2sums = cb10d76ed978235db2f7db2de8a239331cf0b1bbf0482d32a5037e3602d6f9fb10a582a719ea49d53b7c15ff465e0f1a0594e61f3b235508336c67aa13f12bb4
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
-	b2sums = ff067f77ea2de9944b1a83d7058d357833aa13f2445c680c002593535fedbe81d551f9c960a715b5fed4d5e193563dfb9d5872004b5e299a8e0c98c1973268b0
+	b2sums = SKIP
+	b2sums = 330d0291c7864237e1a480068f07dde8e06e8fb9b09b44d4c2bd82c8b33f84fe2209639546889d5d6370e53bbba4f3612d4d9f4a7c7a69f3baff08e890b6504f
 
 pkgname = linux-cachyos-bcachefs
-	pkgdesc = The Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS, with bcachefs built in. kernel and modules
+	pkgdesc = The Linux EEVDF + LTO + AutoFDO Cachy Sauce Kernel by CachyOS, with bcachefs built in. kernel and modules
 	depends = coreutils
 	depends = kmod
 	depends = initramfs
@@ -66,11 +68,11 @@ pkgname = linux-cachyos-bcachefs
 	provides = NTSYNC-MODULE
 	provides = VHBA-MODULE
 	provides = ADIOS-MODULE
-	provides = linux-cachyos-lto=7.3.8-1
+	provides = linux-cachyos-lto=7.4.0-6
 	replaces = linux-cachyos-lto
 
 pkgname = linux-cachyos-bcachefs-headers
-	pkgdesc = Headers and scripts for building modules for the Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS, with bcachefs built in. kernel
+	pkgdesc = Headers and scripts for building modules for the Linux EEVDF + LTO + AutoFDO Cachy Sauce Kernel by CachyOS, with bcachefs built in. kernel
 	depends = binutils
 	depends = glibc
 	depends = libelf
@@ -84,15 +86,14 @@ pkgname = linux-cachyos-bcachefs-headers
 	depends = clang
 	depends = llvm
 	depends = lld
-	depends = pahole>=1:1.32-2
 	provides = LINUX-HEADERS
-	provides = linux-cachyos-lto-headers=7.3.8-1
+	provides = linux-cachyos-lto-headers=7.4.0-6
 	replaces = linux-cachyos-lto-headers
 
 pkgname = linux-cachyos-bcachefs-nvidia-open
 	pkgdesc = nvidia open modules of 620.85.02 driver for the linux-cachyos-bcachefs kernel
 	license = MIT AND GPL-2.0-only
-	depends = linux-cachyos-bcachefs=7.3.8-1
+	depends = linux-cachyos-bcachefs=7.4.0-6
 	depends = nvidia-utils=620.85.02
 	depends = libglvnd
 	provides = NVIDIA-MODULE
