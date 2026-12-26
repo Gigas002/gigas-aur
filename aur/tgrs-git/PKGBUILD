@@ -2,17 +2,17 @@
 
 _pkgname=tgrs
 pkgname=tgrs-git
-pkgver=r1196.744e740
+pkgver=r1233.f70bae8
 pkgrel=1
 pkgdesc='Telegram client in Rust (Ratatui TUI and egui/GPUI/Rune/Xilem GUIs)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
 license=('MIT OR Apache-2.0')
-depends=('gcc-libs' 'glibc' 'dbus' 'telegram-tdlib' 'wayland' 'libxkbcommon' 'freetype2' 'fontconfig' 'vulkan-icd-loader')
+depends=('gcc-libs' 'glibc' 'dbus' 'sqlite' 'wayland' 'libxkbcommon' 'freetype2' 'fontconfig' 'vulkan-icd-loader')
 makedepends=('cargo' 'git' 'pkgconf')
 optdepends=(
   'xdg-desktop-portal: open media and pick files via XDG Desktop Portal'
-  'org.freedesktop.secrets: Secret Service provider for the encrypted TDLib database'
+  'org.freedesktop.secrets: Secret Service provider for the encrypted session database'
   'notification-daemon: desktop notifications (or any other notification server)'
 )
 provides=('tgrs' 'tgrs-ratatui' 'tgrs-egui' 'tgrs-gpui' 'tgrs-rune' 'tgrs-xilem')
@@ -37,7 +37,9 @@ build() {
     -p tgrs-egui \
     -p tgrs-gpui \
     -p tgrs-rune \
-    -p tgrs-xilem
+    -p tgrs-xilem \
+    --no-default-features \
+    --features 'file-chooser,jxl,keychain,media-preview,notifications,sponsored-messages,grammers,sqlite'
 }
 
 package() {
