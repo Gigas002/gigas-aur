@@ -2,7 +2,7 @@
 # Contributor: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=isocast
-pkgver=0.0.16
+pkgver=0.0.17
 pkgrel=1
 pkgdesc='Screen recorder and streaming app that records every source as its own file (without browser sources)'
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ optdepends=('gst-libav: H.264/AAC media files'
 # Bundled C libraries built with -flto cannot be linked by rustc/lld
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6e638733bf996178d17854d5b677b9bcbaa943d798c4a553171ac3494c84c031')
+sha256sums=('e8b57a6172dd7ee6ad708c9b8a1b31fa3767348bbee1304010922b4c0c9dc179')
 
 prepare() {
   cd "$pkgname-$pkgver"
