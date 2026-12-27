@@ -1,6 +1,6 @@
 pkgbase = isocast-bin
 	pkgdesc = Screen recorder and streaming app that records every source as its own file (upstream binary, without browser sources)
-	pkgver = 0.0.16
+	pkgver = 0.0.17
 	pkgrel = 1
 	url = https://github.com/anomalyco/isocast
 	arch = x86_64
@@ -34,13 +34,13 @@ pkgbase = isocast-bin
 	optdepends = org.freedesktop.secrets: keep stream and pairing keys in the keyring
 	optdepends = pipewire: Wayland screen capture, audio capture and playback
 	optdepends = xdg-desktop-portal: choose screens and windows on Wayland
-	provides = isocast=0.0.16
+	provides = isocast=0.0.17
 	conflicts = isocast
 	options = !strip
 	options = !debug
-	source_x86_64 = isocast-0.0.16-x86_64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.16/isocast-linux-x86_64.tar.gz
-	sha256sums_x86_64 = fe8cc2f8ee9e8ac33206164aab8b7fdb410b88943aa3c7cfd0b036b40bdee998
-	source_aarch64 = isocast-0.0.16-aarch64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.16/isocast-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 8800f76ccdcc3c11d9ca7e6377ccc658afdb56c3920a51fa1c3d08a8b914e3de
+	source_x86_64 = isocast-0.0.17-x86_64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.17/isocast-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1d77dced98db73e76661a8b8520f7759a3234585c8d38451ab6c07087c51b0e2
+	source_aarch64 = isocast-0.0.17-aarch64.tar.gz::https://github.com/anomalyco/isocast/releases/download/v0.0.17/isocast-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 45320455a4068c316efa4a785f1311df66243a7873d23c1353dacdab1f44ed6d
 
 pkgname = isocast-bin
