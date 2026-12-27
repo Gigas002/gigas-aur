@@ -1,6 +1,6 @@
 pkgbase = concord
 	pkgdesc = A feature-rich TUI client for Discord
-	pkgver = 2.8.1
+	pkgver = 2.8.2
 	pkgrel = 1
 	url = https://github.com/chojs23/concord
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = concord
 	conflicts = concord-git
 	options = !strip
 	options = !lto
-	source = concord-2.8.1.tar.gz::https://github.com/chojs23/concord/archive/refs/tags/v2.8.1.tar.gz
-	b2sums = 07c961a89023a5f2a07f017947d0ed5032ebfffcdd134edf51f5895d2eb171d52302b2f93b6b71093531872418593196fc81db660e6107919b55f6a2ae80653c
+	source = concord-2.8.2.tar.gz::https://github.com/chojs23/concord/archive/refs/tags/v2.8.2.tar.gz
+	b2sums = ccf9212503705ce2772de39142023a89edae99214830c18450419d31cdf17049f58fd2a4eef020ee9adcc89559195d9840fa2bdb93bcdd452f6e4a0941a6fdd7
 
 pkgname = concord
