@@ -14,6 +14,7 @@ pkgbase = isocast
 	makedepends = nasm
 	makedepends = ninja
 	makedepends = pkgconf
+	makedepends = vulkan-headers
 	depends = fontconfig
 	depends = glib2
 	depends = glibc

@@ -13,7 +13,9 @@ depends=('fontconfig' 'glib2' 'glibc' 'gst-plugins-base' 'gst-plugins-base-libs'
          'gstreamer' 'hicolor-icon-theme' 'libgcc' 'libglvnd' 'libopenh264.so=8-64'
          'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11'
          'openh264>=2.6' 'openssl' 'vulkan-driver' 'vulkan-icd-loader' 'wayland')
-makedepends=('cargo' 'clang' 'cmake' 'git' 'libpipewire' 'nasm' 'ninja' 'pkgconf')
+# vulkan-headers: without it the build silently drops tiled DMA-BUF screen capture
+makedepends=('cargo' 'clang' 'cmake' 'git' 'libpipewire' 'nasm' 'ninja' 'pkgconf'
+             'vulkan-headers')
 optdepends=('gst-libav: H.264/AAC media files'
             'gst-plugins-good: VP8/VP9 media files'
             'libpipewire: Wayland screen capture, audio capture and playback'
