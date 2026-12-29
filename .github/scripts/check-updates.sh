@@ -18,6 +18,16 @@ source "$scripts/lib.sh"
 summary=${SUMMARY_FILE:-/dev/null}
 updates=() failures=() skipped=() unchecked=()
 
+# nvchecker only takes tokens from a keyfile, not from the environment. Without
+# one, GitHub allows 60 requests/hour per IP and later packages fail.
+nvchecker_args=(--logger json)
+if [[ -n ${NVCHECKER_GITHUB_TOKEN:-} ]]; then
+    keyfile=$(mktemp)
+    trap 'rm -f "$keyfile"' EXIT
+    printf '[keys]\n"github.com" = "%s"\n' "$NVCHECKER_GITHUB_TOKEN" > "$keyfile"
+    nvchecker_args+=(--keyfile "$keyfile")
+fi
+
 # Upstream version in vercmp-comparable form: "12.0-rc2" -> "12.0rc2" (sorts
 # below 12.0), any other '-' -> '_' ("11.0-18" -> "11.0_18").
 cmp_version() { sed -E 's/-(rc|alpha|beta|pre)/\1/gI; s/-/_/g' <<< "$1"; }
@@ -46,12 +56,13 @@ check_script() {
 }
 
 check_nvchecker() {
-    local name=$1 dir=$2 cur new url out
-    out=$(nvchecker -c "$dir/.nvchecker.toml" --logger json 2>/dev/null \
-        | jq -c --arg n "$name" 'select(.name == $n and .version != null)' | tail -1)
+    local name=$1 dir=$2 cur new url out log
+    log=$(nvchecker -c "$dir/.nvchecker.toml" "${nvchecker_args[@]}" 2>&1)
+    out=$(jq -cR --arg n "$name" 'fromjson? | select(.name == $n and .version != null)' <<< "$log" | tail -1)
     new=$(jq -r '.version // empty' <<< "$out")
     url=$(jq -r '.url // empty' <<< "$out")
     if [[ -z $new ]]; then
+        printf '%s\n' "$log"
         failures+=("$name: nvchecker found no version"); return
     fi
     cur=$(current_version "$dir")
