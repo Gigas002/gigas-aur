@@ -1,0 +1,92 @@
+# Maintainer: Gigas002
+# Custom build of ShojiWM using the Rust config runtime (shojiwm_rs) with all
+# TypeScript / Deno / V8 runtime code stripped out.
+
+pkgname=shoji-wm
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Wayland compositor written in Rust (Rust config runtime, no TypeScript/V8)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/bea4dev/ShojiWM'
+license=('MIT')
+install=shoji-wm.install
+depends=(
+  'gcc-libs'
+  'glibc'
+  'lcms2'
+  'libcap'
+  'libdisplay-info'
+  'libdrm'
+  'libglvnd'
+  'libinput'
+  'libxcb'
+  'libxkbcommon'
+  'mesa'
+  'pixman'
+  'seatd'
+  'systemd-libs'
+  'wayland'
+  'xcb-util-cursor'
+)
+makedepends=(
+  'cargo'
+  'clang'
+  'pkgconf'
+  'wayland-protocols'
+)
+optdepends=(
+  'xorg-xwayland: X11 application support via built-in xwayland-satellite'
+  'xdg-desktop-portal-shojiwm: ScreenCast and Screenshot portal backend'
+  'kitty: default terminal keybinding'
+  'cliphist: clipboard history service in default config'
+  'wl-clipboard: clipboard watcher in default config'
+)
+provides=('shoji_wm')
+conflicts=('shoji_wm')
+options=('!lto')
+source=("ShojiWM-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('88922586242421ec82e7b902be0613ead3b93eeffa82c6f213cc3a16d05132fda74a73947fdc8bd44e70cfacb6a14b73166ec15125f7dddf6e394aa6396c9ad1')
+
+prepare() {
+  cd "ShojiWM-${pkgver}"
+
+  # Strip the TypeScript/Deno/V8 runtime crate, portal crate, and JS/TS files
+  # so only shojiwm_lib + shojiwm_rs are fetched and built.
+  sed -i '/"src\/shojiwm",/d; /"src\/xdg-desktop-portal-shojiwm",/d' Cargo.toml
+  rm -rf src/shojiwm src/xdg-desktop-portal-shojiwm packages tools package.json package-lock.json tsconfig.json
+
+  # Resolve bundled icons/shaders from /usr/share/shojiwm/assets at runtime
+  # instead of the build directory's CARGO_MANIFEST_DIR.
+  sed -i '/\.name("rust-default-config")/,/\.run()/{
+    s|concat!(|"/usr/share/shojiwm/assets"|
+    /CARGO_MANIFEST_DIR/d
+    /\/examples\/default_config\/assets/d
+    s|^        ))|        )|
+  }' src/shojiwm_rs/examples/default_config/main.rs
+
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "ShojiWM-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p shojiwm_rs --example default_config
+}
+
+package() {
+  cd "ShojiWM-${pkgver}"
+
+  install -Dm755 target/release/examples/default_config "$pkgdir/usr/bin/shoji_wm"
+  ln -s shoji_wm "$pkgdir/usr/bin/shoji-wm"
+  install -Dm755 dist/shojiwm-session "$pkgdir/usr/bin/shojiwm-session"
+  install -Dm644 dist/shojiwm.desktop "$pkgdir/usr/share/wayland-sessions/shojiwm.desktop"
+
+  (
+    cd src/shojiwm_rs/examples/default_config/assets
+    find . -type f -exec install -Dm644 '{}' "$pkgdir/usr/share/shojiwm/assets/{}" \;
+  )
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,26 @@
+pkgbase = xdg-desktop-portal-shojiwm
+	pkgdesc = xdg-desktop-portal backend for ShojiWM (ScreenCast and Screenshot)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/bea4dev/ShojiWM
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = libdrm
+	depends = libpipewire
+	depends = libxkbcommon
+	depends = mesa
+	depends = wayland
+	depends = xdg-desktop-portal
+	optdepends = xdg-desktop-portal-gtk: fallback portal backend referenced by shojiwm-portals.conf
+	provides = xdg-desktop-portal-impl
+	options = !lto
+	source = ShojiWM-1.0.0.tar.gz::https://github.com/bea4dev/ShojiWM/archive/refs/tags/v1.0.0.tar.gz
+	b2sums = 88922586242421ec82e7b902be0613ead3b93eeffa82c6f213cc3a16d05132fda74a73947fdc8bd44e70cfacb6a14b73166ec15125f7dddf6e394aa6396c9ad1
+
+pkgname = xdg-desktop-portal-shojiwm

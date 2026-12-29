@@ -1,0 +1,5 @@
+[shoji-wm]
+source = "github"
+github = "bea4dev/ShojiWM"
+use_latest_release = true
+prefix = "v"

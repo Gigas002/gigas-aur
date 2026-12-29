@@ -1,0 +1,71 @@
+# Maintainer: Gigas002
+
+pkgname=xdg-desktop-portal-shojiwm
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='xdg-desktop-portal backend for ShojiWM (ScreenCast and Screenshot)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/bea4dev/ShojiWM'
+license=('MIT')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'libdrm'
+  'libpipewire'
+  'libxkbcommon'
+  'mesa'
+  'wayland'
+  'xdg-desktop-portal'
+)
+makedepends=(
+  'cargo'
+  'clang'
+  'pkgconf'
+)
+optdepends=(
+  'xdg-desktop-portal-gtk: fallback portal backend referenced by shojiwm-portals.conf'
+)
+provides=('xdg-desktop-portal-impl')
+options=('!lto')
+source=("ShojiWM-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+b2sums=('88922586242421ec82e7b902be0613ead3b93eeffa82c6f213cc3a16d05132fda74a73947fdc8bd44e70cfacb6a14b73166ec15125f7dddf6e394aa6396c9ad1')
+
+prepare() {
+  cd "ShojiWM-${pkgver}"
+
+  # Keep only the portal crate in the workspace so neither TypeScript/V8 nor
+  # Smithay/compositor dependencies are fetched or built.
+  sed -i '/"src\/shojiwm",/d; /"src\/shojiwm_lib",/d; /"src\/shojiwm_rs",/d' Cargo.toml
+  rm -rf src/shojiwm src/shojiwm_lib src/shojiwm_rs packages tools package.json package-lock.json tsconfig.json
+
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "ShojiWM-${pkgver}"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p xdg-desktop-portal-shojiwm
+}
+
+package() {
+  cd "ShojiWM-${pkgver}"
+
+  install -Dm755 target/release/xdg-desktop-portal-shojiwm \
+    "$pkgdir/usr/lib/xdg-desktop-portal-shojiwm"
+  install -Dm644 dist/shojiwm.portal \
+    "$pkgdir/usr/share/xdg-desktop-portal/portals/shojiwm.portal"
+  install -Dm644 dist/shojiwm-portals.conf \
+    "$pkgdir/usr/share/xdg-desktop-portal/shojiwm-portals.conf"
+  sed 's|/usr/bin/xdg-desktop-portal-shojiwm|/usr/lib/xdg-desktop-portal-shojiwm|g' \
+    dist/org.freedesktop.impl.portal.desktop.shojiwm.service \
+    | install -Dm644 /dev/stdin \
+      "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.shojiwm.service"
+  sed 's|/usr/bin/xdg-desktop-portal-shojiwm|/usr/lib/xdg-desktop-portal-shojiwm|g' \
+    dist/xdg-desktop-portal-shojiwm.service \
+    | install -Dm644 /dev/stdin \
+      "$pkgdir/usr/lib/systemd/user/xdg-desktop-portal-shojiwm.service"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
