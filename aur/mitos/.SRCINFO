@@ -1,7 +1,7 @@
 pkgbase = mitos
 	pkgdesc = Fast and minimal modal text editor
-	pkgver = 0.3.0
-	pkgrel = 2
+	pkgver = 0.4.0
+	pkgrel = 1
 	url = https://mitos.computer
 	arch = x86_64
 	license = MPL-2.0
@@ -15,10 +15,10 @@ pkgbase = mitos
 	optdepends = xclip: X11 clipboard support
 	optdepends = xsel: X11 clipboard support
 	conflicts = mitos-git
-	noextract = mitos-0.3.0.tar.xz
+	noextract = mitos-0.4.0.tar.xz
 	options = !lto
 	options = !debug
-	source = mitos-0.3.0.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz
-	sha256sums = 7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be
+	source = mitos-0.4.0.tar.xz::https://github.com/mitos-editor/mitos/releases/download/v0.4.0/mitos-v0.4.0-source.tar.xz
+	sha256sums = 8a9526d5241fb2d377027a3def7968bfbdfc1b301f24f3e418335067ac9bfdfd
 
 pkgname = mitos
