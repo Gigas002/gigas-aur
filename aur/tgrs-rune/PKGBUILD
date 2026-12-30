@@ -3,11 +3,11 @@
 _pkgname=tgrs
 pkgname=tgrs-rune
 pkgver=0.5.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Telegram client in Rust (Rune GUI frontend)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
-license=('MIT OR Apache-2.0')
+license=('AGPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'dbus' 'sqlite' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader')
 makedepends=('cargo' 'git' 'pkgconf')
 optdepends=(
@@ -38,7 +38,7 @@ package() {
   cd "$_pkgname-$pkgver"
   install -Dm755 target/release/tgrs-rune "$pkgdir/usr/bin/tgrs-rune"
   install -Dm644 "$srcdir/tgrs-rune.desktop" -t "$pkgdir/usr/share/applications/"
-  install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 LICENSE NOTICE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
 }
