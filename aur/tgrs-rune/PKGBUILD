@@ -3,7 +3,7 @@
 _pkgname=tgrs
 pkgname=tgrs-rune
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Telegram client in Rust (Rune GUI frontend)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
@@ -30,7 +30,7 @@ build() {
   cd "$_pkgname-$pkgver"
   cargo build --release --frozen -p tgrs-rune \
     --no-default-features \
-    --features 'file-chooser,jxl,keychain,media-preview,notifications,grammers,turso,cdn,timed-ttl,contacts,schdeuled-messages,bot-keyboards,extended-profile'
+    --features 'file-chooser,jxl,keychain,media-preview,notifications,grammers,turso,cdn,timed-ttl,contacts,scheduled-messages,bot-keyboards,extended-profile'
 }
 
 package() {
