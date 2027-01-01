@@ -2,12 +2,12 @@
 
 _pkgname=tgrs
 pkgname=tgrs-rune
-pkgver=0.4.0
-pkgrel=1
+pkgver=0.5.0
+pkgrel=4
 pkgdesc='Telegram client in Rust (Rune GUI frontend)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Gigas002/tgrs'
-license=('MIT OR Apache-2.0')
+license=('AGPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'dbus' 'sqlite' 'wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader')
 makedepends=('cargo' 'git' 'pkgconf')
 optdepends=(
@@ -16,9 +16,10 @@ optdepends=(
   'notification-daemon: desktop notifications (or any other notification server)'
 )
 conflicts=('tgrs-git')
+options=('!lto')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "tgrs-rune.desktop")
-b2sums=('7be75ed854bc15fc9cbb63dd4522842ec93735b22f4c027029eca0b058a331c0f3e0eb10844251b4e46708a4390d6093f2f44e1ad4f9586fb8ba28145a2ad098'
+b2sums=('4c0c779460bdf9c840ba971491619f7714531d60838851a805b3c0eb716056f7684607f6ccceab0ab2394993f4ab338762034f5ec0ebe619767a889f973420b4'
         '14c1581a05a78e8132964340db04eaf46cc02ab4dbd37ad76fb82a159ddf244c217d40b14c3880352e10b77ea4218ab6e9597270654f6e7da86544bbb65dd7a5')
 
 prepare() {
@@ -30,14 +31,14 @@ build() {
   cd "$_pkgname-$pkgver"
   cargo build --release --frozen -p tgrs-rune \
     --no-default-features \
-    --features 'file-chooser,jxl,keychain,media-preview,notifications,sponsored-messages,grammers,sqlite'
+    --features 'file-chooser,jxl,keychain,media-preview,notifications,grammers,turso,cdn,timed-ttl,contacts,scheduled-messages,bot-keyboards,extended-profile'
 }
 
 package() {
   cd "$_pkgname-$pkgver"
   install -Dm755 target/release/tgrs-rune "$pkgdir/usr/bin/tgrs-rune"
   install -Dm644 "$srcdir/tgrs-rune.desktop" -t "$pkgdir/usr/share/applications/"
-  install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 LICENSE NOTICE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname/"
   cp -r examples "$pkgdir/usr/share/doc/$pkgname/"
 }

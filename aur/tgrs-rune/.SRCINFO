@@ -1,11 +1,11 @@
 pkgbase = tgrs-rune
 	pkgdesc = Telegram client in Rust (Rune GUI frontend)
-	pkgver = 0.4.0
-	pkgrel = 1
+	pkgver = 0.5.0
+	pkgrel = 4
 	url = https://github.com/Gigas002/tgrs
 	arch = x86_64
 	arch = aarch64
-	license = MIT OR Apache-2.0
+	license = AGPL-3.0-or-later
 	makedepends = cargo
 	makedepends = git
 	makedepends = pkgconf
@@ -21,9 +21,10 @@ pkgbase = tgrs-rune
 	optdepends = org.freedesktop.secrets: Secret Service provider for the encrypted session database
 	optdepends = notification-daemon: desktop notifications (or any other notification server)
 	conflicts = tgrs-git
-	source = tgrs-0.4.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.4.0.tar.gz
+	options = !lto
+	source = tgrs-0.5.0.tar.gz::https://github.com/Gigas002/tgrs/archive/refs/tags/v0.5.0.tar.gz
 	source = tgrs-rune.desktop
-	b2sums = 7be75ed854bc15fc9cbb63dd4522842ec93735b22f4c027029eca0b058a331c0f3e0eb10844251b4e46708a4390d6093f2f44e1ad4f9586fb8ba28145a2ad098
+	b2sums = 4c0c779460bdf9c840ba971491619f7714531d60838851a805b3c0eb716056f7684607f6ccceab0ab2394993f4ab338762034f5ec0ebe619767a889f973420b4
 	b2sums = 14c1581a05a78e8132964340db04eaf46cc02ab4dbd37ad76fb82a159ddf244c217d40b14c3880352e10b77ea4218ab6e9597270654f6e7da86544bbb65dd7a5
 
 pkgname = tgrs-rune
