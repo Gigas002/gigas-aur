@@ -1,0 +1,5 @@
+[baku]
+source = "github"
+github = "anomalyco/baku"
+use_latest_release = true
+prefix = "v"

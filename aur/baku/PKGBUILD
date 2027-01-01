@@ -1,0 +1,103 @@
+# Maintainer: Gigas002
+
+pkgname=baku
+pkgver=0.7.5
+pkgrel=1
+pkgdesc='Headless Blender daemon with a command-line interface and MCP server'
+arch=('x86_64')
+url='https://github.com/anomalyco/baku'
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libatomic' 'libgcc' 'libstdc++')
+makedepends=('cargo' 'clang' 'cmake' 'git' 'lld' 'ninja' 'python')
+optdepends=('bubblewrap: sandbox render farm workers'
+            'vulkan-driver: GPU rendering and simulation')
+options=('!lto' '!debug')
+
+# Match the Blender sources, SDK and GPU kernels pinned by tools/build-blender.sh.
+_blender=5.3.0
+_usd=26.08
+_optix=50021ea0af6d41609a97777ceebbdf1e1d34efe7
+_mirror="https://github.com/anomalyco/baku-upstream-mirror/releases/download/v${_blender}-usd${_usd}"
+source=(
+  "git+$url#tag=v$pkgver"
+  "baku-blender-$_blender.tar.zst::$_mirror/blender.tar.zst"
+  "baku-blender-libs-$_blender-linux_x64.tar.zst::$_mirror/linux_x64.tar.zst"
+  "$_mirror/blender-$_blender-linux-x64.tar.xz"
+  "$_mirror/usd-v$_usd.tar.gz"
+  "optix-dev-$_optix.tar.gz::https://github.com/NVIDIA/optix-dev/archive/$_optix.tar.gz"
+)
+noextract=("baku-blender-$_blender.tar.zst" "baku-blender-libs-$_blender-linux_x64.tar.zst"
+           "blender-$_blender-linux-x64.tar.xz" "usd-v$_usd.tar.gz")
+sha256sums=('ed2051f19d6bdf30232d76863869501bd8da3c42317b2bff1276a710b521e696'
+            'e6720e6c339b37b04746272176aaa5a73dfb3f70368705e817704ae402f3f195'
+            '9e5fab019a0b1635c4e65f624c66f18b8fcc28b4195608ed162f43a4bf38ea93'
+            'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05'
+            '4bccbb95cddda1dbeef2f74a08b9456352f2aa91bfd4578c0c613009c7950149'
+            '4edf6be8cef40b4f41c181ff181a033b996daf1d8c4206695e4da746137e6af1')
+
+prepare() {
+  mkdir -p blender linux_x64
+  bsdtar -xf "baku-blender-$_blender.tar.zst" -C blender
+  bsdtar -xf "baku-blender-libs-$_blender-linux_x64.tar.zst" -C linux_x64
+  bsdtar -xf "blender-$_blender-linux-x64.tar.xz" '*/5.3/scripts/addons_core/cycles/lib/*'
+  ln -sfn "optix-dev-$_optix" optix-dev
+
+  # Let the upstream builder recognize the trees already verified by makepkg.
+  printf '%s\n' "${sha256sums[1]}" > blender/.baku-sha256
+  printf '%s\n' "${sha256sums[5]}" > optix-dev/.baku-sha256
+
+  # Use the SDK's OpenSubdiv and keep Blender from linking to a host audio server.
+  cat > baku-toolchain.cmake <<'EOF'
+set(CMAKE_IGNORE_PATH /usr/lib/cmake/OpenSubdiv /lib/cmake/OpenSubdiv)
+set(WITH_PIPEWIRE OFF CACHE BOOL "")
+EOF
+
+  cd "$pkgname"
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  cd "$pkgname"
+  export BLENDER_SRC_ROOT="$srcdir"
+  export BLENDER_LIBDIR="$srcdir/linux_x64"
+  export PORTABLE_BLENDER_DIR="$srcdir/blender-$_blender-linux-x64"
+  export USD_TARBALL="$srcdir/usd-v$_usd.tar.gz"
+  export BAKU_LIB_DIR="$srcdir/lib"
+  # Keep git apply in the Blender tree from picking up the PKGBUILD repository.
+  export GIT_CEILING_DIRECTORIES="$srcdir"
+  # Upstream defaults to 28 concurrent C++ compilations.
+  export JOBS="${JOBS:-4}"
+
+  CC=clang CXX=clang++ CMAKE_TOOLCHAIN_FILE="$srcdir/baku-toolchain.cmake" tools/build-blender.sh
+  BAKU_EDIT_FFMPEG="$BLENDER_LIBDIR/ffmpeg" tools/build-edit-codecs.sh "$BAKU_LIB_DIR/edit"
+
+  export CARGO_TARGET_DIR=target
+  BAKU_VERSION="$pkgver" cargo build --frozen --release -j "${CARGO_BUILD_JOBS:-$JOBS}" \
+    -p ba-cli -p ba-daemon
+}
+
+check() {
+  cd "$pkgname"
+  [[ $(target/release/ba --version) == "ba $pkgver "* ]]
+  target/release/ba-daemon --help >/dev/null
+}
+
+package() {
+  cd "$pkgname"
+  # GNU strip cannot merge the note sections in the SDK's OpenImageDenoise HIP library.
+  STRIP_SHARED+=" --no-merge-notes"
+
+  # Both executables resolve the private Blender and FFmpeg libraries in ../lib.
+  local prefix="$pkgdir/usr/lib/$pkgname"
+  install -Dm755 target/release/{ba,ba-daemon} -t "$prefix/bin/"
+  install -d "$prefix/lib" "$pkgdir/usr/bin"
+  cp -a "$srcdir/lib/"{libbaku.so,lib,5.3,edit} "$prefix/lib/"
+  ln -s ../lib/baku/bin/{ba,ba-daemon} "$pkgdir/usr/bin/"
+
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 crates/ufbx-write/vendor/LICENSE "$pkgdir/usr/share/licenses/$pkgname/ufbx-write-LICENSE.txt"
+  cp -a "$srcdir/lib/license" "$pkgdir/usr/share/licenses/$pkgname/blender"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -d "$pkgdir/usr/share/$pkgname/skills"
+  cp -a .opencode/skills/baku "$pkgdir/usr/share/$pkgname/skills/"
+}
