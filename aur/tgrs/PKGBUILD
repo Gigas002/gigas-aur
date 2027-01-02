@@ -2,7 +2,7 @@
 
 _pkgname=tgrs
 pkgname=tgrs
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='A simple TUI for Telegram (Ratatui frontend)'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=(
 provides=('tgrs-ratatui')
 conflicts=('tgrs-git')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('7be75ed854bc15fc9cbb63dd4522842ec93735b22f4c027029eca0b058a331c0f3e0eb10844251b4e46708a4390d6093f2f44e1ad4f9586fb8ba28145a2ad098')
+b2sums=('4c0c779460bdf9c840ba971491619f7714531d60838851a805b3c0eb716056f7684607f6ccceab0ab2394993f4ab338762034f5ec0ebe619767a889f973420b4')
 
 prepare() {
   cd "$_pkgname-$pkgver"
