@@ -1,6 +1,6 @@
 pkgbase = isocast
 	pkgdesc = Screen recorder and streaming app that records every source as its own file (without browser sources)
-	pkgver = 0.0.18
+	pkgver = 0.0.19
 	pkgrel = 1
 	url = https://github.com/anomalyco/isocast
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = isocast
 	optdepends = pipewire: Wayland screen capture, audio capture and playback
 	optdepends = xdg-desktop-portal: choose screens and windows on Wayland
 	options = !lto
-	source = isocast-0.0.18.tar.gz::https://github.com/anomalyco/isocast/archive/refs/tags/v0.0.18.tar.gz
-	sha256sums = 3f06d6f69df417c7accb97f2c29af18000e91bf1b5fb08f77fc86f3a6b7456bf
+	source = isocast-0.0.19.tar.gz::https://github.com/anomalyco/isocast/archive/refs/tags/v0.0.19.tar.gz
+	sha256sums = c814e65d63ed1f930e76923683fae71c126c800f8bc62ac77791552dc2a4b12e
 
 pkgname = isocast
