@@ -1,6 +1,6 @@
 pkgbase = vcmi
 	pkgdesc = Open-source engine for Heroes of Might and Magic III
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://github.com/vcmi/vcmi
 	arch = x86_64
@@ -32,8 +32,8 @@ pkgbase = vcmi
 	optdepends = innoextract: required by vcmibuilder
 	optdepends = unshield: required by vcmibuilder
 	optdepends = unzip: required by vcmibuilder
-	noextract = vcmi-1.8.0.tar.gz
-	source = vcmi-1.8.0.tar.gz::https://github.com/vcmi/vcmi/releases/download/1.8.0/VCMI-Sources.tar.gz
-	sha256sums = b6c70312d95e140cabbb7d744ae5c63b2953c26d190e6e47d634c6558f99a1b5
+	noextract = vcmi-1.8.1.tar.gz
+	source = vcmi-1.8.1.tar.gz::https://github.com/vcmi/vcmi/releases/download/1.8.1/VCMI-Sources.tar.gz
+	sha256sums = e6c2d8dbea665aa09f9c6579f4963806a8133faad3b48205e7fc7299e0cee823
 
 pkgname = vcmi
