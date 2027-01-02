@@ -2,7 +2,7 @@
 # Contributor: sankity <rifkisani dot rs at gmail dot com>
 
 pkgname=isocast-bin
-pkgver=0.0.18
+pkgver=0.0.19
 pkgrel=1
 pkgdesc='Screen recorder and streaming app that records every source as its own file (upstream binary, without browser sources)'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ conflicts=("${pkgname%-bin}")
 options=('!strip' '!debug')
 source_x86_64=("${pkgname%-bin}-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/isocast-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname%-bin}-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/isocast-linux-aarch64.tar.gz")
-sha256sums_x86_64=('4ffdb3e215e17f20e015f00ce054d6d78819004727662b74084d91c23833cb9a')
-sha256sums_aarch64=('5e4a361c0b94d8a7a0955ac502ece574adf19a354eabbcffc2edf0272e11f8e6')
+sha256sums_x86_64=('9996aaacb8aab56fb12b9628142d8fd365821f74644206b95ce9a701a087cfd7')
+sha256sums_aarch64=('e1e1cbe6787bd751717280c0fa41c2ab4db30886e6ba7dba7dc684f4b420e01b')
 
 package() {
   cd "isocast-linux-$CARCH"
